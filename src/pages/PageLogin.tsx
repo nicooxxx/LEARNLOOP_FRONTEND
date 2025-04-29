@@ -21,7 +21,7 @@ export default function PageLogin() {
     setLoading(true);  // Loader an
 
     try {
-      const response = await fetch('http://localhost:3000/api/login', {
+      const response = await fetch('http://localhost:5000/api/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
@@ -31,7 +31,8 @@ export default function PageLogin() {
 
       if (response.ok) {
         localStorage.setItem('token', data.token);
-        navigate('/dashboard');
+        localStorage.setItem('username', username); // Username speichern
+        navigate('/home'); // Zur Home-Seite
       } else {
         setError(data.message || 'Login fehlgeschlagen');
       }
