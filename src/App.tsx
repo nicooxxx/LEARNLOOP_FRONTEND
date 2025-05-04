@@ -3,6 +3,7 @@ import PageLogin from './pages/PageLogin';
 import PageRegister from './pages/PageRegister';
 import PageHome from './pages/PageHome';
 import PageDashboard from './pages/PageDashboard';
+import Layout from './components/Layout';
 
 function App() {
   return (
@@ -10,12 +11,12 @@ function App() {
       <Routes>
         <Route path="/" element={<PageLogin />} />
         <Route path="/login" element={<PageLogin />} />
-        <Route path="/register" element={<PageRegister/>}/>
-        <Route path="/home" element={<PageHome />} />
-        <Route path="/dashboard" element={<PageDashboard/>} />
+        <Route path="/register" element={<PageRegister />} />
+        <Route path="/home" element={<Layout><PageHome /></Layout>} />
+        <Route path="/dashboard" element={<Layout><PageDashboard /></Layout>} />
       </Routes>
     </Router>
-  )
+  );
 }
 
 export default App;

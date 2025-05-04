@@ -1,3 +1,4 @@
+import Layout from '@components/Layout';
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -44,6 +45,7 @@ export default function PageLogin() {
   };
 
   return (
+    <Layout>
     <>
       <style>{spinnerStyle}</style>
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', backgroundColor: '#f0f0f0' }}>
@@ -95,5 +97,6 @@ export default function PageLogin() {
         </div>
       </div>
     </>
+    </Layout>
   );
 }

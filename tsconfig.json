@@ -22,6 +22,14 @@
 
     "jsx": "react-jsx",
 
+
+    /* Pfad-Alias-Konfiguration */
+    "baseUrl": "./src",
+    "paths": {
+      "@components/*": ["components/*"],
+      "@pages/*": ["pages/*"],
+      "@/*": ["./*"]
+    }
   },
   "include": ["src"]
 }

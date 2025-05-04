@@ -4,17 +4,6 @@ import './PageHome.css';
 export default function PageHome() {
   return (
     <div className="app-container">
-      <header className="main-header">
-        <div className="header-logo">LearnLoop</div>
-        
-        <nav className="header-nav">
-          <span className="nav-item active">Home</span>
-          <span className="nav-item">Kurs</span>
-          <span className="nav-item">Quiz</span>
-          <span className="nav-item">Shop</span>
-        </nav>
-      </header>
-
       <main className="homepage-main">
         <section className="left-section">
           <h2 className="slogan">
@@ -46,12 +35,13 @@ export default function PageHome() {
             <span className="code-icon">&lt;/&gt;</span>
             <p>Programmieren</p>
           </div>
-          <div className="course-tile"></div>
-          <div className="course-tile"></div>
-          <div className="course-tile"></div>
-          <div className="course-tile"></div>
+          <div className="course-tile" />
+          <div className="course-tile" />
+          <div className="course-tile" />
+          <div className="course-tile" />
         </div>
       </section>
     </div>
   );
 }
+
