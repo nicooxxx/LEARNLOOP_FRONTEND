@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import PageLogin from './pages/PageLogin';
 import PageRegister from './pages/PageRegister';
 import PageHome from './pages/PageHome';
+import PageDashboard from './pages/PageDashboard';
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
         <Route path="/login" element={<PageLogin />} />
         <Route path="/register" element={<PageRegister/>}/>
         <Route path="/home" element={<PageHome />} />
+        <Route path="/dashboard" element={<PageDashboard/>} />
       </Routes>
     </Router>
   )
