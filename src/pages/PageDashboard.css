@@ -1,42 +1,60 @@
 
+/* === Grundlayout === */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f4f4;
+  color: #111;
+  transition: background-color 0.3s, color 0.3s;
+}
+
 .dashboard-container {
   min-height: 100vh;
-  padding: 2rem 4rem;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f9f9f9;
   display: flex;
   flex-direction: column;
+  padding: 2rem 4rem;
   box-sizing: border-box;
 }
 
+/* === Header === */
 .dashboard-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 1.5rem;
   margin-bottom: 2rem;
-  border-bottom: 1px solid #ddd;
-  padding-bottom: 1rem;
+}
+
+.dashboard-header h1 {
+  font-size: 2rem;
+  margin: 0;
 }
 
 .user-info {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
 }
 
-.profil-button {
+.profil-button,
+.darkmode-toggle {
   background-color: #3366ff;
   color: white;
   border: none;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1.1rem;
   border-radius: 6px;
   cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s ease-in-out;
 }
 
-.profil-button:hover {
-  background-color: #254eda;
+.profil-button:hover,
+.darkmode-toggle:hover {
+  background-color: #274ac7;
 }
 
+/* === Hauptinhalt === */
 .dashboard-main {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -48,8 +66,9 @@
 .quiz-section {
   background-color: white;
   padding: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .quiz-section {
@@ -60,32 +79,37 @@
   margin-top: 1rem;
   background-color: #00b37e;
   color: white;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1.2rem;
   border: none;
   border-radius: 6px;
   cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s ease-in-out;
 }
 
 .quiz-button:hover {
   background-color: #019267;
 }
 
-.dashboard-footer {
-  text-align: center;
-  color: #666;
-  font-size: 0.9rem;
-  padding: 1rem 0;
-  border-top: 1px solid #ddd;
-  margin-top: auto;
-}
-
 .loader {
+  grid-column: span 2;
   text-align: center;
   font-size: 1.2rem;
-  color: #888;
+  color: #666;
   padding: 2rem;
 }
 
+/* === Footer === */
+.dashboard-footer {
+  text-align: center;
+  color: #888;
+  font-size: 0.9rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid #ccc;
+  margin-top: auto;
+}
+
+/* === Dark Mode === */
 body.dark-mode {
   background-color: #121212;
   color: #f1f1f1;
@@ -95,8 +119,18 @@ body.dark-mode .dashboard-container {
   background-color: #1e1e1e;
 }
 
+body.dark-mode .dashboard-header {
+  border-bottom-color: #333;
+}
+
+body.dark-mode .welcome-section,
 body.dark-mode .quiz-section {
   background-color: #2a2a2a;
+  color: #fff;
+}
+
+body.dark-mode .quiz-section {
+  background-color: #2f2f2f;
 }
 
 body.dark-mode .profil-button,
@@ -106,7 +140,13 @@ body.dark-mode .darkmode-toggle {
   color: #fff;
 }
 
-/* Responsive Layout */
+body.dark-mode .profil-button:hover,
+body.dark-mode .quiz-button:hover,
+body.dark-mode .darkmode-toggle:hover {
+  background-color: #666;
+}
+
+/* === Responsive === */
 @media (max-width: 900px) {
   .dashboard-main {
     grid-template-columns: 1fr;
@@ -116,5 +156,10 @@ body.dark-mode .darkmode-toggle {
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
+  }
+
+  .user-info {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
