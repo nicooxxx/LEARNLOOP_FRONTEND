@@ -3,6 +3,7 @@ import PageLogin from './pages/PageLogin';
 import PageRegister from './pages/PageRegister';
 import PageHome from './pages/PageHome';
 import PageQuizCreation from "./pages/QuizCreationPage";
+import PageDashboard from './pages/PageDashboard';
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Route path="/register" element={<PageRegister />} />
         <Route path="/home" element={<PageHome />} />
         <Route path="/quizCreator" element={<PageQuizCreation />} />
+        <Route path="/dashboard" element={<PageDashboard/>} />
       </Routes>
     </Router>
   );
