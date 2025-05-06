@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import PageLogin from './pages/PageLogin';
 import PageRegister from './pages/PageRegister';
 import PageHome from './pages/PageHome';
+import PageQuizCreation from "./pages/QuizCreationPage";
 import PageDashboard from './pages/PageDashboard';
 import Layout from './components/Layout';
 
@@ -14,6 +15,7 @@ function App() {
         <Route path="/register" element={<PageRegister />} />
         <Route path="/home" element={<Layout><PageHome /></Layout>} />
         <Route path="/dashboard" element={<Layout><PageDashboard /></Layout>} />
+        <Route path="/quizCreator" element={<PageQuizCreation />} />
       </Routes>
     </Router>
   );
