@@ -16,30 +16,34 @@ export default function QuizCreationPage() {
   const handleUpload = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const formData = new FormData();
+	const token = localStorage.getItem("token");
+  const formData = new FormData();
 
-    formData.append("title", title);
-    formData.append("description", description);
-    formData.append("content", content);
-    if (videoFile) {
-      formData.append("video", videoFile);
+  formData.append("title", title);
+  formData.append("description", description);
+  formData.append("content", content);
+  if (videoFile) {
+    formData.append("video", videoFile);
+  }
+
+  try {
+    const response = await fetch("api/quiz", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: formData,
+    });
+
+    if (response.ok) {
+      alert("Quiz erfolgreich hochgeladen!");
+    } else {
+      alert("Fehler beim Hochladen.");
     }
-
-    try {
-      const response = await fetch("api/quiz", {
-        method: "POST",
-        body: formData,
-      });
-
-      if (response.ok) {
-        alert("Quiz erfolgreich hochgeladen!");
-      } else {
-        alert("Fehler beim Hochladen.");
-      }
-    } catch (error) {
-      console.error("Fehler beim Upload:", error);
-      alert("Serverfehler.");
-    }
+  } catch (error) {
+    console.error("Fehler beim Upload:", error);
+    alert("Serverfehler.");
+  }
   };
 
   return (
@@ -66,6 +70,8 @@ export default function QuizCreationPage() {
           onChange={(e) => setContent(e.target.value)}
         />
         <input type="file" accept="video/*" onChange={handleFileChange} />
+        <br />
+        <button type="submit">Quiz hochladen</button>
       </form>
     </div>
   );
