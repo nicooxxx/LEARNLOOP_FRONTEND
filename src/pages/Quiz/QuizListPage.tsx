@@ -10,7 +10,7 @@ export default function QuizListPage() {
     const fetchQuizzes = async () => {
       const token = localStorage.getItem("token");
       try {
-        const res = await fetch("http://localhost:5000/api/quiz/all", {
+        const res = await fetch("/api/quiz/all", {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) {
@@ -34,7 +34,7 @@ export default function QuizListPage() {
     return <p style={{ textAlign: "center", color: "red" }}>{error}</p>;
 
   return (
-    <div style={{ padding: "2rem", maxWidth: 800, margin: "0 auto" }}>
+    <div>
       <h1 style={{ textAlign: "center" }}>Alle Quizze</h1>
 
       {quizzes.length === 0 ? (
@@ -42,20 +42,9 @@ export default function QuizListPage() {
       ) : (
         <ul style={{ listStyle: "none", padding: 0 }}>
           {quizzes.map((quiz) => (
-            <li
-              key={quiz._id}
-              style={{
-                border: "1px solid #ddd",
-                borderRadius: 8,
-                padding: "1rem",
-                marginBottom: "1rem",
-              }}
-            >
+            <li key={quiz._id}>
               <h2>
-                <Link
-                  to={`/quiz/${quiz.id}`}
-                  style={{ textDecoration: "none" }}
-                >
+                <Link to={`/quiz/${quiz._id}`}>
                   {quiz.title}
                 </Link>
               </h2>
@@ -67,7 +56,7 @@ export default function QuizListPage() {
                   controls
                 >
                   <source src={quiz.videoUrl} type="video/mp4" />
-                  Dein Browser unterstützt das Video‑Tag nicht.
+                  Dein Browser unterstützt das Format nicht.
                 </video>
               )}
             </li>
