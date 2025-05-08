@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function QuizCreationPage() {
   const [title, setTitle] = useState("");
@@ -25,7 +25,7 @@ export default function QuizCreationPage() {
     console.log("Sende Daten:", payload);
 
     try {
-      const response = await fetch("http://localhost:5000/api/quiz", {
+      const response = await fetch("/api/quiz", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -38,7 +38,8 @@ export default function QuizCreationPage() {
       console.log("response Json:", data);
 
       if (response.ok) {
-        alert("Quiz erfolgreich erstellt!");
+        //alert("Quiz erfolgreich erstellt!");
+        console.log("Quiz erfolgreich erstellt!");
       } else {
         console.error("Fehler beim Hochladen:", data);
         alert(`Fehler: ${data|| "Unbekannter Fehler"}`);
@@ -80,7 +81,9 @@ export default function QuizCreationPage() {
           onChange={(e) => setVideoUrl(e.target.value)}
         />
         <br />
-        <button type="submit">Quiz hochladen</button>
+        <button type="submit">
+          <Link to="/quiz-list">Quiz hochladen</Link>
+        </button>
       </form>
     </div>
   );

@@ -29,9 +29,12 @@ export default function QuizListPage() {
     fetchQuizzes();
   }, []); // leerer Array → wird nur einmal beim Mount ausgeführt
 
-  if (loading) return <p style={{ textAlign: "center" }}>Lädt…</p>;
-  if (error)
+  if (loading){
+    return <p style={{ textAlign: "center" }}>Lädt…</p>;
+  }
+  if (error){
     return <p style={{ textAlign: "center", color: "red" }}>{error}</p>;
+  }
 
   return (
     <div>

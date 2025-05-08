@@ -79,7 +79,9 @@ export default function QuizCreationPage() {
         />
         <input type="file" accept="video/*" onChange={handleFileChange} />
         <br />
-        <button type="submit">Quiz hochladen</button>
+        <button type="submit">
+          <Link to="/quiz-creator-mit-url">Quiz hochladen</Link>
+        </button>
       </form>
     </div>
   );
