@@ -1,16 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-interface Quiz {
-  id: string;
-  title: string;
-  description: string;
-  content: string;
-  videoUrl?: string; // Stelle sicher, dass dein Backend den Video‑Pfad als URL liefert
-}
-
 export default function QuizListPage() {
-  const [quizzes, setQuizzes] = useState<Quiz[]>([]);
+  const [quizzes, setQuizzes] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -18,13 +10,13 @@ export default function QuizListPage() {
     const fetchQuizzes = async () => {
       const token = localStorage.getItem("token");
       try {
-        const res = await fetch("/api/quiz", {
+        const res = await fetch("http://localhost:5000/api/quiz/all", {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) {
           throw new Error(`Status ${res.status}`);
         }
-        const data: Quiz[] = await res.json();
+        const data = await res.json();
         setQuizzes(data);
       } catch (err) {
         console.error("Fehler beim Laden der Quizze:", err);
@@ -51,7 +43,7 @@ export default function QuizListPage() {
         <ul style={{ listStyle: "none", padding: 0 }}>
           {quizzes.map((quiz) => (
             <li
-              key={quiz.id}
+              key={quiz._id}
               style={{
                 border: "1px solid #ddd",
                 borderRadius: 8,
