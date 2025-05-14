@@ -16,6 +16,8 @@ export default function QuizCreationPage() {
   const handleUpload = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    const token = localStorage.getItem("token");
+    console.log("Token in Frontend:", token); // Logge das Token
     const formData = new FormData();
 
     formData.append("title", title);
@@ -25,16 +27,26 @@ export default function QuizCreationPage() {
       formData.append("video", videoFile);
     }
 
+	// Logge die FormData, um zu sehen, was gesendet wird
+	for (let pair of formData.entries()) {
+		console.log(pair[0] + ": " + pair[1]);
+	  }
+
     try {
-      const response = await fetch("api/quiz", {
+      const response = await fetch("http://localhost:5000/api/quiz", {
         method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
         body: formData,
       });
 
       if (response.ok) {
         alert("Quiz erfolgreich hochgeladen!");
       } else {
-        alert("Fehler beim Hochladen.");
+        const errorData = await response.json();
+        console.error("Fehler beim Hochladen:", errorData.error);
+        alert(`Fehler: ${errorData.error || "Unbekannter Fehler"}`);
       }
     } catch (error) {
       console.error("Fehler beim Upload:", error);
@@ -48,24 +60,28 @@ export default function QuizCreationPage() {
 
       <form onSubmit={handleUpload}>
         <input
-          type="title"
+          type="text"
           placeholder="Titel"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
         <input
-          type="description"
+          type="text"
           placeholder="Beschreibung"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
         <input
-          type="content"
+          type="text"
           placeholder="Inhalt"
           value={content}
           onChange={(e) => setContent(e.target.value)}
         />
         <input type="file" accept="video/*" onChange={handleFileChange} />
+        <br />
+        <button type="submit">
+          <Link to="/quiz-creator-mit-url">Quiz hochladen</Link>
+        </button>
       </form>
     </div>
   );
