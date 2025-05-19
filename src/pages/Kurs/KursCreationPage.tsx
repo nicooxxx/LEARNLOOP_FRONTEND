@@ -22,10 +22,10 @@ export default function LiveMarkdown() {
 
     formData.append("title", title);
     formData.append("description", description);
-    formData.append("html", sanitizedHtml);
+    formData.append("content", sanitizedHtml);
 
     try {
-      const response = await fetch("api/Kurs", {
+      const response = await fetch("api/kurs", {
         method: "POST",
         body: formData,
       });

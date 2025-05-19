@@ -2,8 +2,13 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import PageLogin from './pages/PageLogin';
 import PageRegister from './pages/PageRegister';
 import PageHome from './pages/PageHome';
-import PageQuizCreation from "./pages/Quiz/QuizCreationPage";
 import PageDashboard from './pages/PageDashboard';
+import QuizListPage from './pages/Quiz/QuizListPage';
+import QuizPage from './pages/Quiz/QuizPage';
+import QuizCreationPageMItUrl from './pages/Quiz/QuizCreationPageMItUrl';
+import KursCreationPage from './pages/Kurs/KursCreationPage';
+import KursListPage from './pages/Kurs/KursListPage';
+import KursDetailPage from './pages/Kurs/KursDetailPage';
 
 function App() {
   return (
@@ -13,11 +18,15 @@ function App() {
         <Route path="/login" element={<PageLogin />} />
         <Route path="/register" element={<PageRegister />} />
         <Route path="/home" element={<PageHome />} />
-        <Route path="/quizCreator" element={<PageQuizCreation />} />
-        <Route path="/quiz-creator-mit-url" element={<QuizCreationPage />} />
+        <Route path="/dashboard" element={<PageDashboard/>} />
+        {/* Quiz Routes */}
+        <Route path="/quiz-creator" element={<QuizCreationPageMItUrl />} />
         <Route path="/quiz-list" element={<QuizListPage />} />
         <Route path="/quiz/:id" element={<QuizPage />} />
-        <Route path="/dashboard" element={<PageDashboard/>} />
+        {/* Kurs Routes */}
+        <Route path="/kurs-creator" element={<KursCreationPage/>} />
+        <Route path="/kurs-list" element={<KursListPage/>} />
+        <Route path="/kurs/:id" element={<KursDetailPage/>} />
       </Routes>
     </Router>
   );

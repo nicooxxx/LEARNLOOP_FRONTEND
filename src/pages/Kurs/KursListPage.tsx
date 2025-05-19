@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-export default function QuizListPage() {
-  const [quizzes, setQuizzes] = useState<any[]>([]);
+export default function KursListPage() {
+  const [kurse, setKurse] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -10,17 +10,17 @@ export default function QuizListPage() {
     const fetchQuizzes = async () => {
       const token = localStorage.getItem("token");
       try {
-        const res = await fetch("/api/quiz/all", {
+        const res = await fetch("/api/kurs/all", {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) {
           throw new Error(`Status ${res.status}`);
         }
         const data = await res.json();
-        setQuizzes(data);
+        setKurse(data);
       } catch (err) {
         console.error("Fehler beim Laden der Quizze:", err);
-        setError("Quizze konnten nicht geladen werden.");
+        setError("Kurse konnten nicht geladen werden.");
       } finally {
         setLoading(false);
       }
@@ -38,30 +38,20 @@ export default function QuizListPage() {
 
   return (
     <div>
-      <h1 style={{ textAlign: "center" }}>Alle Quizze</h1>
+      <h1 style={{ textAlign: "center" }}>Alle Kurse</h1>
 
-      {quizzes.length === 0 ? (
+      {kurse.length === 0 ? (
         <p style={{ textAlign: "center" }}>Keine Quizze gefunden.</p>
       ) : (
         <ul style={{ listStyle: "none", padding: 0 }}>
-          {quizzes.map((quiz) => (
-            <li key={quiz._id}>
+          {kurse.map((kurs) => (
+            <li key={kurs._id}>
               <h2>
-                <Link to={`/quiz/${quiz._id}`}>
-                  {quiz.title}
+                <Link to={`/kurs/${kurs._id}`}>
+                  {kurs.title}
                 </Link>
               </h2>
-              <p>{quiz.description}</p>
-              {quiz.videoUrl && (
-                <video
-                  width="100%"
-                  style={{ maxHeight: 240, borderRadius: 4 }}
-                  controls
-                >
-                  <source src={quiz.videoUrl} type="video/mp4" />
-                  Dein Browser unterstützt das Format nicht.
-                </video>
-              )}
+              <p>{kurs.description}</p>
             </li>
           ))}
         </ul>
