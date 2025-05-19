@@ -1,15 +1,55 @@
-import React, { useState } from 'react'
-import ReactMarkdown from 'react-markdown'
-import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
-import { docco } from 'react-syntax-highlighter/dist/esm/styles/hljs'
-import VisibilityIcon from '@material-ui/icons/Visibility'
-import './LiveMarkDown.css';
+import React, { useState } from "react";
+import ReactMarkdown from "react-markdown";
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import { docco } from "react-syntax-highlighter/dist/esm/styles/hljs";
+import VisibilityIcon from "@material-ui/icons/Visibility";
+//import "./LiveMarkDown.css";
 
 export default function LiveMarkdown() {
-  const [markdownInput, setMarkdownInput] = useState<string>('')
+  const [markdownInput, setMarkdownInput] = useState<string>("");
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    const formData = new FormData();
+
+    formData.append("title", title);
+    formData.append("description", description);
+    formData.append("markdown", markdownInput);
+
+    try {
+      const response = await fetch("api/quiz", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (response.ok) {
+        alert("Daten erfolgreich hochgeladen!");
+      } else {
+        alert("Fehler beim Hochladen.");
+      }
+    } catch (error) {
+      console.error("Fehler beim Upload:", error);
+      alert("Serverfehler.");
+    }
+  };
 
   return (
-    <div className="App">
+    <form className="App" onSubmit={handleSubmit}>
+      <input
+        type="title"
+        placeholder="Titel"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+      />
+      <input
+        type="description"
+        placeholder="Beschreibung"
+        value={description}
+        onChange={(e) => setDescription(e.target.value)}
+      />
       <div className="wrapper">
         <div className="head">
           <VisibilityIcon />
@@ -25,7 +65,7 @@ export default function LiveMarkdown() {
       <div className="wrapper">
         <div className="head">
           <VisibilityIcon />
-          PREVIEW 
+          PREVIEW
         </div>
         <ReactMarkdown
           components={{
@@ -35,20 +75,21 @@ export default function LiveMarkdown() {
           {markdownInput}
         </ReactMarkdown>
       </div>
-    </div>
-  )
+      <button type="submit">Send</button>
+    </form>
+  );
 }
 
 // Code-Komponente mit Typisierung und Syntax-Highlighting
 type CodeProps = {
-	inline?: boolean;
-	className?: string;
-	children?: React.ReactNode; // ← jetzt optional
-	[key: string]: any; // erlaubt zusätzliche Props von react-markdown
+  inline?: boolean;
+  className?: string;
+  children?: React.ReactNode; // ← jetzt optional
+  [key: string]: any; // erlaubt zusätzliche Props von react-markdown
 };
-  
+
 const CodeBlock = ({ inline, className, children, ...props }: CodeProps) => {
-  const match = /language-(\w+)/.exec(className || '')
+  const match = /language-(\w+)/.exec(className || "");
 
   return !inline && match ? (
     <SyntaxHighlighter
@@ -57,11 +98,11 @@ const CodeBlock = ({ inline, className, children, ...props }: CodeProps) => {
       PreTag="div"
       {...props}
     >
-      {String(children).replace(/\n$/, '')}
+      {String(children).replace(/\n$/, "")}
     </SyntaxHighlighter>
   ) : (
     <code className={className} {...props}>
       {children}
     </code>
-  )
-}
+  );
+};
