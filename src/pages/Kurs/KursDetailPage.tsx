@@ -1,33 +1,34 @@
+import DOMPurify from "dompurify";
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
-export default function QuizPage() {
+export default function KursDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const [quiz, setQuiz] = useState<any | null>(null);
+  const [kurs, setKurs] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const fetchQuiz = async () => {
+    const fetchKurs = async () => {
       const token = localStorage.getItem("token");
       try {
-        const res = await fetch(`/api/quiz/${id}`, {
+        const res = await fetch(`/api/kurs/${id}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) {
           throw new Error(`Status ${res.status}`);
         }
         const data: any = await res.json();
-        setQuiz(data);
+        setKurs(data);
       } catch (err) {
-        console.error("Fehler beim Laden des Quiz:", err);
-        setError("Das Quiz konnte nicht geladen werden.");
+        console.error("Fehler beim Laden des Kurs:", err);
+        setError("Der Kurs konnte nicht geladen werden.");
       } finally {
         setLoading(false);
       }
     };
 
-    fetchQuiz();
+    fetchKurs();
   }, [id]);
 
   if (loading) return <p style={{ textAlign: "center" }}>Lädt…</p>;
@@ -36,18 +37,14 @@ export default function QuizPage() {
 
   return (
     <div style={{ padding: "2rem", maxWidth: 800, margin: "0 auto" }}>
-      {quiz && quiz.videoUrl && (
+      {kurs && kurs.videoUrl && (
         <>
-          <h1 style={{ textAlign: "center" }}>{quiz.title}</h1>
-          <video
-            width="100%"
-            style={{ maxHeight: 480, borderRadius: 4 }}
-            controls
-          >
-            <source src={quiz.videoUrl} type="video/mp4" />
-            Dein Browser unterstützt das Format nicht.
-          </video>
-		  <p>{quiz.content}</p>
+          <h1 style={{ textAlign: "center" }}>{kurs.title}</h1>
+          <div
+            dangerouslySetInnerHTML={{
+              __html: DOMPurify.sanitize(kurs.content),
+            }}
+          />
         </>
       )}
     </div>
