@@ -3,6 +3,8 @@ import ReactMarkdown from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { docco } from "react-syntax-highlighter/dist/esm/styles/hljs";
 import VisibilityIcon from "@material-ui/icons/Visibility";
+import { marked } from "marked";
+import DOMPurify from "dompurify";
 //import "./LiveMarkDown.css";
 
 export default function LiveMarkdown() {
@@ -15,12 +17,15 @@ export default function LiveMarkdown() {
 
     const formData = new FormData();
 
+    const rawHtml = marked(markdownInput);
+    const sanitizedHtml = DOMPurify.sanitize(rawHtml);
+
     formData.append("title", title);
     formData.append("description", description);
-    formData.append("markdown", markdownInput);
+    formData.append("html", sanitizedHtml);
 
     try {
-      const response = await fetch("api/quiz", {
+      const response = await fetch("api/Kurs", {
         method: "POST",
         body: formData,
       });
