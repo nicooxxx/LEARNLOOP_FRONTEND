@@ -35,13 +35,13 @@ export default function QuizPage() {
   if (error)
     return <p style={{ textAlign: "center", color: "red" }}>{error}</p>;
 
+  console.log("Kurs-Content (Frontend):", quiz.content);
   const token = localStorage.getItem("token");
   const tokenPayload = token ? JSON.parse(atob(token.split(".")[1])) : null;
   const isAuthor = tokenPayload?.id === quiz?.authorId;
 
   return (
     <div className="quiz-container">
-      <>
         <h1 className="quiz-title">{quiz.title}</h1>
 
         <p className="quiz-content">{quiz.content}</p>
@@ -49,7 +49,7 @@ export default function QuizPage() {
         {quiz.questions?.map((frage: any, idx: number) => (
           <div key={frage._id} className="quiz-question">
             <h3>
-              Frage {idx + 1}: {frage.questionText}
+              Frage {idx + 1}: {frage.text}
             </h3>
             <ul className="quiz-answers">
               {frage.options.map((antwort: any, i: number) => {
@@ -64,13 +64,11 @@ export default function QuizPage() {
                 );
               })}
             </ul>
-
             {frage.explanation && isAuthor && (
               <p className="quiz-explanation">Erklärung: {frage.explanation}</p>
             )}
           </div>
         ))}
-      </>
     </div>
   );
 }
