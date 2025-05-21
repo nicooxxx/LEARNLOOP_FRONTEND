@@ -5,7 +5,7 @@ import { docco } from "react-syntax-highlighter/dist/esm/styles/hljs";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
-//import "./LiveMarkDown.css";
+import "./LiveMarkDown.css";
 
 export default function LiveMarkdown() {
   const [markdownInput, setMarkdownInput] = useState<string>("");
@@ -15,25 +15,48 @@ export default function LiveMarkdown() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const formData = new FormData();
+    const token = localStorage.getItem("token");
+    console.log("Token in Frontend:", token); // Logge das Token
 
     const rawHtml = marked(markdownInput);
+    console.log(rawHtml);
     const sanitizedHtml = DOMPurify.sanitize(rawHtml);
 
-    formData.append("title", title);
-    formData.append("description", description);
-    formData.append("content", sanitizedHtml);
+    const payload = {
+      title,
+      description,
+      content: sanitizedHtml,
+    };
+
+    // const formData = new FormData();
+
+    // const rawHtml = marked(markdownInput);
+    // const sanitizedHtml = DOMPurify.sanitize(rawHtml);
+
+    // formData.append("title", title);
+    // formData.append("description", description);
+    // formData.append("content", sanitizedHtml);
 
     try {
-      const response = await fetch("api/kurs", {
+      const response = await fetch("api/quiz", {
         method: "POST",
-        body: formData,
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
       });
 
       if (response.ok) {
         alert("Daten erfolgreich hochgeladen!");
       } else {
-        alert("Fehler beim Hochladen.");
+        const errorData = await response.json().catch(() => ({}));
+        console.error("Fehler beim Hochladen:", errorData);
+        alert(
+          `Fehler: ${
+            errorData?.error || response.statusText || "Unbekannter Fehler"
+          }`
+        );
       }
     } catch (error) {
       console.error("Fehler beim Upload:", error);
@@ -55,30 +78,33 @@ export default function LiveMarkdown() {
         value={description}
         onChange={(e) => setDescription(e.target.value)}
       />
-      <div className="wrapper">
-        <div className="head">
-          <VisibilityIcon />
-          MARKDOWN
+      <div className="editor-preview-container">
+        <div className="wrapper">
+          <div className="head">
+            <VisibilityIcon />
+            MARKDOWN
+          </div>
+          <textarea
+            autoFocus
+            className="textarea"
+            value={markdownInput}
+            onChange={(e) => setMarkdownInput(e.target.value)}
+          ></textarea>
         </div>
-        <textarea
-          autoFocus
-          className="textarea"
-          value={markdownInput}
-          onChange={(e) => setMarkdownInput(e.target.value)}
-        ></textarea>
-      </div>
-      <div className="wrapper">
-        <div className="head">
-          <VisibilityIcon />
-          PREVIEW
+
+        <div className="preview">
+          <div className="wrapper">
+            <div className="head">
+              <VisibilityIcon />
+              PREVIEW
+            </div>
+            <div className="preview-content">
+              <ReactMarkdown components={{ code: CodeBlock }}>
+                {markdownInput}
+              </ReactMarkdown>
+            </div>
+          </div>
         </div>
-        <ReactMarkdown
-          components={{
-            code: CodeBlock,
-          }}
-        >
-          {markdownInput}
-        </ReactMarkdown>
       </div>
       <button type="submit">Send</button>
     </form>

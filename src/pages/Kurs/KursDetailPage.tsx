@@ -1,4 +1,5 @@
 import DOMPurify from "dompurify";
+import { marked } from "marked";
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
@@ -8,11 +9,14 @@ export default function KursDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+
+
+
   useEffect(() => {
     const fetchKurs = async () => {
       const token = localStorage.getItem("token");
       try {
-        const res = await fetch(`/api/kurs/${id}`, {
+        const res = await fetch(`/api/quiz/${id}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) {
@@ -35,18 +39,26 @@ export default function KursDetailPage() {
   if (error)
     return <p style={{ textAlign: "center", color: "red" }}>{error}</p>;
 
+  console.log("Kurs-Content (Frontend):", kurs.content);
   return (
     <div style={{ padding: "2rem", maxWidth: 800, margin: "0 auto" }}>
-      {kurs && kurs.videoUrl && (
+
         <>
           <h1 style={{ textAlign: "center" }}>{kurs.title}</h1>
           <div
             dangerouslySetInnerHTML={{
-              __html: DOMPurify.sanitize(kurs.content),
+              __html: DOMPurify.sanitize(decodeHtml(kurs.content)),
             }}
           />
         </>
-      )}
+      
     </div>
   );
+}
+
+// Hilfsfuktion zum dekodieren
+function decodeHtml(html: string) {
+  const txt = document.createElement("textarea");
+  txt.innerHTML = html;
+  return txt.value;
 }

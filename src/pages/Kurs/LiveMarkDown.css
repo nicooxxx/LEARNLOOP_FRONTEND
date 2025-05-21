@@ -1,55 +1,79 @@
+
 .App {
 	display: flex;
-	gap: 2rem;
+	flex-direction: column;
+	gap: 1rem;
+	max-width: 100%;
+	margin: 0 auto;
 	padding: 2rem;
-	height: 100vh;
-	box-sizing: border-box;
+  }
+  
+  .App input {
+	width: 100%;
+	padding: 0.75rem;
+	font-size: 1rem;
+	border: 1px solid #ccc;
+	border-radius: 0.5rem;
   }
   
   .wrapper {
-	flex: 1;
+	border: 1px solid #ccc;
+	border-radius: 0.5rem;
+	background-color: #fff;
 	display: flex;
 	flex-direction: column;
-	border: 1px solid #ccc;
-	padding: 1rem;
-	border-radius: 8px;
-	overflow: hidden;
-	max-width: 100%;
+	height: 100%;
   }
   
+  /* Header für Markdown und Preview */
   .head {
+	padding: 0.75rem 1rem;
+	background-color: #f3f3f3;
 	font-weight: bold;
 	display: flex;
-	
 	align-items: center;
 	gap: 0.5rem;
-	margin-bottom: 0.5rem;
+	border-bottom: 1px solid #ddd;
   }
   
-/* Für Textarea */
-.textarea {
-	flex: 1;
-	resize: none;
+  .textarea {
+	min-height: 70vh;
+	min-width: 40ch;
 	font-family: monospace;
 	font-size: 1rem;
 	padding: 1rem;
-	border: 1px solid #ddd;
-	border-radius: 4px;
-	height: 100%;
-	width: 100%;
+  }
+  
+  button[type="submit"] {
+	padding: 0.75rem 1.5rem;
+	background-color: #007bff;
+	border: none;
+	border-radius: 0.5rem;
+	color: white;
+	font-size: 1rem;
+	cursor: pointer;
+  }
+  
+  button[type="submit"]:hover {
+	background-color: #0056b3;
+  }
+  
+  /* Flex-Layout für Editor und Vorschau */
+  .editor-preview-container, .preview {
+	display: flex;
+	flex-direction: row;
+	gap: 0.5rem;
+  }
+  
+  .editor-preview-container .wrapper, .preview .wrapper{
+	flex: 1;
+  }
+  
+.preview-content {
+	overflow-y: auto;
+	max-height: 100vh; 
+	padding: 0 .5rem 0 1rem;
 	box-sizing: border-box;
-	white-space: pre-wrap;         /* ✅ Zeilenumbruch */
-	word-wrap: break-word;         /* ✅ Längere Wörter umbrechen */
-	overflow-wrap: break-word;     /* ✅ Sicherheitshalber */
+	background-color: #fff;
   }
-  
-  .preview {
-	overflow: auto;
-	max-height: 80vh; /* Höhe beschränken */
-	max-width: 100%;
-	word-break: break-word; /* verhindert überlange Wörter */
-	padding: 1rem;
-  }
-  
-  
   
