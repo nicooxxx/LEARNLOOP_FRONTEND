@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import "./QuizPage.css";
 
 export default function QuizPage() {
   const { id } = useParams<{ id: string }>();
@@ -11,13 +12,13 @@ export default function QuizPage() {
     const fetchQuiz = async () => {
       const token = localStorage.getItem("token");
       try {
-        const res = await fetch(`/api/quiz/${id}`, {
+        const res = await fetch(`http://localhost:5000/api/quiz/${id}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) {
           throw new Error(`Status ${res.status}`);
         }
-        const data: any = await res.json();
+        const data = await res.json();
         setQuiz(data);
       } catch (err) {
         console.error("Fehler beim Laden des Quiz:", err);
@@ -31,25 +32,43 @@ export default function QuizPage() {
   }, [id]);
 
   if (loading) return <p style={{ textAlign: "center" }}>Lädt…</p>;
-  if (error)
-    return <p style={{ textAlign: "center", color: "red" }}>{error}</p>;
+  if (error) return <p style={{ textAlign: "center", color: "red" }}>{error}</p>;
+
+  const token = localStorage.getItem("token");
+  const tokenPayload = token ? JSON.parse(atob(token.split(".")[1])) : null;
+  const isAuthor = tokenPayload?.id === quiz?.authorId;
 
   return (
-    <div style={{ padding: "2rem", maxWidth: 800, margin: "0 auto" }}>
-      {quiz && quiz.videoUrl && (
-        <>
-          <h1 style={{ textAlign: "center" }}>{quiz.title}</h1>
-          <video
-            width="100%"
-            style={{ maxHeight: 480, borderRadius: 4 }}
-            controls
-          >
+  <div className="quiz-container">
+    {quiz && (
+      <>
+        <h1 className="quiz-title">{quiz.title}</h1>
+        {quiz.videoUrl && (
+          <video className="quiz-video" controls>
             <source src={quiz.videoUrl} type="video/mp4" />
             Dein Browser unterstützt das Format nicht.
           </video>
-		  <p>{quiz.content}</p>
-        </>
-      )}
-    </div>
-  );
+        )}
+        <p className="quiz-content">{quiz.content}</p>
+
+        {quiz.questions?.map((frage: any, idx: number) => (
+          <div key={frage._id} className="quiz-question">
+            <h3>Frage {idx + 1}: {frage.text}</h3>
+            <ul className="quiz-answers">
+              {frage.answers.map((antwort: any, i: number) => {
+                const isCorrect = isAuthor && frage.correctAnswerIndex === i;
+                return (
+                  <li key={i} className={isCorrect ? "correct" : ""}>
+                    {antwort}
+                    {isCorrect && <span style={{ marginLeft: "0.5rem" }}>✔</span>}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </>
+    )}
+  </div>
+);
 }
