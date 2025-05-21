@@ -32,43 +32,45 @@ export default function QuizPage() {
   }, [id]);
 
   if (loading) return <p style={{ textAlign: "center" }}>Lädt…</p>;
-  if (error) return <p style={{ textAlign: "center", color: "red" }}>{error}</p>;
+  if (error)
+    return <p style={{ textAlign: "center", color: "red" }}>{error}</p>;
 
   const token = localStorage.getItem("token");
   const tokenPayload = token ? JSON.parse(atob(token.split(".")[1])) : null;
   const isAuthor = tokenPayload?.id === quiz?.authorId;
 
   return (
-  <div className="quiz-container">
-    {quiz && (
+    <div className="quiz-container">
       <>
         <h1 className="quiz-title">{quiz.title}</h1>
-        {quiz.videoUrl && (
-          <video className="quiz-video" controls>
-            <source src={quiz.videoUrl} type="video/mp4" />
-            Dein Browser unterstützt das Format nicht.
-          </video>
-        )}
+
         <p className="quiz-content">{quiz.content}</p>
 
         {quiz.questions?.map((frage: any, idx: number) => (
           <div key={frage._id} className="quiz-question">
-            <h3>Frage {idx + 1}: {frage.text}</h3>
+            <h3>
+              Frage {idx + 1}: {frage.questionText}
+            </h3>
             <ul className="quiz-answers">
-              {frage.answers.map((antwort: any, i: number) => {
-                const isCorrect = isAuthor && frage.correctAnswerIndex === i;
+              {frage.options.map((antwort: any, i: number) => {
+                const isCorrect = isAuthor && frage.correctAnswers?.includes(i);
                 return (
                   <li key={i} className={isCorrect ? "correct" : ""}>
                     {antwort}
-                    {isCorrect && <span style={{ marginLeft: "0.5rem" }}>✔</span>}
+                    {isCorrect && (
+                      <span style={{ marginLeft: "0.5rem" }}>✔</span>
+                    )}
                   </li>
                 );
               })}
             </ul>
+
+            {frage.explanation && isAuthor && (
+              <p className="quiz-explanation">Erklärung: {frage.explanation}</p>
+            )}
           </div>
         ))}
       </>
-    )}
-  </div>
-);
+    </div>
+  );
 }
