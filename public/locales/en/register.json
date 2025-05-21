@@ -1,0 +1,14 @@
+{
+  "title": "Register at LearnLoop",
+  "subtitle": "Create your account and start your learning journey right away!",
+  "name": "Name",
+  "email": "Email",
+  "password": "Password",
+  "submit": "Register",
+  "back": "Back",
+  "loginLink": "Go to login",
+  "alreadyAccount": "Already have an account?",
+  "errorFields": "Please fill in all fields!",
+  "errorRegister": "Registration failed",
+  "errorServer": "Server error. Please try again later."
+}

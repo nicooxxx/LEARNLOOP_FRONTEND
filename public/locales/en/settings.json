@@ -1,0 +1,11 @@
+{
+  "title": "Settings",
+  "appearance": "Appearance",
+  "language": "Language",
+  "account": "Account",
+  "darkMode": "Dark Mode",
+  "lightMode": "Light Mode",
+  "dangerZone": "Danger Zone",
+  "deleteAccount": "Delete Account",
+  "rights": "All rights reserved."
+}

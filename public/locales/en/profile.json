@@ -1,0 +1,19 @@
+{
+  "title": "My Profile",
+  "name": "Name",
+  "email": "Email",
+  "role": "Role",
+  "roleValue": "Frontend Development",
+  "joined": "Joined on",
+  "lastActivity": "Last active",
+  "lastActivityValue": "3 days ago",
+  "level": "Level",
+  "xp": "Experience Points",
+  "edit": "Edit Profile",
+  "settings": "Settings",
+  "loading": "Loading profile data...",
+  "rights": "All rights reserved.",
+  "username": "Username",
+  "comments": "Comments",
+  "coins": "Coins"
+}

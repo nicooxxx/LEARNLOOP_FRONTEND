@@ -4,6 +4,8 @@ import PageRegister from './pages/PageRegister';
 import PageHome from './pages/PageHome';
 import PageDashboard from './pages/PageDashboard';
 import Layout from './components/Layout';
+import PageProfil from './pages/PageProfil';
+import PageSettings from './pages/PageSettings';
 
 function App() {
   return (
@@ -14,6 +16,8 @@ function App() {
         <Route path="/register" element={<PageRegister />} />
         <Route path="/home" element={<Layout><PageHome /></Layout>} />
         <Route path="/dashboard" element={<Layout><PageDashboard /></Layout>} />
+        <Route path="/profile" element={<PageProfil />} />
+        <Route path="/profile/settings" element={<PageSettings />} />
       </Routes>
     </Router>
   );
