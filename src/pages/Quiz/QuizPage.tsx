@@ -49,7 +49,7 @@ export default function QuizPage() {
         {quiz.questions?.map((frage: any, idx: number) => (
           <div key={frage._id} className="quiz-question">
             <h3>
-              Frage {idx + 1}: {frage.text}
+              Frage {idx + 1}: {frage.questionText}
             </h3>
             <ul className="quiz-answers">
               {frage.options.map((antwort: any, i: number) => {
