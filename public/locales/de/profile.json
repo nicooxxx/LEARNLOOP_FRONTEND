@@ -1,0 +1,17 @@
+{
+  "title": "Mein Profil",
+  "name": "Name",
+  "email": "E-Mail",
+  "role": "Rolle",
+  "roleValue": "Frontend-Entwicklung",
+  "joined": "Registriert seit",
+  "lastActivity": "Letzte Aktivität",
+  "lastActivityValue": "Vor 3 Tagen",
+  "level": "Level",
+  "xp": "Erfahrungspunkte",
+  "edit": "Profil bearbeiten",
+  "settings": "Einstellungen",
+  "username": "Benutzername",
+  "comments": "Kommentare",
+  "coins": "Coins"
+}

@@ -1,54 +1,59 @@
+
 import { ReactNode, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { useDarkMode } from "./DarkModeContext";
+import "./Layout.css"; 
+import { useTranslation } from 'react-i18next';
+
 
 export default function Layout({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const { darkMode, toggleDarkMode } = useDarkMode();
+  const { t } = useTranslation('layout');
+
+  const isActive = (path: string) => location.pathname === path;
 
   return (
-    <div className="min-h-screen flex flex-col font-sans bg-gray-50">
-      {/* Header */}
-      <header className="bg-white shadow-md">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-          <Link to="/" className="text-2xl font-bold text-gray-900">
-            LearnLoop
-          </Link>
+    <div className={`layout-container ${darkMode ? "dark-mode" : "light-mode"}`}>
+      <header className="main-header">
+        {/* Logo */}
+        <Link to="/" className="header-logo">
+          LearnLoop
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex space-x-6 text-sm">
-            <Link to="/dashboard" className="hover:text-blue-600">Dashboard</Link>
-            <Link to="/quiz" className="hover:text-blue-600">Quiz</Link>
-            <Link to="/profile" className="hover:text-blue-600">Profil</Link>
-            <Link to="/logout" className="hover:text-red-500">Logout</Link>
+        {/* Hamburger für mobile */}
+        <button className="hamburger-btn md-hide" onClick={() => setMenuOpen(!menuOpen)}>
+          ☰
+        </button>
+
+        {/* Navigation */}
+        <div className={`header-right ${menuOpen ? "mobile-open" : ""}`}>
+          <nav className="header-nav">
+            <Link to="/home" className={`nav-item ${isActive("/home") ? "active" : ""}`} onClick={() => setMenuOpen(false)}>{t('home')}</Link>
+            <Link to="/dashboard" className={`nav-item ${isActive("/dashboard") ? "active" : ""}`} onClick={() => setMenuOpen(false)}>{t('dashboard')}</Link>
+            <Link to="/kurse" className={`nav-item ${isActive("/kurse") ? "active" : ""}`} onClick={() => setMenuOpen(false)}>{t('courses')}</Link>
+            <Link to="/quiz" className={`nav-item ${isActive("/quiz") ? "active" : ""}`} onClick={() => setMenuOpen(false)}>{t('quiz')}</Link>
+            <Link to="/shop" className={`nav-item ${isActive("/shop") ? "active" : ""}`} onClick={() => setMenuOpen(false)}>{t('shop')}</Link>
+            <Link to="/profile" className={`nav-item ${isActive("/profile") ? "active" : ""}`} onClick={() => setMenuOpen(false)}>{t('profile')}</Link>
+            <Link to="/logout" className={`nav-item ${isActive("/logout") ? "active" : ""}`} onClick={() => setMenuOpen(false)}>{t('logout')}</Link>
+
           </nav>
 
-          {/* Mobile Burger */}
-          <button
-            className="md:hidden text-gray-700 focus:outline-none"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            ☰
-          </button>
-        </div>
+          {/*<button className="darkmode-toggle" onClick={toggleDarkMode}>
+            {darkMode ? "Light Mode" : "Dark Mode"}
+          </button>*/}
+          {/* Dark Mode Button wurde entfernt – befindet sich jetzt in den Einstellungen */}
 
-        {/* Mobile Menu */}
-        {menuOpen && (
-          <div className="md:hidden px-4 pb-4">
-            <Link to="/dashboard" className="block py-1">Dashboard</Link>
-            <Link to="/quiz" className="block py-1">Quiz</Link>
-            <Link to="/profile" className="block py-1">Profil</Link>
-            <Link to="/logout" className="block py-1 text-red-500">Logout</Link>
-          </div>
-        )}
+        </div>
       </header>
 
-      {/* Content */}
-      <main className="flex-1 max-w-4xl mx-auto w-full px-4 py-6">
-        {children}
-      </main>
+      {/* Inhalt */}
+      <main className="main-content">{children}</main>
 
       {/* Footer */}
-      <footer className="bg-gray-100 text-center text-sm text-gray-600 py-4">
-        © 2025 LearnLoop. Alle Rechte vorbehalten.
+      <footer className="main-footer">
+        © 2025 LearnLoop. {t('layout:rights')}
       </footer>
     </div>
   );
