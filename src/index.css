@@ -7,12 +7,14 @@
   --bg-dark: #121212;
 }
 
+/* Basislayout */
 body {
   margin: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* Light Mode */
 body.light-mode {
   --text-color: var(--text-light);
   --bg-color: var(--bg-light);
@@ -20,6 +22,7 @@ body.light-mode {
   color: var(--text-color);
 }
 
+/* Dark Mode */
 body.dark-mode {
   --text-color: var(--text-dark);
   --bg-color: var(--bg-dark);
@@ -27,7 +30,7 @@ body.dark-mode {
   color: var(--text-color);
 }
 
-/* Konsistente Button-Styles */
+/* Einheitliche Buttons */
 button {
   border-radius: 8px;
   padding: 0.6em 1.2em;
@@ -37,17 +40,25 @@ button {
   transition: all 0.25s;
 }
 
-.dark-mode {
-  --text-color: #f1f1f1;
-  --bg-color: #121212;
+/* Eingabefelder in Dark Mode */
+body.dark-mode input {
+  background: linear-gradient(to right, #3EE9FF, #FF89FF) !important;
+  color: black !important;
+  border: none !important;
 }
 
+body.dark-mode input::placeholder {
+  color: rgba(0, 0, 0, 0.6) !important;
+}
+
+
+/* Darkmode-Toggle Button */
 .darkmode-toggle {
   background-color: var(--primary);
   color: white;
 }
 
-/* Hamburger Menu Styling */
+/* Hamburger Menü */
 .md-hide {
   display: none;
 }
@@ -56,8 +67,19 @@ button {
   .md-hide {
     display: block;
   }
+
   .md-show {
     display: none;
   }
 }
 
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  background: linear-gradient(to right, #3EE9FF, #FF89FF) !important;
+  color: black !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 0.75rem 1rem !important;
+  font-weight: 500 !important;
+}
