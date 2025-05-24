@@ -1,114 +1,76 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import './PageRegister.css';
 
 export default function PageRegister() {
-  const [name, setname] = useState("");
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
-  const { t } = useTranslation('register');
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
-
     if (!name || !email || !password) {
-      setError(t('errorFields'));
+      setError('Bitte fülle alle Felder aus.');
       return;
     }
-
     setError('');
-
     try {
-      const response = await fetch("http://localhost:5000/api/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+      const res = await fetch('http://localhost:5000/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, password }),
       });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        navigate('/login');
-      } else {
-        setError(data.message || t('errorRegister'));
-      }
-    } catch (err) {
-      setError(t('errorServer'));
+      const data = await res.json();
+      if (res.ok) navigate('/login');
+      else setError(data.message || 'Fehler');
+    } catch {
+      setError('Serverfehler');
     }
   };
 
   return (
-    <div style={{
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      height: "100vh",
-      backgroundColor: "#f0f0f0",
-    }}>
-      <Link to="/login" style={{
-        position: "absolute",
-        top: "1rem",
-        left: "1rem",
-        backgroundColor: "#fff",
-        padding: "0.5rem 1rem",
-        borderRadius: "6px",
-        textDecoration: "none",
-        color: "#0f0f0f",
-        fontWeight: "bold",
-      }}>
-        ← {t('back')}
-      </Link>
+    <div className="register-container">
+      <div className="register-card">
+        <h1>Registrier dich bei LearnLoop</h1>
+        <p className="subtitle">Erstelle deinen Account und lege direkt los</p>
 
-      <div style={{
-        backgroundColor: "white",
-        padding: "2rem",
-        borderRadius: "8px",
-        boxShadow: "0 0 10px rgba(0,0,0,0.1)",
-        width: "350px",
-        textAlign: "center",
-      }}>
-        <h2 style={{ color: "#000000" }}>{t('title')}</h2>
-        <p style={{ color: "#000000", marginBottom: "1.5rem" }}>{t('subtitle')}</p>
+        {error && <div className="error-message">{error}</div>}
 
-        {error && (
-          <div style={{ color: "red", marginBottom: "1rem" }}>{error}</div>
-        )}
-
-        <form onSubmit={handleRegister} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <form onSubmit={handleRegister} className="register-form">
           <input
             type="text"
-            placeholder={t('name')}
+            placeholder="Username"
             value={name}
-            onChange={(e) => setname(e.target.value)}
-            style={{ width: "100%", padding: "0.5rem", marginBottom: "1rem" }}
+            onChange={(e) => setName(e.target.value)}
+            className="form-input"
           />
+          
           <input
             type="email"
-            placeholder={t('email')}
+            placeholder="E-Mail"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            style={{ width: "100%", padding: "0.5rem", marginBottom: "1rem" }}
+            className="form-input"
           />
+          
           <input
             type="password"
-            placeholder={t('password')}
+            placeholder="Passwort"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            style={{ width: "100%", padding: "0.5rem", marginBottom: "1rem" }}
+            className="form-input"
           />
-          <button type="submit" style={{ padding: "0.5rem 1rem", width: "40%" }}>
-            {t('submit')}
+
+          <button type="submit" className="register-button">
+            Registrieren
           </button>
         </form>
 
-        <div style={{ marginTop: "3rem", fontSize: "0.9rem", color: "#333" }}>
-          {t('alreadyAccount')}{" "}
-          <Link to="/login" style={{ color: "#007bff", textDecoration: "none" }}>
-            {t('loginLink')}
-          </Link>
-        </div>
+        <p className="login-text">
+          Du hast schon einen Account? <Link to="/login" className="login-link">Zum Login</Link>
+        </p>
       </div>
     </div>
   );
