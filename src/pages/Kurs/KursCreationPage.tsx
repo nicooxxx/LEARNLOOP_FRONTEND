@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { docco } from "react-syntax-highlighter/dist/esm/styles/hljs";
@@ -11,7 +11,44 @@ export default function LiveMarkdown() {
   const [markdownInput, setMarkdownInput] = useState<string>("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [uploadedFiles, setUploadedFiles] = useState<Array<{id: string; filename: string; mime: string}>>([]);
+  const [uploadedFiles, setUploadedFiles] = useState<
+    Array<{ id: string; filename: string; mime: string }>
+  >([]);
+  const [blobUrls, setBlobUrls] = useState<{ [id: string]: string }>({});
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+  
+    uploadedFiles.forEach(async (file) => {
+      if (blobUrls[file.id]) return; // schon geladen
+  
+      try {
+        const res = await fetch(`/api/media/view/${file.id}`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+  
+        if (!res.ok) {
+          console.error("Fehler beim Laden der Datei", file.filename);
+          return;
+        }
+  
+        const blob = await res.blob();
+        const objectUrl = URL.createObjectURL(blob);
+  
+        setBlobUrls((prev) => ({ ...prev, [file.id]: objectUrl }));
+      } catch (err) {
+        console.error("Fehler beim Laden der Datei", file.filename, err);
+      }
+    });
+  
+    return () => {
+      // Clean up blob URLs
+      Object.values(blobUrls).forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [uploadedFiles]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -92,7 +129,7 @@ export default function LiveMarkdown() {
     });
 
     const uploaded = await Promise.all(uploads);
-    setUploadedFiles((prev) => [...prev, ...uploaded.filter(Boolean) as any]);
+    setUploadedFiles((prev) => [...prev, ...(uploaded.filter(Boolean) as any)]);
   };
 
   const handleInsertMarkdown = (file: {
@@ -122,13 +159,14 @@ export default function LiveMarkdown() {
         value={description}
         onChange={(e) => setDescription(e.target.value)}
       />
- 
+
       <input type="file" multiple onChange={handleFileUpload} />
 
       <div className="file-gallery">
         {uploadedFiles.map((file) => {
-          const fileUrl = `/api/media/view/${file.id}`;
+          
           const isImage = file.mime.startsWith("image/");
+          const fileUrl = blobUrls[file.id];
 
           return (
             <div
@@ -137,7 +175,7 @@ export default function LiveMarkdown() {
               style={{ cursor: "pointer", margin: "10px" }}
               onClick={() => handleInsertMarkdown(file)}
             >
-              {isImage ? (
+              {isImage && fileUrl ? (
                 <img
                   src={fileUrl}
                   alt={file.filename}
