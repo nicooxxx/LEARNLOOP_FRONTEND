@@ -5,6 +5,8 @@ import { docco } from "react-syntax-highlighter/dist/esm/styles/hljs";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
+import { ResizableBox } from "react-resizable";
+import "react-resizable/css/styles.css";
 import "./LiveMarkDown.css";
 
 export default function LiveMarkdown() {
@@ -224,16 +226,57 @@ export default function LiveMarkdown() {
               <ReactMarkdown
                 components={{
                   code: CodeBlock,
-                  img: ({ src = "", alt }) => {
+                  img: ({ src = "", alt, title }) => {
                     const fileId = src.split("/").pop(); // extrahiere ID aus /api/media/view/:id
                     const blobUrl = blobUrls[fileId ?? ""];
 
+                    const { width, height } = parseTitleForSize(title ?? "");
+                    const [currentSize, setCurrentSize] = useState({
+                      width,
+                      height,
+                    });
+
+                    const handleResizeStop = (
+                      e: React.SyntheticEvent,
+                      data: { size: { width: number; height: number } }
+                    ) => {
+                      setCurrentSize(data.size);
+
+                      // Update Markdown-Input → suche und ersetze die aktuelle Bildzeile
+                      setMarkdownInput((prev) => {
+                        const lines = prev.split("\n");
+                        return lines
+                          .map((line) => {
+                            if (line.includes(src)) {
+                              return `![${alt}](${src} "width=${data.size.width} height=${data.size.height}")`;
+                            }
+                            return line;
+                          })
+                          .join("\n");
+                      });
+                    };
+
                     return blobUrl ? (
-                      <img
-                        src={blobUrl}
-                        alt={alt}
-                        style={{ maxWidth: "100%" }}
-                      />
+                      <ResizableBox
+                        width={currentSize.width}
+                        height={currentSize.height}
+                        lockAspectRatio
+                        resizeHandles={["se"]}
+                        minConstraints={[100, 100]}
+                        maxConstraints={[1000, 1000]}
+                        onResizeStop={handleResizeStop}
+                      >
+                        <img
+                          src={blobUrl}
+                          alt={alt}
+                          style={{
+                            maxWidth: "100%",
+                            height: "100%",
+                            objectFit: "contain",
+                            display: "block",
+                          }}
+                        />
+                      </ResizableBox>
                     ) : (
                       <span style={{ color: "red" }}>
                         🔒 Bild nicht verfügbar
@@ -279,3 +322,13 @@ const CodeBlock = ({ inline, className, children, ...props }: CodeProps) => {
     </code>
   );
 };
+
+function parseTitleForSize(title: string | undefined) {
+  if (!title) return { width: 300, height: 200 };
+  const widthMatch = title.match(/width=(\d+)/);
+  const heightMatch = title.match(/height=(\d+)/);
+  return {
+    width: widthMatch ? parseInt(widthMatch[1]) : 300,
+    height: heightMatch ? parseInt(heightMatch[1]) : 200,
+  };
+}
