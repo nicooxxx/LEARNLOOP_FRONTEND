@@ -19,31 +19,31 @@ export default function LiveMarkdown() {
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (!token) return;
-  
+
     uploadedFiles.forEach(async (file) => {
       if (blobUrls[file.id]) return; // schon geladen
-  
+
       try {
         const res = await fetch(`/api/media/view/${file.id}`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
         });
-  
+
         if (!res.ok) {
           console.error("Fehler beim Laden der Datei", file.filename);
           return;
         }
-  
+
         const blob = await res.blob();
         const objectUrl = URL.createObjectURL(blob);
-  
+
         setBlobUrls((prev) => ({ ...prev, [file.id]: objectUrl }));
       } catch (err) {
         console.error("Fehler beim Laden der Datei", file.filename, err);
       }
     });
-  
+
     return () => {
       // Clean up blob URLs
       Object.values(blobUrls).forEach((url) => URL.revokeObjectURL(url));
@@ -164,7 +164,6 @@ export default function LiveMarkdown() {
 
       <div className="file-gallery">
         {uploadedFiles.map((file) => {
-          
           const isImage = file.mime.startsWith("image/");
           const fileUrl = blobUrls[file.id];
 
@@ -222,7 +221,27 @@ export default function LiveMarkdown() {
               PREVIEW
             </div>
             <div className="preview-content">
-              <ReactMarkdown components={{ code: CodeBlock }}>
+              <ReactMarkdown
+                components={{
+                  code: CodeBlock,
+                  img: ({ src = "", alt }) => {
+                    const fileId = src.split("/").pop(); // extrahiere ID aus /api/media/view/:id
+                    const blobUrl = blobUrls[fileId ?? ""];
+
+                    return blobUrl ? (
+                      <img
+                        src={blobUrl}
+                        alt={alt}
+                        style={{ maxWidth: "100%" }}
+                      />
+                    ) : (
+                      <span style={{ color: "red" }}>
+                        🔒 Bild nicht verfügbar
+                      </span>
+                    );
+                  },
+                }}
+              >
                 {markdownInput}
               </ReactMarkdown>
             </div>
