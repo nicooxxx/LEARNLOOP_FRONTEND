@@ -11,6 +11,7 @@ export default function LiveMarkdown() {
   const [markdownInput, setMarkdownInput] = useState<string>("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [uploadedFiles, setUploadedFiles] = useState<Array<{id: string; filename: string; mime: string}>>([]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -19,7 +20,7 @@ export default function LiveMarkdown() {
     console.log("Token in Frontend:", token); // Logge das Token
 
     const rawHtml = marked(markdownInput);
-    console.log(rawHtml);
+    // console.log(rawHtml);
     const sanitizedHtml = DOMPurify.sanitize(rawHtml);
 
     const payload = {
@@ -64,6 +65,49 @@ export default function LiveMarkdown() {
     }
   };
 
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const token = localStorage.getItem("token");
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    const uploads = Array.from(files).map(async (file) => {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const response = await fetch("/api/media/upload", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData,
+      });
+
+      if (!response.ok) {
+        console.error("Fehler beim Upload:", await response.json());
+        return null;
+      }
+
+      const { id } = await response.json();
+      return { id, filename: file.name, mime: file.type };
+    });
+
+    const uploaded = await Promise.all(uploads);
+    setUploadedFiles((prev) => [...prev, ...uploaded.filter(Boolean) as any]);
+  };
+
+  const handleInsertMarkdown = (file: {
+    id: string;
+    filename: string;
+    mime: string;
+  }) => {
+    const fileUrl = `/api/media/view/${file.id}`;
+    const markdownSnippet = file.mime.startsWith("image/")
+      ? `![${file.filename}](${fileUrl})`
+      : `[${file.filename}](${fileUrl})`;
+
+    setMarkdownInput((prev) => prev + "\n" + markdownSnippet);
+  };
+
   return (
     <form className="App" onSubmit={handleSubmit}>
       <input
@@ -78,6 +122,47 @@ export default function LiveMarkdown() {
         value={description}
         onChange={(e) => setDescription(e.target.value)}
       />
+ 
+      <input type="file" multiple onChange={handleFileUpload} />
+
+      <div className="file-gallery">
+        {uploadedFiles.map((file) => {
+          const fileUrl = `/api/media/view/${file.id}`;
+          const isImage = file.mime.startsWith("image/");
+
+          return (
+            <div
+              key={file.id}
+              className="file-item"
+              style={{ cursor: "pointer", margin: "10px" }}
+              onClick={() => handleInsertMarkdown(file)}
+            >
+              {isImage ? (
+                <img
+                  src={fileUrl}
+                  alt={file.filename}
+                  style={{ width: "100px", borderRadius: "4px" }}
+                />
+              ) : (
+                <div
+                  style={{
+                    width: "100px",
+                    height: "80px",
+                    border: "1px solid gray",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderRadius: "4px",
+                  }}
+                >
+                  📄 {file.filename}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
       <div className="editor-preview-container">
         <div className="wrapper">
           <div className="head">
