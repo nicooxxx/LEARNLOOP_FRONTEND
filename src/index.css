@@ -1,3 +1,8 @@
+
+/* ========================
+   index.css
+   ======================== */
+
 :root {
   --primary: #ff00ff;
   --secondary: #00e0ff;
@@ -5,16 +10,15 @@
   --text-dark: #f1f1f1;
   --bg-light: #f9f9f9;
   --bg-dark: #121212;
+
+  --background: #f4f4f4;
+  --card-background: white;
+  --text-primary: black;
+  --text-secondary: black;
+  --input-background: #f4f4f4;
+  --input-text: black;
 }
 
-/* Basislayout */
-body {
-  margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-/* Dark Mode */
 body.dark-mode {
   --background: #0A1429;
   --card-background: #0A1429;
@@ -24,18 +28,14 @@ body.dark-mode {
   --input-text: white;
 }
 
-/* Light Mode */
-body.light-mode {
-  --background: #f4f4f4;
-  --card-background: white;
-  --text-primary: black;
-  --text-secondary: black;
-  --input-background: #f4f4f4;
-  --input-text: black;
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  background-color: var(--background);
+  color: var(--text-primary);
 }
 
-
-/* Einheitliche Buttons */
 button {
   border-radius: 8px;
   padding: 0.6em 1.2em;
@@ -45,46 +45,32 @@ button {
   transition: all 0.25s;
 }
 
-/* Eingabefelder in Dark Mode */
-body.dark-mode input {
-  background: linear-gradient(to right, #3EE9FF, #FF89FF) !important;
-  color: black !important;
-  border: none !important;
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  background-color: var(--input-background);
+  color: var(--input-text);
+  border: none;
+  border-radius: 0;
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+}
+
+input::placeholder {
+  color: rgba(0, 0, 0, 0.4);
 }
 
 body.dark-mode input::placeholder {
-  color: rgba(0, 0, 0, 0.6) !important;
+  color: rgba(255, 255, 255, 0.6);
 }
 
-
-/* Darkmode-Toggle Button */
 .darkmode-toggle {
   background-color: var(--primary);
   color: white;
 }
 
-/* Hamburger Menü */
-.md-hide {
-  display: none;
-}
-
+.md-hide { display: none; }
 @media (max-width: 767px) {
-  .md-hide {
-    display: block;
-  }
-
-  .md-show {
-    display: none;
-  }
-}
-
-input[type="text"],
-input[type="email"],
-input[type="password"] {
-  background: linear-gradient(90deg, #FC56E4, #3EE9FF);
-  color: black;
-  border: none;
-  border-radius: 0;
-  padding: 0.75rem 1rem;
-  font-weight: 500;
+  .md-hide { display: block; }
+  .md-show { display: none; }
 }

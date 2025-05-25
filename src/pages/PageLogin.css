@@ -1,7 +1,10 @@
 
-/* Outer Wrapper */
+/* ========================
+   PageLogin.css & PageRegister.css 
+   ======================== */
+
 .outer-wrapper {
-  background-color: #0A1429;
+  background-color: var(--background);
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -9,86 +12,87 @@
   padding: 1rem;
 }
 
-/* Farbiger Rahmen mit Gradient */
 .gradient-box {
-  background: conic-gradient(from 180deg at 50% 50%, #3EE9FF 55.37379741668701deg, #FC56E4 237.05185174942017deg);
+  background: linear-gradient(90deg, #FC56E4, #3EE9FF);
   padding: 3px;
   border-radius: 0;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: none;
   width: 100%;
-  max-width: 460px;
-  min-height: 770px;
+  max-width: 420px;
+  min-height: 800px;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Innerer Inhalt */
-.register-card,
-.login-card {
-  background-color: #0A1429;
-  width: 420px; /* Fixbreite */
-  margin: 0 auto; /* zentrieren */
+.login-card,
+.register-card {
+  width: 320px;
   padding: 2.5rem 2rem;
-  border-radius: 0;
+  border-radius: 8px;
   text-align: center;
-  color: white;
-  min-height: 500px; 
+  background-color: var(--card-background);
+  color: var(--text-primary);
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-height: 400px;
 }
 
-/* Überschriften und Texte */
-.login-card h1 {
+.login-card h1,
+.register-card h1,
+.login-card h2 {
   font-size: 1.6rem;
   font-weight: bold;
   margin-bottom: 0.8rem;
 }
 
-.subtitle {
-  color: #B8C5D6;
+.subtitle,
+.login-subtitle {
   margin-bottom: 2rem;
   font-size: 1rem;
+  color: var(--text-secondary);
 }
 
-/* Formularstruktur */
-.login-form {
+.login-form,
+.register-form {
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
 }
 
-/* Input Wrapper mit Gradient-Hintergrund */
 .input-wrapper {
-  background: linear-gradient(90deg, #FC56E4, #3EE9FF);
+  background: linear-gradient(90deg, #3EE9FF, #FC56E4);
   padding: 2px;
   border-radius: 0;
   margin-bottom: 1rem;
 }
 
 .input-wrapper input {
-  background-color: #0A1429;
-  border: none;
-  margin: 0;
   width: 100%;
   padding: 0.75rem 1rem;
+  border: none;
   outline: none;
-  font-size: 1rem;
   border-radius: 0;
-  color: white;
+  font-size: 1rem;
+  background-color: var(--input-background);
+  color: var(--input-text);
   font-weight: 500;
   box-sizing: border-box;
 }
 
 .input-wrapper input::placeholder {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .input-wrapper input::placeholder {
   color: rgba(255, 255, 255, 0.6);
 }
 
-
-/* Button */
-.login-button {
-  background: linear-gradient(90deg, #3EE9FF, #FC56E4);
+.login-button,
+.register-button {
+  background: linear-gradient(90deg, #FC56E4, #3EE9FF);
   border: none;
   border-radius: 0;
   padding: 0.8rem;
@@ -102,15 +106,16 @@
   align-self: center;
 }
 
-.login-button:hover {
+.login-button:hover,
+.register-button:hover {
   opacity: 0.9;
 }
 
-/* Link darunter */
-.login-text {
-  color: #B8C5D6;
+.login-text,
+.login-footer {
   font-size: 0.9rem;
   margin-top: 2rem;
+  color: var(--text-secondary);
 }
 
 .login-link {
@@ -123,44 +128,13 @@
   text-decoration: underline;
 }
 
-/* Fehlermeldung */
-.error-message {
+.error-message,
+.error-box {
   background-color: #ff5555;
   color: white;
   padding: 0.8rem;
   border-radius: 0;
-  margin-bottom: 1rem;
   font-size: 0.9rem;
+  margin-bottom: 1rem;
 }
 
-body.dark-mode .outer-wrapper {
-  background-color: #0A1429;
-}
-
-body.light-mode .outer-wrapper {
-  background-color: #f4f4f4;
-}
-
-/* Input-Felder */
-.input-wrapper input {
-  background-color: #0A1429;
-  color: white;
-}
-
-body.light-mode .input-wrapper input {
-  background-color: #f9f9f9;
-  color: #111;
-}
-
-.input-wrapper input::placeholder {
-  color: rgba(255, 255, 255, 0.6);
-}
-
-body.light-mode .input-wrapper input::placeholder {
-  color: rgba(0, 0, 0, 0.4);
-}
-
-body.light-mode .login-card {
-  background-color: #f9f9f9;
-  color: #111;
-}
