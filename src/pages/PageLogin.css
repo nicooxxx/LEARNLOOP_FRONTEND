@@ -5,10 +5,11 @@
 
 .outer-wrapper {
   background-color: var(--background);
+  height: 100%;
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
   padding: 1rem;
 }
 
@@ -19,7 +20,7 @@
   box-shadow: none;
   width: 100%;
   max-width: 420px;
-  min-height: 800px;
+  min-height: 95vh;
   height: 100%;
   display: flex;
   align-items: center;
@@ -138,3 +139,40 @@ body.dark-mode .input-wrapper input::placeholder {
   margin-bottom: 1rem;
 }
 
+
+/*  Viewport Responsive Erweiterung */
+
+@media (min-width: 768px) {
+  .gradient-box {
+    max-width: 600px; 
+    min-height: 95vh;
+  }
+
+  .login-card,
+  .register-card {
+    width: 100%;
+    max-width: 500px;
+    min-height: 600px;
+  }
+}
+
+@media (max-width: 480px) {
+  .outer-wrapper {
+    padding: 0.5rem;
+  }
+
+  .gradient-box {
+    max-width: 90%;
+    min-height: 900px;
+  }
+
+  .login-card,
+  .register-card {
+    padding: 1.5rem 1rem;
+  }
+
+  .login-button,
+  .register-button {
+    width: 100%;
+  }
+}

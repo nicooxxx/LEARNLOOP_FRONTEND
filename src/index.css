@@ -28,6 +28,10 @@ body.dark-mode {
   --input-text: white;
 }
 
+html, body {
+  height: 100%;
+}
+
 body {
   margin: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
