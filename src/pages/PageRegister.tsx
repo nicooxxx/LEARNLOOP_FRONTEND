@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+
+import React, { useState, useEffect } from 'react'; // useEffect hier importieren
 import { Link, useNavigate } from 'react-router-dom';
 import { useDarkMode } from '../components/DarkModeContext';
+import { useTranslation } from 'react-i18next';
 import './PageRegister.css';
 import './PageLogin.css';
 
@@ -11,11 +13,19 @@ export default function PageRegister() {
   const [error, setError] = useState('');
   const navigate = useNavigate();
   const { darkMode } = useDarkMode();
+  const { t } = useTranslation('register');
+  
+
+  useEffect(() => {
+    setName('');
+    setEmail('');
+    setPassword('');
+  }, []); 
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !email || !password) {
-      setError('Bitte fülle alle Felder aus.');
+      setError(t('errorFields'));
       return;
     }
 
@@ -30,10 +40,10 @@ export default function PageRegister() {
       if (res.ok) {
         navigate('/login');
       } else {
-        setError(data.message || 'Fehler');
+        setError(data.message || t('errorRegister'));
       }
     } catch {
-      setError('Serverfehler');
+      setError(t('errorServer'));
     }
   };
 
@@ -41,8 +51,8 @@ export default function PageRegister() {
     <div className={`outer-wrapper ${darkMode ? 'dark-mode' : 'light-mode'}`}>
       <div className="gradient-box">
         <div className="register-card">
-          <h1>Registrier dich bei LearnLoop</h1>
-          <p className="subtitle">Erstelle deinen Account und lege direkt los</p>
+          <h1>{t('title')}</h1>
+          <p className="subtitle">{t('subtitle')}</p>
 
           {error && <div className="error-message">{error}</div>}
 
@@ -50,39 +60,41 @@ export default function PageRegister() {
             <div className="input-wrapper">
               <input
                 type="text"
-                placeholder="Username"
+                placeholder={t('name')}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                autoComplete="new-name"
               />
             </div>
             <div className="input-wrapper">
               <input
                 type="email"
-                placeholder="E-Mail"
+                placeholder={t('email')}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                autoComplete="new-email"
               />
             </div>
             <div className="input-wrapper">
               <input
                 type="password"
-                placeholder="Passwort"
+                placeholder={t('password')}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                autoComplete="new-password"
               />
             </div>
             <button type="submit" className="register-button">
-              Registrieren
+              {t('submit')}
             </button>
           </form>
 
           <p className="login-text">
-            Du hast schon einen Account?{' '}
-            <Link to="/login" className="login-link">Zum Login</Link>
+            {t('alreadyAccount')}{' '}
+            <Link to="/login" className="login-link">{t('loginLink')}</Link>
           </p>
         </div>
       </div>
     </div>
   );
 }
-

@@ -1,6 +1,8 @@
+
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDarkMode } from '../components/DarkModeContext';
+import { useTranslation } from 'react-i18next';
 import './PageLogin.css';
 
 export default function PageLogin() {
@@ -10,6 +12,7 @@ export default function PageLogin() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { darkMode } = useDarkMode();
+  const { t } = useTranslation('login');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,10 +32,10 @@ export default function PageLogin() {
         localStorage.setItem('token', data.token);
         navigate('/home');
       } else {
-        setError(data.message || 'Login fehlgeschlagen.');
+        setError(t('errorLogin'));
       }
     } catch {
-      setError('Serverfehler. Bitte versuche es erneut.');
+      setError(t('errorServer'));
     } finally {
       setLoading(false);
     }
@@ -42,11 +45,8 @@ export default function PageLogin() {
     <div className={`outer-wrapper ${darkMode ? 'dark-mode' : 'light-mode'}`}>
       <div className="gradient-box">
         <div className="login-card">
-          <h2>Willkommen bei LearnLoop</h2>
-          <p className="login-subtitle">
-            Dein smarter Begleiter fürs tägliche Lernen.<br />
-            Melde dich jetzt an und starte deine Lernreise – effizient, motiviert und auf dich zugeschnitten!
-          </p>
+          <h2>{t('title')}</h2>
+          <p className="login-subtitle">{t('subtitle')}</p>
 
           {error && <div className="error-message">{error}</div>}
 
@@ -54,7 +54,7 @@ export default function PageLogin() {
             <div className="input-wrapper">
               <input
                 type="text"
-                placeholder="Username"
+                placeholder={t('username')}
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 disabled={loading}
@@ -63,20 +63,22 @@ export default function PageLogin() {
             <div className="input-wrapper">
               <input
                 type="password"
-                placeholder="Passwort"
+                placeholder={t('password')}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={loading}
               />
             </div>
             <button type="submit" className="login-button" disabled={loading}>
-              {loading ? 'Lädt...' : 'Login'}
+              {loading ? t('loading') : t('login')}
             </button>
           </form>
 
           <p className="login-text">
-            Du hast noch keinen Account?{' '}
-            <Link to="/register" className="login-link">Jetzt registrieren</Link>
+            {t('noAccount')}{' '}
+            <Link to="/register" className="login-link">
+              {t('register')}
+            </Link>
           </p>
         </div>
       </div>
