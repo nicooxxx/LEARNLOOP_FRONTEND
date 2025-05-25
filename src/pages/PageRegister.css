@@ -11,12 +11,12 @@
 
 /* Gradient Rahmen */
 .gradient-box {
-  background: linear-gradient(135deg, #3EE9FF, #FF89FF);
+  background: linear-gradient(90deg, #FC56E4, #3EE9FF);
   padding: 3px;
-  border-radius: 24px;
+  border-radius: 0;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
   width: 100%;
-  max-width: 420px;
+  max-width: 460px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -25,9 +25,10 @@
 /* Login- und Register-Card */
 .login-card,
 .register-card {
-  width: 100%;
+  width: 420px; /* Fixbreite */
+  margin: 0 auto; /* zentrieren */
   padding: 2.5rem 2rem;
-  border-radius: 20px;
+  border-radius: 0;
   text-align: center;
   background-color: var(--card-background);
   color: var(--text-primary);
@@ -59,9 +60,9 @@
 
 /* Input Wrapper mit Gradient-Rahmen */
 .input-wrapper {
-  background: linear-gradient(to right, #3EE9FF, #FF89FF);
+  background: linear-gradient(90deg, #3EE9FF, #FC56E4 );
   padding: 2px;
-  border-radius: 8px;
+  border-radius: 0;
 }
 
 .input-wrapper input {
@@ -69,7 +70,7 @@
   padding: 0.75rem 1rem;
   border: none;
   outline: none;
-  border-radius: 8px;
+  border-radius: 0;
   font-size: 1rem;
   background-color: var(--input-background);
   color: var(--input-text);
@@ -83,9 +84,9 @@
 /* Button */
 .login-button,
 .register-button {
-  background: linear-gradient(to right, #3EE9FF, #FF89FF);
+  background: linear-gradient(90deg, #FC56E4, #3EE9FF);
   border: none;
-  border-radius: 10px;
+  border-radius: 0;
   padding: 0.8rem;
   font-size: 1rem;
   font-weight: bold;
@@ -126,7 +127,7 @@
   background-color: #ff5555;
   color: white;
   padding: 0.8rem;
-  border-radius: 8px;
+  border-radius: 0;
   font-size: 0.9rem;
   margin-bottom: 1rem;
 }
