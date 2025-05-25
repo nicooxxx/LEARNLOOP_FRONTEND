@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useDarkMode } from '../components/DarkModeContext';
 import './PageLogin.css';
 
 export default function PageLogin() {
@@ -8,6 +9,7 @@ export default function PageLogin() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { darkMode } = useDarkMode();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,7 +31,7 @@ export default function PageLogin() {
       } else {
         setError(data.message || 'Login fehlgeschlagen.');
       }
-    } catch (err) {
+    } catch {
       setError('Serverfehler. Bitte versuche es erneut.');
     } finally {
       setLoading(false);
@@ -37,7 +39,7 @@ export default function PageLogin() {
   };
 
   return (
-    <div className="outer-wrapper">
+    <div className={`outer-wrapper ${darkMode ? 'dark-mode' : 'light-mode'}`}>
       <div className="gradient-box">
         <div className="login-card">
           <h2>Willkommen bei LearnLoop</h2>
@@ -46,35 +48,33 @@ export default function PageLogin() {
             Melde dich jetzt an und starte deine Lernreise – effizient, motiviert und auf dich zugeschnitten!
           </p>
 
-          {error && <div className="error-box">{error}</div>}
+          {error && <div className="error-message">{error}</div>}
 
           <form onSubmit={handleSubmit} className="login-form">
             <div className="input-wrapper">
-            <input
-              type="text"
-              placeholder="Username"
-              className="login-input"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              disabled={loading}
-            />
+              <input
+                type="text"
+                placeholder="Username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                disabled={loading}
+              />
             </div>
             <div className="input-wrapper">
-            <input
-              type="password"
-              placeholder="Passwort"
-              className="login-input"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              disabled={loading}
-            />
+              <input
+                type="password"
+                placeholder="Passwort"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={loading}
+              />
             </div>
             <button type="submit" className="login-button" disabled={loading}>
               {loading ? 'Lädt...' : 'Login'}
             </button>
           </form>
 
-          <p className="login-footer">
+          <p className="login-text">
             Du hast noch keinen Account?{' '}
             <Link to="/register" className="login-link">Jetzt registrieren</Link>
           </p>

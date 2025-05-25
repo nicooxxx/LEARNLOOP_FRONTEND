@@ -131,3 +131,35 @@
   margin-bottom: 1rem;
   font-size: 0.9rem;
 }
+
+body.dark-mode .outer-wrapper {
+  background-color: #0A1429;
+}
+
+body.light-mode .outer-wrapper {
+  background-color: #f4f4f4;
+}
+
+/* Input-Felder */
+.input-wrapper input {
+  background-color: #0A1429;
+  color: white;
+}
+
+body.light-mode .input-wrapper input {
+  background-color: #f9f9f9;
+  color: #111;
+}
+
+.input-wrapper input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+body.light-mode .input-wrapper input::placeholder {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+body.light-mode .login-card {
+  background-color: #f9f9f9;
+  color: #111;
+}
