@@ -49,16 +49,13 @@ button {
   transition: all 0.25s;
 }
 
-input[type="text"],
-input[type="email"],
-input[type="password"] {
+.standard-input {
   background-color: var(--input-background);
   color: var(--input-text);
-  border: none;
-  border-radius: 0;
   padding: 0.75rem 1rem;
   font-weight: 500;
 }
+
 
 input::placeholder {
   color: rgba(0, 0, 0, 0.4);

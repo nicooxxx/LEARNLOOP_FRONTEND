@@ -64,24 +64,22 @@
 }
 
 .input-wrapper {
-  background: linear-gradient(90deg, #3EE9FF, #FC56E4);
+  background: linear-gradient(90deg, #FC56E4, #3EE9FF) !important;
   padding: 2px;
   border-radius: 0;
   margin-bottom: 1rem;
 }
 
 .input-wrapper input {
-  width: 100%;
+  background: linear-gradient(90deg, #FC56E4, #3EE9FF) !important;
+  color: white !important;
   padding: 0.75rem 1rem;
+  font-weight: 500;
   border: none;
   outline: none;
-  border-radius: 0;
-  font-size: 1rem;
-  background-color: var(--input-background);
-  color: var(--input-text);
-  font-weight: 500;
   box-sizing: border-box;
 }
+
 
 .input-wrapper input::placeholder {
   color: rgba(0, 0, 0, 0.4);
