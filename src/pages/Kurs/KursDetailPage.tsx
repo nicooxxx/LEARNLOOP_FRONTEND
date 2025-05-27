@@ -39,7 +39,8 @@ export default function KursDetailPage() {
   if (error)
     return <p style={{ textAlign: "center", color: "red" }}>{error}</p>;
 
-  console.log("Kurs-Content (Frontend):", kurs.content);
+  console.log("Kurs-Content (Frontend):", decodeHtml(kurs.content));
+
   return (
     <div style={{ padding: "2rem", maxWidth: 800, margin: "0 auto" }}>
 

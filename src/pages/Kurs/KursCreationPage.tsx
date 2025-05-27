@@ -237,7 +237,7 @@ export default function LiveMarkdown() {
                     });
 
                     const handleResizeStop = (
-                      e: React.SyntheticEvent,
+                      _e: React.SyntheticEvent,
                       data: { size: { width: number; height: number } }
                     ) => {
                       setCurrentSize(data.size);
@@ -283,6 +283,15 @@ export default function LiveMarkdown() {
                       </span>
                     );
                   },
+                  p: ({ node, children }) => {
+      // Wenn das <p> nur ein <img> enthält, dann <p> vermeiden
+      const isOnlyImage =
+        node?.children?.length === 1 &&
+        node.children[0].type === "element" &&
+        node.children[0].tagName === "img";
+
+      return isOnlyImage ? <>{children}</> : <p>{children}</p>;
+    },
                 }}
               >
                 {markdownInput}
