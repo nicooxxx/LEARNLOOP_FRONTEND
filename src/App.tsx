@@ -9,6 +9,7 @@ import QuizCreationPageMItUrl from './pages/Quiz/QuizCreationPageMItUrl';
 import KursCreationPage from './pages/Kurs/KursCreationPage';
 import KursListPage from './pages/Kurs/KursListPage';
 import KursDetailPage from './pages/Kurs/KursDetailPage';
+import TestKursErstellung from './pages/Kurs/TestHursCreationOhneResize'
 
 function App() {
   return (
@@ -24,7 +25,7 @@ function App() {
         <Route path="/quiz-list" element={<QuizListPage />} />
         <Route path="/quiz/:id" element={<QuizPage />} />
         {/* Kurs Routes */}
-        <Route path="/kurs-creator" element={<KursCreationPage/>} />
+        <Route path="/kurs-creator" element={<TestKursErstellung/>} />
         <Route path="/kurs-list" element={<KursListPage/>} />
         <Route path="/kurs/:id" element={<KursDetailPage/>} />
       </Routes>

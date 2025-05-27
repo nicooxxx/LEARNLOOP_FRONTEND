@@ -5,7 +5,7 @@ import { docco } from "react-syntax-highlighter/dist/esm/styles/hljs";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
-import { ResizableBox } from "react-resizable";
+
 import "react-resizable/css/styles.css";
 import "./LiveMarkDown.css";
 
@@ -23,7 +23,7 @@ export default function LiveMarkdown() {
     if (!token) return;
 
     uploadedFiles.forEach(async (file) => {
-      if (blobUrls[file.id]) return; // schon geladen
+      if (blobUrls[file.id]) return;
 
       try {
         const res = await fetch(`/api/media/view/${file.id}`, {
@@ -47,7 +47,6 @@ export default function LiveMarkdown() {
     });
 
     return () => {
-      // Clean up blob URLs
       Object.values(blobUrls).forEach((url) => URL.revokeObjectURL(url));
     };
   }, [uploadedFiles]);
@@ -56,10 +55,8 @@ export default function LiveMarkdown() {
     e.preventDefault();
 
     const token = localStorage.getItem("token");
-    console.log("Token in Frontend:", token); // Logge das Token
 
     const rawHtml = marked(markdownInput);
-    // console.log(rawHtml);
     const sanitizedHtml = DOMPurify.sanitize(rawHtml);
 
     const payload = {
@@ -67,15 +64,6 @@ export default function LiveMarkdown() {
       description,
       content: sanitizedHtml,
     };
-
-    // const formData = new FormData();
-
-    // const rawHtml = marked(markdownInput);
-    // const sanitizedHtml = DOMPurify.sanitize(rawHtml);
-
-    // formData.append("title", title);
-    // formData.append("description", description);
-    // formData.append("content", sanitizedHtml);
 
     try {
       const response = await fetch("api/quiz", {
@@ -91,7 +79,6 @@ export default function LiveMarkdown() {
         alert("Daten erfolgreich hochgeladen!");
       } else {
         const errorData = await response.json().catch(() => ({}));
-        console.error("Fehler beim Hochladen:", errorData);
         alert(
           `Fehler: ${
             errorData?.error || response.statusText || "Unbekannter Fehler"
@@ -226,72 +213,33 @@ export default function LiveMarkdown() {
               <ReactMarkdown
                 components={{
                   code: CodeBlock,
-                  img: ({ src = "", alt, title }) => {
-                    const fileId = src.split("/").pop(); // extrahiere ID aus /api/media/view/:id
+
+                  img: ({ src = "", alt }) => {
+                    const fileId = src.split("/").pop();
                     const blobUrl = blobUrls[fileId ?? ""];
 
-                    const { width, height } = parseTitleForSize(title ?? "");
-                    const [currentSize, setCurrentSize] = useState({
-                      width,
-                      height,
-                    });
-
-                    const handleResizeStop = (
-                      _e: React.SyntheticEvent,
-                      data: { size: { width: number; height: number } }
-                    ) => {
-                      setCurrentSize(data.size);
-
-                      // Update Markdown-Input → suche und ersetze die aktuelle Bildzeile
-                      setMarkdownInput((prev) => {
-                        const lines = prev.split("\n");
-                        return lines
-                          .map((line) => {
-                            if (line.includes(src)) {
-                              return `![${alt}](${src} "width=${data.size.width} height=${data.size.height}")`;
-                            }
-                            return line;
-                          })
-                          .join("\n");
-                      });
-                    };
-
                     return blobUrl ? (
-                      <ResizableBox
-                        width={currentSize.width}
-                        height={currentSize.height}
-                        lockAspectRatio
-                        resizeHandles={["se"]}
-                        minConstraints={[100, 100]}
-                        maxConstraints={[1000, 1000]}
-                        onResizeStop={handleResizeStop}
-                      >
-                        <img
-                          src={blobUrl}
-                          alt={alt}
-                          style={{
-                            maxWidth: "100%",
-                            height: "100%",
-                            objectFit: "contain",
-                            display: "block",
-                          }}
-                        />
-                      </ResizableBox>
+                      <img
+                        src={blobUrl}
+                        alt={alt}
+                        style={{ width: "300px", borderRadius: "4px" }}
+                      />
                     ) : (
                       <span style={{ color: "red" }}>
                         🔒 Bild nicht verfügbar
                       </span>
                     );
                   },
-                  p: ({ node, children }) => {
-      // Wenn das <p> nur ein <img> enthält, dann <p> vermeiden
-      const isOnlyImage =
-        node?.children?.length === 1 &&
-        node.children[0].type === "element" &&
-        node.children[0].tagName === "img";
 
-      return isOnlyImage ? <>{children}</> : <p>{children}</p>;
-    },
+                  p: ({ node, children }) => {
+                    const allImages =
+                      node?.children?.every(
+                        (child) =>
+                          child.type === "element" && child.tagName === "img"
+                      ) ?? false;
+
+                    return allImages ? <>{children}</> : <p>{children}</p>;
+                  },
                 }}
               >
                 {markdownInput}
@@ -305,12 +253,12 @@ export default function LiveMarkdown() {
   );
 }
 
-// Code-Komponente mit Typisierung und Syntax-Highlighting
+// Syntax-Highlighting für Codeblöcke
 type CodeProps = {
   inline?: boolean;
   className?: string;
-  children?: React.ReactNode; // ← jetzt optional
-  [key: string]: any; // erlaubt zusätzliche Props von react-markdown
+  children?: React.ReactNode;
+  [key: string]: any;
 };
 
 const CodeBlock = ({ inline, className, children, ...props }: CodeProps) => {
@@ -331,13 +279,3 @@ const CodeBlock = ({ inline, className, children, ...props }: CodeProps) => {
     </code>
   );
 };
-
-function parseTitleForSize(title: string | undefined) {
-  if (!title) return { width: 300, height: 200 };
-  const widthMatch = title.match(/width=(\d+)/);
-  const heightMatch = title.match(/height=(\d+)/);
-  return {
-    width: widthMatch ? parseInt(widthMatch[1]) : 300,
-    height: heightMatch ? parseInt(heightMatch[1]) : 200,
-  };
-}

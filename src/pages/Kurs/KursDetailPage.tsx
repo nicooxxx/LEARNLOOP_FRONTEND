@@ -9,9 +9,6 @@ export default function KursDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-
-
-
   useEffect(() => {
     const fetchKurs = async () => {
       const token = localStorage.getItem("token");
