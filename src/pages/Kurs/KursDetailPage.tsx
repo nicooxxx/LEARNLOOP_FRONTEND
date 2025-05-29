@@ -39,17 +39,24 @@ export default function KursDetailPage() {
   console.log("Kurs-Content (Frontend):", decodeHtml(kurs.content));
 
   return (
-    <div style={{ padding: "2rem", maxWidth: 800, margin: "0 auto" }}>
-
-        <>
-          <h1 style={{ textAlign: "center" }}>{kurs.title}</h1>
-          <div
-            dangerouslySetInnerHTML={{
-              __html: DOMPurify.sanitize(decodeHtml(kurs.content)),
-            }}
-          />
-        </>
-      
+    <div
+      style={{
+        maxWidth: "800px",
+        wordWrap: "break-word",
+        overflowWrap: "break-word",
+        whiteSpace: "pre-wrap",
+        padding: "2rem",
+        margin: "0 auto",
+      }}
+    >
+      <>
+        <h1 style={{ textAlign: "center" }}>{kurs.title}</h1>
+        <div
+          dangerouslySetInnerHTML={{
+            __html: DOMPurify.sanitize(decodeHtml(kurs.content)),
+          }}
+        />
+      </>
     </div>
   );
 }
