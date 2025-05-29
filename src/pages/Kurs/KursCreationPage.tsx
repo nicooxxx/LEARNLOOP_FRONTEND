@@ -5,6 +5,7 @@ import { docco } from "react-syntax-highlighter/dist/esm/styles/hljs";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
+import rehypeRaw from "rehype-raw";
 
 import "react-resizable/css/styles.css";
 import "./LiveMarkDown.css";
@@ -121,15 +122,36 @@ export default function LiveMarkdown() {
     setUploadedFiles((prev) => [...prev, ...(uploaded.filter(Boolean) as any)]);
   };
 
+  // const handleInsertMarkdown = (file: {
+  //   id: string;
+  //   filename: string;
+  //   mime: string;
+  // }) => {
+  //   const fileUrl = `/api/media/view/${file.id}`;
+  //   const markdownSnippet = file.mime.startsWith("image/")
+  //     ? `![${file.filename}](${fileUrl})`
+  //     : `[${file.filename}](${fileUrl})`;
+
+  //   setMarkdownInput((prev) => prev + "\n" + markdownSnippet);
+  // };
+
   const handleInsertMarkdown = (file: {
     id: string;
     filename: string;
     mime: string;
   }) => {
     const fileUrl = `/api/media/view/${file.id}`;
-    const markdownSnippet = file.mime.startsWith("image/")
-      ? `![${file.filename}](${fileUrl})`
-      : `[${file.filename}](${fileUrl})`;
+    let markdownSnippet;
+
+    if (file.mime.startsWith("image/")) {
+      // markdownSnippet = `![${file.filename}](${fileUrl})`;
+      markdownSnippet = `<img src="${fileUrl}" alt="${file.filename}" style="width: 300px; border-radius: 4px;" />`;
+    } else if (file.mime.startsWith("video/")) {
+      // Custom Syntax für Videos, z.B. HTML-Tag direkt
+      markdownSnippet = `<video controls src="${fileUrl}" style="max-width: 100%;"></video>`;
+    } else {
+      markdownSnippet = `[${file.filename}](${fileUrl})`;
+    }
 
     setMarkdownInput((prev) => prev + "\n" + markdownSnippet);
   };
@@ -154,6 +176,7 @@ export default function LiveMarkdown() {
       <div className="file-gallery">
         {uploadedFiles.map((file) => {
           const isImage = file.mime.startsWith("image/");
+          const isVideo = file.mime.startsWith("video/");
           const fileUrl = blobUrls[file.id];
 
           return (
@@ -168,6 +191,14 @@ export default function LiveMarkdown() {
                   src={fileUrl}
                   alt={file.filename}
                   style={{ width: "100px", borderRadius: "4px" }}
+                />
+              ) : isVideo && fileUrl ? (
+                <video
+                  src={fileUrl}
+                  style={{ width: "100px", borderRadius: "4px" }}
+                  muted
+                  loop
+                  playsInline
                 />
               ) : (
                 <div
@@ -211,6 +242,7 @@ export default function LiveMarkdown() {
             </div>
             <div className="preview-content">
               <ReactMarkdown
+                rehypePlugins={[rehypeRaw]} // erlaubt HTML im Markdown
                 components={{
                   code: CodeBlock,
 
@@ -218,16 +250,33 @@ export default function LiveMarkdown() {
                     const fileId = src.split("/").pop();
                     const blobUrl = blobUrls[fileId ?? ""];
 
-                    return blobUrl ? (
-                      <img
+                    const isVideo = /\.(mp4|webm|ogg)$/i.test(src);
+
+                    if (!blobUrl) {
+                      return (
+                        <span style={{ color: "red" }}>
+                          🔒 Datei nicht verfügbar
+                        </span>
+                      );
+                    }
+
+                    return isVideo ? (
+                      <video
+                        key={blobUrl} // wichtig: verhindert Neurendern bei gleichem Video
+                        src={blobUrl}
+                        style={{ width: "300px", borderRadius: "4px" }}
+                        controls
+                        preload="metadata"
+                      />
+                    ) : (
+                      <div style={{ textAlign: "center" }}>
+                        <img
                         src={blobUrl}
                         alt={alt}
                         style={{ width: "300px", borderRadius: "4px" }}
-                      />
-                    ) : (
-                      <span style={{ color: "red" }}>
-                        🔒 Bild nicht verfügbar
-                      </span>
+                        />
+                      </div>
+                      
                     );
                   },
 
