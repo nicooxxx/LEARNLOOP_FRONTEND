@@ -11,6 +11,7 @@ import PageDashboard from './pages/PageDashboard';
 import Layout from './components/Layout';
 import PageProfil from './pages/PageProfil';
 import PageSettings from './pages/PageSettings';
+import QuizOverviewPage from "./pages/Quiz/QuizOverviewPage";
 
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
         <Route path="/dashboard" element={<Layout><PageDashboard /></Layout>} />
         <Route path="/profile" element={<PageProfil />} />
         <Route path="/profile/settings" element={<PageSettings />} />
+        <Route path="/quiz-overview" element={<QuizOverviewPage />} />
         <Route path="/quizCreator" element={<PageQuizCreation />} />
         <Route path="/quiz-creator-mit-url" element={<QuizCreationPage />} />
         <Route path="/quiz-list" element={<QuizListPage />} />

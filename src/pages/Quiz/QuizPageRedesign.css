@@ -1,0 +1,335 @@
+
+/* ========================
+   QuizPageRedesign.css 
+   ======================== */
+
+/* ========== Layout für die QuizPage ========== */
+
+.quiz-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  margin-top: 2rem;
+}
+
+.quiz-main {
+  flex: 3;
+  background: var(--card-background);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 2px solid var(--primary);
+}
+
+.quiz-sidebar {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  background: #0e0f1a;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #333;
+}
+
+.quiz-nav-button {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 0.5rem;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.quiz-nav-button.answered {
+  background: var(--secondary);
+  color: #000;
+}
+
+/* ========== Fragen/Antworten ========== */
+
+.quiz-question {
+  background-color: #1e1e1e;
+  color: var(--text-dark);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border: 1px solid #444;
+}
+
+.quiz-question h3 {
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.quiz-answers {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.answer-option {
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  background-color: #2a2a2a;
+  transition: background-color 0.3s;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.answer-option:hover {
+  background-color: #444;
+}
+
+.answer-option.selected {
+  border: 2px solid var(--secondary);
+}
+
+.answer-option.correct {
+  background-color: #2e7d32;
+  color: #aef8ae;
+  font-weight: bold;
+}
+
+.answer-option.wrong {
+  background-color: darkred;
+  color: #fff;
+  font-weight: bold;
+}
+
+.quiz-explanation {
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-top: 0.5rem;
+  color: #ccc;
+}
+
+/* ========== Buttons ========== */
+
+.quiz-button,
+.submit-button,
+.start-button {
+  background-color: var(--secondary);
+  color: #000;
+  font-weight: bold;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  margin-top: 2rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.quiz-button:hover,
+.submit-button:hover,
+.start-button:hover {
+  background-color: #00c0e0;
+}
+
+/* ========== Detail-Ansicht ========== */
+
+.quiz-detail-container {
+  background: #0e0f1a;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 1000px;
+  margin: 2rem auto;
+  color: white;
+  border: 2px solid var(--primary);
+}
+
+.quiz-detail-grid {
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.quiz-detail-left,
+.quiz-detail-right {
+  flex: 1;
+  min-width: 300px;
+}
+
+.quiz-thumbnail {
+  background-color: #222;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  border-radius: 8px;
+  border: 1px solid #444;
+}
+
+/* ========== Quiz-Kacheln (Overview Page) ========== */
+
+.quiz-overview-wrapper {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  background-color: transparent;
+  color: var(--text-color);
+  overflow-x: hidden;
+}
+
+.quiz-search-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 2rem;
+}
+
+.quiz-search-icon-img {
+  position: absolute;
+  left: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.quiz-search {
+  width: 100%;
+  padding: 1rem 1.5rem 1rem 3.5rem;
+  font-size: 1.1rem;
+  background: linear-gradient(90deg, #3b2171, #4f2ba3);
+  border: none;
+  border-radius: 999px;
+  color: white;
+  box-sizing: border-box;
+}
+
+
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* === Gradient-Rahmen mit runden Ecken === */
+.quiz-tile-wrapper {
+  padding: 2px;
+  border-radius: 18px;
+  background: linear-gradient(45deg, #00e0ff, #ff00ff);
+}
+
+/* === Quiz-Karte === */
+.quiz-tile {
+  background: var(--card-background);
+  color: var(--text-color);
+  border-radius: 16px;
+  padding: 2rem;
+  font-size: 1rem;
+  text-align: center;
+  text-decoration: none;
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  max-height: 360px;;
+  box-sizing: border-box;
+  transition: transform 0.3s ease;
+  z-index: 0;
+
+  /* Gradient Border Effekt */
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.quiz-tile::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(45deg, #00e0ff, #ff00ff);
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+}
+
+
+.quiz-tile:hover {
+  transform: scale(1.05);
+}
+
+.quiz-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--secondary);
+}
+
+.quiz-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--secondary);
+  margin-bottom: 0.5rem;
+}
+
+.quiz-description {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* ========== Fortschrittsanzeige (optional) ========== */
+
+.quiz-progress-bar {
+  margin-top: 0.8rem;
+  height: 6px;
+  background: #333;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background: var(--gradient-primary);
+  border-radius: 3px;
+}
+
+/* ========== Header/Footer ========== */
+
+.main-header {
+  background: linear-gradient(90deg, #0d1117, #1a1f2b);
+  border-bottom: 1px solid #2a2f40;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+.main-footer {
+  background: linear-gradient(90deg, #0d1117, #1a1f2b);
+  color: #aaa;
+  border-top: 1px solid #2a2f40;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  box-shadow: 0 -2px 10px rgba(0, 255, 255, 0.05);
+}
+
+/* ========== Mobile Optimierungen ========== */
+
+@media (max-width: 768px) {
+  .quiz-layout {
+    flex-direction: column;
+  }
+
+  .quiz-detail-grid {
+    flex-direction: column;
+  }
+
+  .quiz-sidebar {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .quiz-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}

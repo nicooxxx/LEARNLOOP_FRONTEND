@@ -1,6 +1,6 @@
 
 /* ========================
-   index.css
+   index.css – globale Variablen & Basislayout
    ======================== */
 
 :root {
@@ -17,6 +17,9 @@
   --text-secondary: black;
   --input-background: #f4f4f4;
   --input-text: black;
+
+  --gradient-primary: linear-gradient(45deg, #00e0ff, #ff00ff);
+  --box-dark: #111;
 }
 
 body.dark-mode {
@@ -35,9 +38,9 @@ html, body {
 body {
   margin: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
   background-color: var(--background);
   color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 button {
@@ -56,7 +59,6 @@ button {
   font-weight: 500;
 }
 
-
 input::placeholder {
   color: rgba(0, 0, 0, 0.4);
 }
@@ -71,6 +73,7 @@ body.dark-mode input::placeholder {
 }
 
 .md-hide { display: none; }
+
 @media (max-width: 767px) {
   .md-hide { display: block; }
   .md-show { display: none; }
