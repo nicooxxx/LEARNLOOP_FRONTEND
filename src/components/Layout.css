@@ -30,7 +30,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background: linear-gradient(90deg, #0d1117, #1a1f2b);
+  background-color: var(--header-footer-background);
   border-bottom: 2px solid transparent;
   border-image: linear-gradient(to right, #00e0ff, #ff00ff) 1;
   box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
@@ -95,7 +95,7 @@
 
 /* Footer */
 .main-footer {
-  background: linear-gradient(90deg, #0d1117, #1a1f2b);
+  background-color: var(--header-footer-background);
   color: #aaa;
   padding: 1rem;
   font-size: 0.85rem;

@@ -23,12 +23,13 @@
 }
 
 body.dark-mode {
-  --background: #0A1429;
+  --background: #080D18;
   --card-background: #0A1429;
   --text-primary: white;
   --text-secondary: #B8C5D6;
   --input-background: #0A1429;
   --input-text: white;
+  --header-footer-background: #080D18;
 }
 
 html, body {
