@@ -53,10 +53,11 @@ export default function QuizOverviewPage() {
             </svg>
             <input
                 className="quiz-search"
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                aria-label="Suche"
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            aria-label="Suche"
+            placeholder="Suche nach Quizze..."
             />
         </div>
 

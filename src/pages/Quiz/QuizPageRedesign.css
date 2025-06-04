@@ -220,8 +220,7 @@
   text-decoration: none;
   position: relative;
   width: 100%;
-  max-width: 300px;
-  max-height: 360px;;
+  height: 100%;
   box-sizing: border-box;
   transition: transform 0.3s ease;
   z-index: 0;

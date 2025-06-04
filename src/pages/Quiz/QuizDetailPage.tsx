@@ -45,7 +45,7 @@ export default function QuizDetailPage() {
                 <p><strong>Anzahl Bewertungen:</strong> 10000</p>
                 <p><strong>Verknüpfter Kurs:</strong> Deutsch</p>
                 <p><strong>Bearbeitungsdauer:</strong> 20 min</p>
-                <p><strong>Anzahl der Fragen:</strong> 23</p>
+                <p><strong>Anzahl der Fragen:</strong> 2</p>
             </div>
         </div>
 

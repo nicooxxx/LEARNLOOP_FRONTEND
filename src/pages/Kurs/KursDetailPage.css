@@ -1,0 +1,73 @@
+.kurs-detail-wrapper {
+  padding: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  color: white;
+}
+
+.kurs-detail-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  color: var(--text-color);
+}
+
+.kurs-detail-border-gradient {
+  position: relative;
+  border-radius: 14px;
+  background: linear-gradient(45deg, #00e0ff, #ff00ff); 
+  padding: 2px;
+  margin-bottom: 2rem;
+}
+
+.kurs-detail-container {
+  background-color: #101828;
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.kurs-detail-grid {
+  display: flex;
+  gap: 3rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.kurs-detail-left,
+.kurs-detail-right {
+  flex: 1;
+  min-width: 300px;
+}
+
+.kurs-detail-left p,
+.kurs-detail-right p {
+  margin-bottom: 0.5rem;
+}
+
+.kurs-markdown-content {
+  background: #0a1429;
+  padding: 2rem;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  position: relative;
+  color: white;
+}
+
+.kurs-markdown-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1rem auto;
+}
+
+.status-text {
+  text-align: center;
+  color: white;
+  font-size: 1.2rem;
+  margin-top: 2rem;
+}
+
+.status-text.error {
+  color: red;
+}
