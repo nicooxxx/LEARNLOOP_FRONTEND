@@ -137,7 +137,8 @@ export default function LiveMarkdown() {
 
     if (file.mime.startsWith("image/")) {
       // markdownSnippet = `![${file.filename}](${fileUrl})`;
-      markdownSnippet = `<img src="${fileUrl}" alt="${file.filename}" style="width: 300px; border-radius: 4px;" />`;
+      markdownSnippet = `<div style="text-align: center;"><img src="${fileUrl}" alt="${file.filename}" style="width: 300px; border-radius: 4px;" /></div>`;
+
     } else if (file.mime.startsWith("video/")) {
       // Custom Syntax für Videos, z.B. HTML-Tag direkt
       markdownSnippet = `<video controls src="${fileUrl}" style="max-width: 100%;"></video>`;
@@ -254,23 +255,22 @@ export default function LiveMarkdown() {
                     }
 
                     return (
-                      <div style={{ textAlign: "center" }}>
+
                         <ServerImage
                           src={src}
                           alt={alt ?? ""}
-                          style={{ width: "300px", borderRadius: "4px" }}
+                          style={{ width: "300px", borderRadius: "4px", textAlign: "center"}}
                         />
-                      </div>
+
                     );
                   },
                   p: ({ node, children }) => {
-                    const allImages =
-                      node?.children?.every(
-                        (child) =>
-                          child.type === "element" && child.tagName === "img"
-                      ) ?? false;
-
-                    return allImages ? <>{children}</> : <p>{children}</p>;
+                    const isImageOnly =
+                      node?.children?.length === 1 &&
+                      node.children[0].type === "element" &&
+                      node.children[0].tagName === "img";
+                  
+                    return isImageOnly ? <>{children}</> : <p>{children}</p>;
                   },
                 }}
               >
