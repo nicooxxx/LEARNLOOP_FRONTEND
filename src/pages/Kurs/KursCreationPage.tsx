@@ -6,6 +6,7 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
 import rehypeRaw from "rehype-raw";
+import { useNavigate } from "react-router-dom";
 
 import "react-resizable/css/styles.css";
 import "./LiveMarkDown.css";
@@ -18,6 +19,7 @@ export default function LiveMarkdown() {
     Array<{ id: string; filename: string; mime: string }>
   >([]);
   const [blobUrls, setBlobUrls] = useState<{ [id: string]: string }>({});
+  const navigate = useNavigate();
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -67,7 +69,7 @@ export default function LiveMarkdown() {
     };
 
     try {
-      const response = await fetch("api/quiz", {
+      const response = await fetch("api/course", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -78,6 +80,7 @@ export default function LiveMarkdown() {
 
       if (response.ok) {
         alert("Daten erfolgreich hochgeladen!");
+        navigate("/kurs-list");
       } else {
         const errorData = await response.json().catch(() => ({}));
         alert(
