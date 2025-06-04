@@ -1,25 +1,63 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { docco } from "react-syntax-highlighter/dist/esm/styles/hljs";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
+import rehypeRaw from "rehype-raw";
+
+import "react-resizable/css/styles.css";
 import "./LiveMarkDown.css";
 
 export default function LiveMarkdown() {
   const [markdownInput, setMarkdownInput] = useState<string>("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [uploadedFiles, setUploadedFiles] = useState<
+    Array<{ id: string; filename: string; mime: string }>
+  >([]);
+  const [blobUrls, setBlobUrls] = useState<{ [id: string]: string }>({});
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+
+    uploadedFiles.forEach(async (file) => {
+      if (blobUrls[file.id]) return;
+
+      try {
+        const res = await fetch(`/api/media/view/${file.id}`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        if (!res.ok) {
+          console.error("Fehler beim Laden der Datei", file.filename);
+          return;
+        }
+
+        const blob = await res.blob();
+        const objectUrl = URL.createObjectURL(blob);
+
+        setBlobUrls((prev) => ({ ...prev, [file.id]: objectUrl }));
+      } catch (err) {
+        console.error("Fehler beim Laden der Datei", file.filename, err);
+      }
+    });
+
+    return () => {
+      Object.values(blobUrls).forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [uploadedFiles]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     const token = localStorage.getItem("token");
-    console.log("Token in Frontend:", token); // Logge das Token
 
     const rawHtml = marked(markdownInput);
-    console.log(rawHtml);
     const sanitizedHtml = DOMPurify.sanitize(rawHtml);
 
     const payload = {
@@ -27,15 +65,6 @@ export default function LiveMarkdown() {
       description,
       content: sanitizedHtml,
     };
-
-    // const formData = new FormData();
-
-    // const rawHtml = marked(markdownInput);
-    // const sanitizedHtml = DOMPurify.sanitize(rawHtml);
-
-    // formData.append("title", title);
-    // formData.append("description", description);
-    // formData.append("content", sanitizedHtml);
 
     try {
       const response = await fetch("api/quiz", {
@@ -51,7 +80,6 @@ export default function LiveMarkdown() {
         alert("Daten erfolgreich hochgeladen!");
       } else {
         const errorData = await response.json().catch(() => ({}));
-        console.error("Fehler beim Hochladen:", errorData);
         alert(
           `Fehler: ${
             errorData?.error || response.statusText || "Unbekannter Fehler"
@@ -62,6 +90,70 @@ export default function LiveMarkdown() {
       console.error("Fehler beim Upload:", error);
       alert("Serverfehler.");
     }
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const token = localStorage.getItem("token");
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    const uploads = Array.from(files).map(async (file) => {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const response = await fetch("/api/media/upload", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData,
+      });
+
+      if (!response.ok) {
+        console.error("Fehler beim Upload:", await response.json());
+        return null;
+      }
+
+      const { id } = await response.json();
+      return { id, filename: file.name, mime: file.type };
+    });
+
+    const uploaded = await Promise.all(uploads);
+    setUploadedFiles((prev) => [...prev, ...(uploaded.filter(Boolean) as any)]);
+  };
+
+  // const handleInsertMarkdown = (file: {
+  //   id: string;
+  //   filename: string;
+  //   mime: string;
+  // }) => {
+  //   const fileUrl = `/api/media/view/${file.id}`;
+  //   const markdownSnippet = file.mime.startsWith("image/")
+  //     ? `![${file.filename}](${fileUrl})`
+  //     : `[${file.filename}](${fileUrl})`;
+
+  //   setMarkdownInput((prev) => prev + "\n" + markdownSnippet);
+  // };
+
+  const handleInsertMarkdown = (file: {
+    id: string;
+    filename: string;
+    mime: string;
+  }) => {
+    const fileUrl = `/api/media/view/${file.id}`;
+    let markdownSnippet;
+
+    if (file.mime.startsWith("image/")) {
+      // markdownSnippet = `![${file.filename}](${fileUrl})`;
+      markdownSnippet = `<img src="${fileUrl}" alt="${file.filename}" style="width: 300px; border-radius: 4px;" />`;
+    } else if (file.mime.startsWith("video/")) {
+      // Custom Syntax für Videos, z.B. HTML-Tag direkt
+      markdownSnippet = `<video controls src="${fileUrl}" style="max-width: 100%;"></video>`;
+    } else {
+      markdownSnippet = `[${file.filename}](${fileUrl})`;
+    }
+
+    setMarkdownInput((prev) => prev + "\n" + markdownSnippet);
   };
 
   return (
@@ -78,6 +170,56 @@ export default function LiveMarkdown() {
         value={description}
         onChange={(e) => setDescription(e.target.value)}
       />
+
+      <input type="file" multiple onChange={handleFileUpload} />
+
+      <div className="file-gallery">
+        {uploadedFiles.map((file) => {
+          const isImage = file.mime.startsWith("image/");
+          const isVideo = file.mime.startsWith("video/");
+          const fileUrl = blobUrls[file.id];
+
+          return (
+            <div
+              key={file.id}
+              className="file-item"
+              style={{ cursor: "pointer", margin: "10px" }}
+              onClick={() => handleInsertMarkdown(file)}
+            >
+              {isImage && fileUrl ? (
+                <img
+                  src={fileUrl}
+                  alt={file.filename}
+                  style={{ width: "100px", borderRadius: "4px" }}
+                />
+              ) : isVideo && fileUrl ? (
+                <video
+                  src={fileUrl}
+                  style={{ width: "100px", borderRadius: "4px" }}
+                  muted
+                  loop
+                  playsInline
+                />
+              ) : (
+                <div
+                  style={{
+                    width: "100px",
+                    height: "80px",
+                    border: "1px solid gray",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderRadius: "4px",
+                  }}
+                >
+                  📄 {file.filename}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
       <div className="editor-preview-container">
         <div className="wrapper">
           <div className="head">
@@ -99,7 +241,56 @@ export default function LiveMarkdown() {
               PREVIEW
             </div>
             <div className="preview-content">
-              <ReactMarkdown components={{ code: CodeBlock }}>
+              <ReactMarkdown
+                rehypePlugins={[rehypeRaw]} // erlaubt HTML im Markdown
+                components={{
+                  code: CodeBlock,
+
+                  img: ({ src = "", alt }) => {
+                    const fileId = src.split("/").pop();
+                    const blobUrl = blobUrls[fileId ?? ""];
+
+                    const isVideo = /\.(mp4|webm|ogg)$/i.test(src);
+
+                    if (!blobUrl) {
+                      return (
+                        <span style={{ color: "red" }}>
+                          🔒 Datei nicht verfügbar
+                        </span>
+                      );
+                    }
+
+                    return isVideo ? (
+                      <video
+                        key={blobUrl} // wichtig: verhindert Neurendern bei gleichem Video
+                        src={blobUrl}
+                        style={{ width: "300px", borderRadius: "4px" }}
+                        controls
+                        preload="metadata"
+                      />
+                    ) : (
+                      <div style={{ textAlign: "center" }}>
+                        <img
+                        src={blobUrl}
+                        alt={alt}
+                        style={{ width: "300px", borderRadius: "4px" }}
+                        />
+                      </div>
+                      
+                    );
+                  },
+
+                  p: ({ node, children }) => {
+                    const allImages =
+                      node?.children?.every(
+                        (child) =>
+                          child.type === "element" && child.tagName === "img"
+                      ) ?? false;
+
+                    return allImages ? <>{children}</> : <p>{children}</p>;
+                  },
+                }}
+              >
                 {markdownInput}
               </ReactMarkdown>
             </div>
@@ -111,12 +302,12 @@ export default function LiveMarkdown() {
   );
 }
 
-// Code-Komponente mit Typisierung und Syntax-Highlighting
+// Syntax-Highlighting für Codeblöcke
 type CodeProps = {
   inline?: boolean;
   className?: string;
-  children?: React.ReactNode; // ← jetzt optional
-  [key: string]: any; // erlaubt zusätzliche Props von react-markdown
+  children?: React.ReactNode;
+  [key: string]: any;
 };
 
 const CodeBlock = ({ inline, className, children, ...props }: CodeProps) => {

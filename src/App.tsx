@@ -6,9 +6,9 @@ import PageDashboard from './pages/PageDashboard';
 import QuizListPage from './pages/Quiz/QuizListPage';
 import QuizPage from './pages/Quiz/QuizPage';
 import QuizCreationPageMItUrl from './pages/Quiz/QuizCreationPageMItUrl';
-import KursCreationPage from './pages/Kurs/KursCreationPage';
 import KursListPage from './pages/Kurs/KursListPage';
 import KursDetailPage from './pages/Kurs/KursDetailPage';
+import KursCreationPage from './pages/Kurs/KursCreationPage'
 
 function App() {
   return (

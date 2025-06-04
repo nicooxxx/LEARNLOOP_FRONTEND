@@ -9,9 +9,6 @@ export default function KursDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-
-
-
   useEffect(() => {
     const fetchKurs = async () => {
       const token = localStorage.getItem("token");
@@ -39,19 +36,27 @@ export default function KursDetailPage() {
   if (error)
     return <p style={{ textAlign: "center", color: "red" }}>{error}</p>;
 
-  console.log("Kurs-Content (Frontend):", kurs.content);
-  return (
-    <div style={{ padding: "2rem", maxWidth: 800, margin: "0 auto" }}>
+  console.log("Kurs-Content (Frontend):", decodeHtml(kurs.content));
 
-        <>
-          <h1 style={{ textAlign: "center" }}>{kurs.title}</h1>
-          <div
-            dangerouslySetInnerHTML={{
-              __html: DOMPurify.sanitize(decodeHtml(kurs.content)),
-            }}
-          />
-        </>
-      
+  return (
+    <div
+      style={{
+        maxWidth: "800px",
+        wordWrap: "break-word",
+        overflowWrap: "break-word",
+        whiteSpace: "pre-wrap",
+        padding: "2rem",
+        margin: "0 auto",
+      }}
+    >
+      <>
+        <h1 style={{ textAlign: "center" }}>{kurs.title}</h1>
+        <div
+          dangerouslySetInnerHTML={{
+            __html: DOMPurify.sanitize(decodeHtml(kurs.content)),
+          }}
+        />
+      </>
     </div>
   );
 }
