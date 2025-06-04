@@ -4,7 +4,6 @@ import PageRegister from './pages/PageRegister';
 import PageHome from './pages/PageHome';
 import TokenTestPage from './pages/Quiz/PageTestToken';
 import QuizCreationPage from "./pages/Quiz/QuizCreationPage";
-import QuizListPage from './pages/Quiz/QuizListPage';
 import QuizPage from './pages/Quiz/QuizPage';
 import PageDashboard from './pages/PageDashboard';
 import Layout from './components/Layout';
@@ -28,8 +27,7 @@ function App() {
         <Route path="/quiz-overview" element={<QuizOverviewPage />} />
         <Route path="/quiz/:id" element={<QuizDetailPage />} />
         <Route path="/quiz-creator" element={<QuizCreationPage />} />
-        <Route path="/quiz-list" element={<QuizListPage />} />
-        <Route path="/quiz/:id" element={<QuizPage />} />
+        <Route path="/quiz/:id/start" element={<QuizPage />} />
         <Route path='/test' element={<TokenTestPage/>}/>
 
       </Routes>

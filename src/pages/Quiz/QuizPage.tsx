@@ -1,11 +1,14 @@
+
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import "./QuizPageRedesign.css";
+import Layout from "../../components/Layout";
+import "./QuizPage.css";
 
 export default function QuizPage() {
   const { id } = useParams<{ id: string }>();
   const [quiz, setQuiz] = useState<any | null>(null);
-  const [selectedAnswers, setSelectedAnswers] = useState<Record<number, any>>({});
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -14,87 +17,96 @@ export default function QuizPage() {
       const res = await fetch(`http://localhost:5000/api/quiz/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
-      if (res.ok) {
-        const data = await res.json();
-        setQuiz(data);
-      }
+      const data = await res.json();
+      setQuiz(data);
     };
     fetchQuiz();
   }, [id]);
 
-  if (!quiz) return <p className="quiz-loading">Lädt…</p>;
+  if (!quiz) return <p style={{ textAlign: "center" }}>Lädt…</p>;
 
-  const token = localStorage.getItem("token");
-  const tokenPayload = token ? JSON.parse(atob(token.split(".")[1])) : null;
-  const isAuthor = tokenPayload?.userId === quiz?.author;
+  const frage = quiz.questions[currentQuestion];
+  const selected = selectedAnswers[currentQuestion];
 
-  const handleSelect = (qIndex: number, value: any) => {
+  const handleSelect = (answerIndex: number) => {
     if (submitted) return;
-    setSelectedAnswers((prev) => ({ ...prev, [qIndex]: value }));
+    setSelectedAnswers((prev) => ({ ...prev, [currentQuestion]: answerIndex }));
   };
 
+  const handleSubmit = () => setSubmitted(true);
+  const goToNext = () => setCurrentQuestion((i) => Math.min(i + 1, quiz.questions.length - 1));
+  const goToPrev = () => setCurrentQuestion((i) => Math.max(i - 1, 0));
+
   return (
-    <div className="quiz-card-wrapper">
-      <div className="quiz-card">
-        <h1 className="quiz-title">{quiz.title}</h1>
-
-        {quiz.questions.map((frage: any, qIndex: number) => (
-          <div key={qIndex} className="quiz-question-block">
-            <h3>{frage.questionText}</h3>
-
-            {frage.options && frage.options.length > 0 ? (
-              <div className="answer-options">
-                {frage.options.map((opt: any, aIndex: number) => {
-                  const isSelected = selectedAnswers[qIndex] === aIndex;
-                  const isCorrect = opt.isCorrect;
-                  const show = submitted && isAuthor;
-
-                  let className = "radio-label";
-                  if (isSelected) className += " selected";
-                  if (show) {
-                    if (isCorrect) className += " correct";
-                    else if (isSelected) className += " wrong";
-                  }
-
-                  return (
-                    <label key={aIndex} className={className}>
-                      <input
-                        type="radio"
-                        name={`question-${qIndex}`}
-                        checked={isSelected}
-                        onChange={() => handleSelect(qIndex, aIndex)}
-                      />
-                      {opt.text}
-                    </label>
-                  );
-                })}
+    <Layout>
+      <div className="quiz-card-container">
+        <div className="quiz-card">
+          <div className="question-grid-fixed-top-right">
+            <div className="question-grid-wrapper">
+              <div className="question-grid">
+                {quiz.questions.map((_: any, i: number) => (
+                  <div
+                    key={i}
+                    className={`grid-number ${i === currentQuestion ? "active" : ""} ${
+                      selectedAnswers[i] !== undefined ? "answered" : ""
+                    }`}
+                    onClick={() => setCurrentQuestion(i)}
+                  >
+                    {i + 1}
+                  </div>
+                ))}
               </div>
-            ) : (
-              <div className="text-answer">
-                <label>Meine Antwort</label>
-                <input
-                  type="text"
-                  value={selectedAnswers[qIndex] || ""}
-                  onChange={(e) => handleSelect(qIndex, e.target.value)}
-                  disabled={submitted}
-                />
-              </div>
-            )}
-
-            {submitted && frage.explanation && (
-              <p className="quiz-explanation">Erklärung: {frage.explanation}</p>
-            )}
+            </div>
           </div>
-        ))}
 
-        <div className="navigation">
-          {!submitted ? (
-            <button onClick={() => setSubmitted(true)}>Abschicken</button>
-          ) : (
-            <span>Quiz wurde abgeschickt</span>
-          )}
+          <h2 className="quiz-title">{quiz.title}</h2>
+          <h3 className="question-text">{`Frage ${currentQuestion + 1}: ${frage.questionText}`}</h3>
+
+          <ul className="answer-options">
+            {frage.options.map((option: any, index: number) => {
+              const isSelected = selected === index;
+              const isCorrect = option.isCorrect;
+              let className = "radio-label";
+              if (submitted) {
+                if (isSelected && isCorrect) className += " correct";
+                else if (isSelected && !isCorrect) className += " wrong";
+              } else if (isSelected) {
+                className += " selected";
+              }
+
+              return (
+                <li key={index} className={className} onClick={() => handleSelect(index)}>
+                  <label>
+                    <input
+                      type="radio"
+                      name={`question-${currentQuestion}`}
+                      checked={isSelected}
+                      readOnly
+                    />
+                    {String.fromCharCode(97 + index)}) {option.text}
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
+          {submitted && frage.explanation && (
+            <div className="explanation-box">
+              <strong>Erklärung:</strong> {frage.explanation}
+            </div>
+      )}
+
+          <div className="navigation">
+            <button className="pink-btn" onClick={goToPrev} disabled={currentQuestion === 0}>
+              Vorherige Frage
+            </button>
+            {currentQuestion < quiz.questions.length - 1 ? (
+              <button className="cyan-btn" onClick={goToNext}>Nächste Frage</button>
+            ) : !submitted ? (
+              <button className="cyan-btn" onClick={handleSubmit}>Abschicken</button>
+            ) : null}
+          </div>
         </div>
       </div>
-    </div>
+    </Layout>
   );
 }
