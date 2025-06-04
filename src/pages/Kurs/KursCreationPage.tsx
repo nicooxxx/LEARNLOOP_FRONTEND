@@ -264,13 +264,14 @@ export default function LiveMarkdown() {
                     }
 
                     return isVideo ? (
-                      <video
+                      <div><video
                         key={blobUrl} // wichtig: verhindert Neurendern bei gleichem Video
                         src={blobUrl}
                         style={{ width: "300px", borderRadius: "4px" }}
                         controls
                         preload="metadata"
-                      />
+                        
+                      /></div>
                     ) : (
                       <div style={{ textAlign: "center" }}>
                         <img
