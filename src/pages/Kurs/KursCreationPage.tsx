@@ -11,48 +11,48 @@ import { useNavigate } from "react-router-dom";
 import "react-resizable/css/styles.css";
 import "./LiveMarkDown.css";
 
+// Neu: ServerImage-Component mit Retry-Logik bei 404
+function ServerImage({
+  src,
+  alt,
+  style,
+  maxRetries = 5,
+  retryDelayMs = 1000,
+}: {
+  src: string;
+  alt: string;
+  style?: React.CSSProperties;
+  maxRetries?: number;
+  retryDelayMs?: number;
+}) {
+  const [imgSrc, setImgSrc] = useState(src);
+  const [retries, setRetries] = useState(0);
+
+  useEffect(() => {
+    setImgSrc(src);
+    setRetries(0);
+  }, [src]);
+
+  const onError = () => {
+    if (retries < maxRetries) {
+      setTimeout(() => {
+        setImgSrc(`${src}?t=${Date.now()}`); // Cache-Buster
+        setRetries((r) => r + 1);
+      }, retryDelayMs);
+    }
+  };
+
+  return <img src={imgSrc} alt={alt} style={style} onError={onError} />;
+}
+
 export default function LiveMarkdown() {
   const [markdownInput, setMarkdownInput] = useState<string>("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [uploadedFiles, setUploadedFiles] = useState<
-    Array<{ id: string; filename: string; mime: string }>
+    Array<{ id: string; filename: string; mime: string; blobUrl?: string }>
   >([]);
-  const [blobUrls, setBlobUrls] = useState<{ [id: string]: string }>({});
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) return;
-
-    uploadedFiles.forEach(async (file) => {
-      if (blobUrls[file.id]) return;
-
-      try {
-        const res = await fetch(`/api/media/view/${file.id}`, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
-        if (!res.ok) {
-          console.error("Fehler beim Laden der Datei", file.filename);
-          return;
-        }
-
-        const blob = await res.blob();
-        const objectUrl = URL.createObjectURL(blob);
-
-        setBlobUrls((prev) => ({ ...prev, [file.id]: objectUrl }));
-      } catch (err) {
-        console.error("Fehler beim Laden der Datei", file.filename, err);
-      }
-    });
-
-    return () => {
-      Object.values(blobUrls).forEach((url) => URL.revokeObjectURL(url));
-    };
-  }, [uploadedFiles]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -118,25 +118,14 @@ export default function LiveMarkdown() {
       }
 
       const { id } = await response.json();
-      return { id, filename: file.name, mime: file.type };
+      const blobUrl = URL.createObjectURL(file);
+
+      return { id, filename: file.name, mime: file.type, blobUrl };
     });
 
     const uploaded = await Promise.all(uploads);
     setUploadedFiles((prev) => [...prev, ...(uploaded.filter(Boolean) as any)]);
   };
-
-  // const handleInsertMarkdown = (file: {
-  //   id: string;
-  //   filename: string;
-  //   mime: string;
-  // }) => {
-  //   const fileUrl = `/api/media/view/${file.id}`;
-  //   const markdownSnippet = file.mime.startsWith("image/")
-  //     ? `![${file.filename}](${fileUrl})`
-  //     : `[${file.filename}](${fileUrl})`;
-
-  //   setMarkdownInput((prev) => prev + "\n" + markdownSnippet);
-  // };
 
   const handleInsertMarkdown = (file: {
     id: string;
@@ -180,7 +169,7 @@ export default function LiveMarkdown() {
         {uploadedFiles.map((file) => {
           const isImage = file.mime.startsWith("image/");
           const isVideo = file.mime.startsWith("video/");
-          const fileUrl = blobUrls[file.id];
+          const fileUrl = file.blobUrl || `/api/media/view/${file.id}`;
 
           return (
             <div
@@ -189,13 +178,13 @@ export default function LiveMarkdown() {
               style={{ cursor: "pointer", margin: "10px" }}
               onClick={() => handleInsertMarkdown(file)}
             >
-              {isImage && fileUrl ? (
+              {isImage ? (
                 <img
                   src={fileUrl}
                   alt={file.filename}
                   style={{ width: "100px", borderRadius: "4px" }}
                 />
-              ) : isVideo && fileUrl ? (
+              ) : isVideo ? (
                 <video
                   src={fileUrl}
                   style={{ width: "100px", borderRadius: "4px" }}
@@ -250,40 +239,30 @@ export default function LiveMarkdown() {
                   code: CodeBlock,
 
                   img: ({ src = "", alt }) => {
-                    const fileId = src.split("/").pop();
-                    const blobUrl = blobUrls[fileId ?? ""];
-
                     const isVideo = /\.(mp4|webm|ogg)$/i.test(src);
 
-                    if (!blobUrl) {
+                    if (isVideo) {
                       return (
-                        <span style={{ color: "red" }}>
-                          🔒 Datei nicht verfügbar
-                        </span>
+                        <video
+                          key={src}
+                          src={src}
+                          style={{ width: "300px", borderRadius: "4px" }}
+                          controls
+                          preload="metadata"
+                        />
                       );
                     }
 
-                    return isVideo ? (
-                      <div><video
-                        key={blobUrl} // wichtig: verhindert Neurendern bei gleichem Video
-                        src={blobUrl}
-                        style={{ width: "300px", borderRadius: "4px" }}
-                        controls
-                        preload="metadata"
-                        
-                      /></div>
-                    ) : (
+                    return (
                       <div style={{ textAlign: "center" }}>
-                        <img
-                        src={blobUrl}
-                        alt={alt}
-                        style={{ width: "300px", borderRadius: "4px" }}
+                        <ServerImage
+                          src={src}
+                          alt={alt ?? ""}
+                          style={{ width: "300px", borderRadius: "4px" }}
                         />
                       </div>
-                      
                     );
                   },
-
                   p: ({ node, children }) => {
                     const allImages =
                       node?.children?.every(

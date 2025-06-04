@@ -7,7 +7,7 @@ export default function KursListPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const fetchQuizzes = async () => {
+    const fetchCourses = async () => {
       const token = localStorage.getItem("token");
       try {
         const res = await fetch("/api/course/all", {
@@ -19,14 +19,14 @@ export default function KursListPage() {
         const data = await res.json();
         setKurse(data);
       } catch (err) {
-        console.error("Fehler beim Laden der Quizze:", err);
+        console.error("Fehler beim Laden der Kurse:", err);
         setError("Kurse konnten nicht geladen werden.");
       } finally {
         setLoading(false);
       }
     };
 
-    fetchQuizzes();
+    fetchCourses();
   }, []); // leerer Array → wird nur einmal beim Mount ausgeführt
 
   if (loading){
@@ -41,7 +41,7 @@ export default function KursListPage() {
       <h1 style={{ textAlign: "center" }}>Alle Kurse</h1>
 
       {kurse.length === 0 ? (
-        <p style={{ textAlign: "center" }}>Keine Quizze gefunden.</p>
+        <p style={{ textAlign: "center" }}>Keine Kurse gefunden.</p>
       ) : (
         <ul style={{ listStyle: "none", padding: 0 }}>
           {kurse.map((kurs) => (
