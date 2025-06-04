@@ -13,7 +13,7 @@ export default function KursDetailPage() {
     const fetchKurs = async () => {
       const token = localStorage.getItem("token");
       try {
-        const res = await fetch(`/api/quiz/${id}`, {
+        const res = await fetch(`/api/course/${id}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) {

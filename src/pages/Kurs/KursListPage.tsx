@@ -10,7 +10,7 @@ export default function KursListPage() {
     const fetchQuizzes = async () => {
       const token = localStorage.getItem("token");
       try {
-        const res = await fetch("/api/quiz/all", {
+        const res = await fetch("/api/course/all", {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) {
