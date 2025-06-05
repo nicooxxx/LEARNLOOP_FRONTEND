@@ -71,3 +71,35 @@
 .status-text.error {
   color: red;
 }
+
+.shadow-box {
+  background: #111;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  color: white;
+  border: 1px solid #333;
+  margin-top: 2rem;
+}
+
+.kurs-detail-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+.kurs-detail-video {
+  width: 100%;
+  max-width: 640px;
+  margin: 1rem 0;
+  border-radius: 8px;
+  background-color: #000;
+}
+
+.kurs-markdown-inline {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+

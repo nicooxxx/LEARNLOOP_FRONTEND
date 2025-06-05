@@ -1,72 +1,3 @@
-/*import DOMPurify from "dompurify";
-import { marked } from "marked";
-import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-
-export default function KursDetailPage() {
-  const { id } = useParams<{ id: string }>();
-  const [kurs, setKurs] = useState<any | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fetchKurs = async () => {
-      const token = localStorage.getItem("token");
-      try {
-        const res = await fetch(`/api/quiz/${id}`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (!res.ok) {
-          throw new Error(`Status ${res.status}`);
-        }
-        const data: any = await res.json();
-        setKurs(data);
-      } catch (err) {
-        console.error("Fehler beim Laden des Kurs:", err);
-        setError("Der Kurs konnte nicht geladen werden.");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchKurs();
-  }, [id]);
-
-  if (loading) return <p style={{ textAlign: "center" }}>Lädt…</p>;
-  if (error)
-    return <p style={{ textAlign: "center", color: "red" }}>{error}</p>;
-
-  console.log("Kurs-Content (Frontend):", decodeHtml(kurs.content));
-
-  return (
-    <div
-      style={{
-        maxWidth: "800px",
-        wordWrap: "break-word",
-        overflowWrap: "break-word",
-        whiteSpace: "pre-wrap",
-        padding: "2rem",
-        margin: "0 auto",
-      }}
-    >
-      <>
-        <h1 style={{ textAlign: "center" }}>{kurs.title}</h1>
-        <div
-          dangerouslySetInnerHTML={{
-            __html: DOMPurify.sanitize(decodeHtml(kurs.content)),
-          }}
-        />
-      </>
-    </div>
-  );
-}
-
-// Hilfsfuktion zum dekodieren
-function decodeHtml(html: string) {
-  const txt = document.createElement("textarea");
-  txt.innerHTML = html;
-  return txt.value;
-}*/
 
 import DOMPurify from "dompurify";
 import { marked } from "marked";
@@ -85,14 +16,14 @@ export default function KursDetailPage() {
     const fetchKurs = async () => {
       const token = localStorage.getItem("token");
       try {
-        const res = await fetch(`/api/quiz/${id}`, {
+        const res = await fetch(`/api/course/${id}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) throw new Error(`Status ${res.status}`);
         const data: any = await res.json();
         setKurs(data);
       } catch (err) {
-        console.error("Fehler beim Laden des Kurs:", err);
+        console.error("Fehler beim Laden des Kurses:", err);
         setError("Der Kurs konnte nicht geladen werden.");
       } finally {
         setLoading(false);
@@ -118,10 +49,37 @@ export default function KursDetailPage() {
             <div className="kurs-detail-grid">
               <div className="kurs-detail-left">
                 <p><strong>Kurzbeschreibung:</strong></p>
-                <p>{kurs.shortDescription || "–"}</p>
+                <p>{kurs.description || kurs.shortDescription || "–"}</p>
+
+                {kurs.media && kurs.media._id && (
+                  kurs.media.contentType?.startsWith("video/") ? (
+                    <video
+                      controls
+                      className="kurs-detail-video"
+                    >
+                      <source
+                        src={`/api/media/view/${kurs.media._id}`}
+                        type={kurs.media.contentType}
+                      />
+                      Dein Browser unterstützt dieses Videoformat nicht.
+                    </video>
+                  ) : (
+                    <img
+                      src={`/api/media/view/${kurs.media._id}`}
+                      alt="Kursbild"
+                      className="kurs-detail-image"
+                    />
+                  )
+                )}
+
+                <div
+                  className="kurs-markdown-inline"
+                  dangerouslySetInnerHTML={{ __html: htmlContent }}
+                />
               </div>
+
               <div className="kurs-detail-right">
-                <p><strong>Autor:</strong> {kurs.author?.username || "–"}</p>
+                <p><strong>Autor:</strong> {kurs.author?.username || kurs.author || "–"}</p>
                 <p><strong>Durchschnittliche Bewertung:</strong> –</p>
                 <p><strong>Anzahl Bewertungen:</strong> –</p>
                 <p><strong>Medientypen:</strong> –</p>
@@ -132,11 +90,6 @@ export default function KursDetailPage() {
             </div>
           </div>
         </div>
-
-        <div
-          className="kurs-markdown-content"
-          dangerouslySetInnerHTML={{ __html: htmlContent }}
-        />
       </div>
     </Layout>
   );
@@ -147,4 +100,3 @@ function decodeHtml(html: string) {
   txt.innerHTML = html;
   return txt.value;
 }
-

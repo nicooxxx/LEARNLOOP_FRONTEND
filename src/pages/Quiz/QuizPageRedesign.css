@@ -524,3 +524,17 @@
   background: var(--secondary);
   color: #000;
 }
+
+
+/* Quiz-Media */
+
+.quiz-media {
+  margin: 1rem 0;
+  text-align: center;
+}
+
+.quiz-media img {
+  max-width: 100%;
+  border-radius: 10px;
+  border: 2px solid #555;
+}
