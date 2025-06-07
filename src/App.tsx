@@ -3,7 +3,6 @@ import PageLogin from './pages/PageLogin';
 import PageRegister from './pages/PageRegister';
 import PageHome from './pages/PageHome';
 import PageDashboard from './pages/PageDashboard';
-import Layout from './components/Layout';
 import PageProfil from './pages/PageProfil';
 import PageSettings from './pages/PageSettings';
 import TokenTestPage from './pages/Quiz/PageTestToken';
@@ -16,7 +15,6 @@ import KursDetailPage from './pages/Kurs/KursDetailPage';
 import KursCreationPage from './pages/Kurs/KursCreationPage';
 
 
-
 function App() {
   return (
     <Router>
@@ -24,8 +22,9 @@ function App() {
         <Route path="/" element={<PageLogin />} />
         <Route path="/login" element={<PageLogin />} />
         <Route path="/register" element={<PageRegister />} />
-        <Route path="/home" element={<Layout><PageHome /></Layout>} />
-        <Route path="/dashboard" element={<Layout><PageDashboard /></Layout>} />
+        <Route path="/home" element={<PageHome />} />
+        <Route path="/dashboard" element={<PageDashboard/>} />
+        <Route path='/test' element={<TokenTestPage/>}/>
         <Route path="/profile" element={<PageProfil />} />
         <Route path="/profile/settings" element={<PageSettings />} />
         {/* Quiz Routes */}
