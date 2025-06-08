@@ -3,15 +3,43 @@ import { ReactNode, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useDarkMode } from "./DarkModeContext";
 import "./Layout.css";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 
 export default function Layout({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
   const { darkMode } = useDarkMode();
-  const { t } = useTranslation('layout');
+  const { t } = useTranslation("layout");
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => {
+    const current = location.pathname;
+
+    if (path === "/upload") {
+      return (
+        current === "/upload" ||
+        current.startsWith("/quiz-erstellen") ||
+        current.startsWith("/kurs-erstellen")
+      );
+    }
+
+    if (path === "/quiz-overview") {
+      return (
+        current === "/quiz-overview" ||
+        (current.startsWith("/quiz") && !current.startsWith("/quiz-erstellen"))
+      );
+    }
+
+    if (path === "/kurse") {
+      return (
+        current === "/kurse" ||
+        (current.startsWith("/kurs") && !current.startsWith("/kurs-erstellen"))
+      );
+    }
+
+    return current === path;
+  };
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <div className={`layout-container ${darkMode ? "dark-mode" : "light-mode"}`}>
@@ -20,24 +48,24 @@ export default function Layout({ children }: { children: ReactNode }) {
           <span className="gradient-text">LearnLoop</span>
         </Link>
 
-        <button className="hamburger-btn md-hide" onClick={() => setMenuOpen(!menuOpen)}>
-          ☰
+        <button
+          className="hamburger-btn md-hide"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Menü öffnen/schließen"
+        >
+          {menuOpen ? "✕" : "☰"}
         </button>
 
         <div className={`header-right ${menuOpen ? "mobile-open" : ""}`}>
           <nav className="header-nav">
-            <Link to="/home" className={`nav-item ${isActive("/home") ? "active" : ""}`}>Home</Link>
-            <Link to="/kurse" className={`nav-item ${isActive("/kurse") ? "active" : ""}`}>Kurse</Link>
-            <Link to="/quiz-overview" className={`nav-item ${isActive("/quiz-overview") ? "active" : ""}`}>Quiz</Link>
-            <Link to="/shop" className={`nav-item ${isActive("/shop") ? "active" : ""}`}>Shop</Link>
-            <Link to="/upload" className={`nav-item ${isActive("/upload") ? "active" : ""}`}>Upload</Link>
+            <Link to="/home" className={`nav-item ${isActive("/home") ? "active" : ""}`} onClick={closeMenu}>Home</Link>
+            <Link to="/kurse" className={`nav-item ${isActive("/kurse") ? "active" : ""}`} onClick={closeMenu}>Kurse</Link>
+            <Link to="/quiz-overview" className={`nav-item ${isActive("/quiz-overview") ? "active" : ""}`} onClick={closeMenu}>Quiz</Link>
+            <Link to="/shop" className={`nav-item ${isActive("/shop") ? "active" : ""}`} onClick={closeMenu}>Shop</Link>
+            <Link to="/upload" className={`nav-item ${isActive("/upload") ? "active" : ""}`} onClick={closeMenu}>Upload</Link>
           </nav>
-          <div className="nav-item profile-icon-link" style={{
-              width: '28px',
-              height: '28px',
-              borderRadius: '50%',
-              background: '#ccc'
-          }}></div>
+
+          <div className="profile-icon-link"></div>
         </div>
       </header>
 

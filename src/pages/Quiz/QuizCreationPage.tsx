@@ -1,12 +1,11 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Layout from "../../components/Layout"; 
 import "./QuizCreationPage.css";
-
 
 export default function QuizCreationPage() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [content, setContent] = useState("");
   const [questions, setQuestions] = useState<any[]>([]);
   const navigate = useNavigate();
 
@@ -14,6 +13,7 @@ export default function QuizCreationPage() {
     setQuestions([
       ...questions,
       {
+        type: "multiple-choice",
         questionText: "",
         explanation: "",
         answers: [{ text: "", isCorrect: false }],
@@ -21,15 +21,9 @@ export default function QuizCreationPage() {
     ]);
   };
 
-  const updateQuestionText = (index: number, value: string) => {
+  const updateQuestion = (index: number, key: string, value: string) => {
     const updated = [...questions];
-    updated[index].questionText = value;
-    setQuestions(updated);
-  };
-
-  const updateQuestionExplanation = (index: number, value: string) => {
-    const updated = [...questions];
-    updated[index].explanation = value;
+    updated[index][key] = value;
     setQuestions(updated);
   };
 
@@ -39,7 +33,7 @@ export default function QuizCreationPage() {
     setQuestions(updated);
   };
 
-  const updateAnswerText = (qIndex: number, aIndex: number, value: string) => {
+  const updateAnswer = (qIndex: number, aIndex: number, value: string) => {
     const updated = [...questions];
     updated[qIndex].answers[aIndex].text = value;
     setQuestions(updated);
@@ -54,7 +48,7 @@ export default function QuizCreationPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const token = localStorage.getItem("token");
-    const payload = { title, description, content, questions }; // ⚠️ Kein videoUrl mehr
+    const payload = { title, description, questions };
 
     try {
       const res = await fetch("/api/quiz", {
@@ -70,8 +64,7 @@ export default function QuizCreationPage() {
         alert("Quiz erfolgreich erstellt");
         navigate("/quiz-list");
       } else {
-        const error = await res.text();
-        alert("Fehler: " + error);
+        alert("Fehler: " + (await res.text()));
       }
     } catch (err) {
       alert("Serverfehler");
@@ -79,64 +72,101 @@ export default function QuizCreationPage() {
   };
 
   return (
-    <div className="quiz-create-wrapper">
-      <h1>Quiz erstellen</h1>
-      <form onSubmit={handleSubmit} className="quiz-form">
-        <div className="form-row">
-          <input placeholder="Titel" value={title} onChange={(e) => setTitle(e.target.value)} required />
-          <input placeholder="Beschreibung" value={description} onChange={(e) => setDescription(e.target.value)} />
-          <textarea placeholder="Inhalt" value={content} onChange={(e) => setContent(e.target.value)} />
-        </div>
+    <Layout>
+      <div className="quiz-create-wrapper">
+        <h1>Quiz erstellen</h1>
+        <form onSubmit={handleSubmit} className="quiz-form">
+          <input
+            className="input-title"
+            placeholder="Titel"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            required
+          />
+          <input
+            className="input-description"
+            placeholder="Beschreibung"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
 
-        <h2>Fragen</h2>
-        {questions.map((frage, qIndex) => (
-          <div key={qIndex} className="question-block">
-            <div className="question-header">
+          <h2>Fragen</h2>
+          {questions.map((frage, qIndex) => (
+            <div key={qIndex} className="question-block">
+              <div className="question-header">
+                <span className="question-number">{qIndex + 1}.</span>
+                <select
+                  className="question-type"
+                  value={frage.type}
+                  onChange={(e) => updateQuestion(qIndex, "type", e.target.value)}
+                >
+                  <option value="multiple-choice">Multiple-Choice</option>
+                  <option value="text">Texteingabe</option>
+                </select>
+              </div>
+
               <input
                 className="question-input"
-                placeholder="Fragentext"
+                placeholder="Frage"
                 value={frage.questionText}
-                onChange={(e) => updateQuestionText(qIndex, e.target.value)}
+                onChange={(e) => updateQuestion(qIndex, "questionText", e.target.value)}
               />
-              <textarea
+              <input
                 className="explanation-input"
                 placeholder="Erklärung (optional)"
                 value={frage.explanation}
-                onChange={(e) => updateQuestionExplanation(qIndex, e.target.value)}
+                onChange={(e) => updateQuestion(qIndex, "explanation", e.target.value)}
               />
-            </div>
-            <h4>Antworten</h4>
-            {frage.answers.map((antwort: any, aIndex: number) => (
-              <div key={aIndex} className="answer-row">
-                <input
-                  className="answer-input"
-                  placeholder="Antworttext"
-                  value={antwort.text}
-                  onChange={(e) => updateAnswerText(qIndex, aIndex, e.target.value)}
-                />
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={antwort.isCorrect}
-                    onChange={() => toggleIsCorrect(qIndex, aIndex)}
-                  />
-                  Richtig?
-                </label>
-              </div>
-            ))}
-            <button type="button" className="secondary-button" onClick={() => addAnswer(qIndex)}>
-              Weitere Antwort
-            </button>
-          </div>
-        ))}
 
-        <button type="button" className="primary-button" onClick={addQuestion}>
-          Neue Frage
-        </button>
-        <button type="submit" className="primary-button">
-          Quiz speichern
-        </button>
-      </form>
-    </div>
+              <div className="answers-section">
+                <p>Antworten</p>
+                {frage.type === "multiple-choice"
+                  ? frage.answers.map((antwort: any, aIndex: number) => (
+                      <div key={aIndex} className="answer-row">
+                        <input
+                          className="answer-input"
+                          placeholder="Antwort"
+                          value={antwort.text}
+                          onChange={(e) => updateAnswer(qIndex, aIndex, e.target.value)}
+                        />
+                        <label className="checkbox-label">
+                          <input
+                            type="checkbox"
+                            checked={antwort.isCorrect}
+                            onChange={() => toggleIsCorrect(qIndex, aIndex)}
+                          />
+                          Richtige Antwort?
+                        </label>
+                      </div>
+                    ))
+                  : (
+                      <textarea
+                        className="text-answer-input"
+                        placeholder="Richtige Antwort"
+                        value={frage.answers[0]?.text || ""}
+                        onChange={(e) => updateAnswer(qIndex, 0, e.target.value)}
+                      />
+                    )}
+              </div>
+
+              <button
+                type="button"
+                className="button-secondary"
+                onClick={() => addAnswer(qIndex)}
+              >
+                Weitere Antwort
+              </button>
+            </div>
+          ))}
+
+          <button type="button" className="button-add" onClick={addQuestion}>
+            Neue Frage hinzufügen
+          </button>
+          <button type="submit" className="button-submit">
+            Quiz speichern
+          </button>
+        </form>
+      </div>
+    </Layout>
   );
 }

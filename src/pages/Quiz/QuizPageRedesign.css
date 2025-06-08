@@ -538,3 +538,45 @@
   border-radius: 10px;
   border: 2px solid #555;
 }
+
+@media (max-width: 768px) {
+  .quiz-detail-border-gradient > .quiz-detail-container {
+    padding: 1.5rem;
+  }
+
+  .quiz-detail-title {
+    font-size: 1.4rem;
+  }
+
+  .quiz-detail-grid {
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .quiz-detail-grid::before {
+    display: none; /* vertikale Trennlinie ausblenden */
+  }
+
+  .quiz-detail-left,
+  .quiz-detail-right {
+    min-width: 100%;
+  }
+
+  .quiz-thumbnail {
+    height: auto;
+    font-size: 0.9rem;
+    padding: 1rem;
+  }
+
+  .quiz-media img,
+  .quiz-media video {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .quiz-detail-actions {
+    margin-top: 2rem;
+    justify-content: center;
+  }
+}

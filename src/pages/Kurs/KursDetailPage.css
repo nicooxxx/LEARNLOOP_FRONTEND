@@ -103,3 +103,30 @@
   margin-top: 1rem;
 }
 
+@media (max-width: 768px) {
+  .kurs-detail-wrapper {
+    padding: 1rem;
+  }
+
+  .kurs-detail-grid {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .kurs-detail-container {
+    padding: 1.5rem;
+  }
+
+  .kurs-detail-title {
+    font-size: 1.5rem;
+  }
+
+  .kurs-detail-left,
+  .kurs-detail-right {
+    min-width: 100%;
+  }
+
+  .kurs-markdown-content {
+    padding: 1rem;
+  }
+}

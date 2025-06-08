@@ -5,6 +5,7 @@ import PageHome from './pages/PageHome';
 import PageDashboard from './pages/PageDashboard';
 import PageProfil from './pages/PageProfil';
 import PageSettings from './pages/PageSettings';
+import PageUpload from './pages/PageUpload';
 import TokenTestPage from './pages/Quiz/PageTestToken';
 import QuizCreationPage from "./pages/Quiz/QuizCreationPage";
 import QuizPage from './pages/Quiz/QuizPage';
@@ -25,12 +26,13 @@ function App() {
         <Route path="/home" element={<PageHome />} />
         <Route path="/dashboard" element={<PageDashboard/>} />
         <Route path='/test' element={<TokenTestPage/>}/>
+        <Route path="/upload" element={<PageUpload />} />
         <Route path="/profile" element={<PageProfil />} />
         <Route path="/profile/settings" element={<PageSettings />} />
         {/* Quiz Routes */}
         <Route path="/quiz-overview" element={<QuizOverviewPage />} />
         <Route path="/quiz/:id" element={<QuizDetailPage />} />
-        <Route path="/quiz-creator" element={<QuizCreationPage />} />
+        <Route path="/quiz-erstellen" element={<QuizCreationPage />} />
         <Route path="/quiz/:id/start" element={<QuizPage />} />
         <Route path='/test' element={<TokenTestPage/>}/>
         {/* Kurs Routes */}
