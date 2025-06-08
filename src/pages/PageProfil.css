@@ -1,0 +1,120 @@
+.profil-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 4rem;
+  box-sizing: border-box;
+}
+
+.profil-main {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+.profil-section {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  max-width: 500px;
+  width: 100%;
+}
+
+.profil-section h2 {
+  margin-bottom: 1rem;
+}
+
+.loader {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #666;
+  padding: 2rem;
+}
+
+.profil-footer {
+  text-align: center;
+  color: #888;
+  font-size: 0.9rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid #ccc;
+  margin-top: auto;
+}
+
+/* Dark Mode */
+body.dark-mode .profil-section {
+  background-color: #2a2a2a;
+  color: #fff;
+}
+
+body.dark-mode .profil-container {
+  background-color: #1e1e1e;
+}
+
+.profil-card {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.profil-avatar {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  color: rebeccapurple;
+}
+
+.profil-info {
+  text-align: left;
+  margin-top: 1.5rem;
+}
+
+.profil-edit-button {
+  margin-top: 2rem;
+  background-color: #3366ff;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.profil-edit-button:hover {
+  background-color: #274ac7;
+}
+
+body.dark-mode .profil-card {
+  background-color: #2a2a2a;
+  color: #fff;
+}
+
+body.dark-mode .profil-edit-button {
+  background-color: #444;
+}
+
+body.dark-mode .profil-edit-button:hover {
+  background-color: #666;
+}
+
+.toggle-darkmode-btn {
+  margin-top: 1rem;
+  background-color: #444;
+  color: white;
+  padding: 0.5rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.toggle-darkmode-btn:hover {
+  background-color: #666;
+}

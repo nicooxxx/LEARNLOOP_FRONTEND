@@ -3,12 +3,18 @@ import PageLogin from './pages/PageLogin';
 import PageRegister from './pages/PageRegister';
 import PageHome from './pages/PageHome';
 import PageDashboard from './pages/PageDashboard';
-import QuizListPage from './pages/Quiz/QuizListPage';
+import PageProfil from './pages/PageProfil';
+import PageSettings from './pages/PageSettings';
+import PageUpload from './pages/PageUpload';
+import TokenTestPage from './pages/Quiz/PageTestToken';
+import QuizCreationPage from "./pages/Quiz/QuizCreationPage";
 import QuizPage from './pages/Quiz/QuizPage';
-import QuizCreationPageMItUrl from './pages/Quiz/QuizCreationPageMItUrl';
+import QuizOverviewPage from "./pages/Quiz/QuizOverviewPage";
+import QuizDetailPage from './pages/Quiz/QuizDetailPage';
 import KursListPage from './pages/Kurs/KursListPage';
 import KursDetailPage from './pages/Kurs/KursDetailPage';
-import KursCreationPage from './pages/Kurs/KursCreationPage'
+import KursCreationPage from './pages/Kurs/KursCreationPage';
+
 
 function App() {
   return (
@@ -19,13 +25,19 @@ function App() {
         <Route path="/register" element={<PageRegister />} />
         <Route path="/home" element={<PageHome />} />
         <Route path="/dashboard" element={<PageDashboard/>} />
+        <Route path='/test' element={<TokenTestPage/>}/>
+        <Route path="/upload" element={<PageUpload />} />
+        <Route path="/profile" element={<PageProfil />} />
+        <Route path="/profile/settings" element={<PageSettings />} />
         {/* Quiz Routes */}
-        <Route path="/quiz-creator" element={<QuizCreationPageMItUrl />} />
-        <Route path="/quiz-list" element={<QuizListPage />} />
-        <Route path="/quiz/:id" element={<QuizPage />} />
+        <Route path="/quiz-overview" element={<QuizOverviewPage />} />
+        <Route path="/quiz/:id" element={<QuizDetailPage />} />
+        <Route path="/quiz-erstellen" element={<QuizCreationPage />} />
+        <Route path="/quiz/:id/start" element={<QuizPage />} />
+        <Route path='/test' element={<TokenTestPage/>}/>
         {/* Kurs Routes */}
         <Route path="/kurs-creator" element={<KursCreationPage/>} />
-        <Route path="/kurs-list" element={<KursListPage/>} />
+        <Route path="/kurse" element={<KursListPage />} />
         <Route path="/kurs/:id" element={<KursDetailPage/>} />
       </Routes>
     </Router>

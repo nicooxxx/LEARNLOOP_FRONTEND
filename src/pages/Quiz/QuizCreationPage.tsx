@@ -1,88 +1,172 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import Layout from "../../components/Layout"; 
+import "./QuizCreationPage.css";
 
 export default function QuizCreationPage() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [content, setContent] = useState("");
-  const [videoFile, setVideoFile] = useState<File | null>(null);
+  const [questions, setQuestions] = useState<any[]>([]);
+  const navigate = useNavigate();
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      setVideoFile(e.target.files[0]);
-    }
+  const addQuestion = () => {
+    setQuestions([
+      ...questions,
+      {
+        type: "multiple-choice",
+        questionText: "",
+        explanation: "",
+        answers: [{ text: "", isCorrect: false }],
+      },
+    ]);
   };
 
-  const handleUpload = async (e: React.FormEvent) => {
+  const updateQuestion = (index: number, key: string, value: string) => {
+    const updated = [...questions];
+    updated[index][key] = value;
+    setQuestions(updated);
+  };
+
+  const addAnswer = (qIndex: number) => {
+    const updated = [...questions];
+    updated[qIndex].answers.push({ text: "", isCorrect: false });
+    setQuestions(updated);
+  };
+
+  const updateAnswer = (qIndex: number, aIndex: number, value: string) => {
+    const updated = [...questions];
+    updated[qIndex].answers[aIndex].text = value;
+    setQuestions(updated);
+  };
+
+  const toggleIsCorrect = (qIndex: number, aIndex: number) => {
+    const updated = [...questions];
+    updated[qIndex].answers[aIndex].isCorrect = !updated[qIndex].answers[aIndex].isCorrect;
+    setQuestions(updated);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
     const token = localStorage.getItem("token");
-    console.log("Token in Frontend:", token); // Logge das Token
-    const formData = new FormData();
-
-    formData.append("title", title);
-    formData.append("description", description);
-    formData.append("content", content);
-    if (videoFile) {
-      formData.append("video", videoFile);
-    }
-
-	// Logge die FormData, um zu sehen, was gesendet wird
-	for (let pair of formData.entries()) {
-		console.log(pair[0] + ": " + pair[1]);
-	  }
+    const payload = { title, description, questions };
 
     try {
-      const response = await fetch("http://localhost:5000/api/quiz", {
+      const res = await fetch("/api/quiz", {
         method: "POST",
         headers: {
+          "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: formData,
+        body: JSON.stringify(payload),
       });
 
-      if (response.ok) {
-        alert("Quiz erfolgreich hochgeladen!");
+      if (res.ok) {
+        alert("Quiz erfolgreich erstellt");
+        navigate("/quiz-list");
       } else {
-        const errorData = await response.json();
-        console.error("Fehler beim Hochladen:", errorData.error);
-        alert(`Fehler: ${errorData.error || "Unbekannter Fehler"}`);
+        alert("Fehler: " + (await res.text()));
       }
-    } catch (error) {
-      console.error("Fehler beim Upload:", error);
-      alert("Serverfehler.");
+    } catch (err) {
+      alert("Serverfehler");
     }
   };
 
   return (
-    <div style={{ padding: "2rem", textAlign: "center" }}>
-      <h1>Quiz Erstellen</h1>
+    <Layout>
+      <div className="quiz-create-wrapper">
+        <h1>Quiz erstellen</h1>
+        <form onSubmit={handleSubmit} className="quiz-form">
+          <input
+            className="input-title"
+            placeholder="Titel"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            required
+          />
+          <input
+            className="input-description"
+            placeholder="Beschreibung"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
 
-      <form onSubmit={handleUpload}>
-        <input
-          type="text"
-          placeholder="Titel"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-        />
-        <input
-          type="text"
-          placeholder="Beschreibung"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
-        <input
-          type="text"
-          placeholder="Inhalt"
-          value={content}
-          onChange={(e) => setContent(e.target.value)}
-        />
-        <input type="file" accept="video/*" onChange={handleFileChange} />
-        <br />
-        <button type="submit">
-          <Link to="/quiz-creator-mit-url">Quiz hochladen</Link>
-        </button>
-      </form>
-    </div>
+          <h2>Fragen</h2>
+          {questions.map((frage, qIndex) => (
+            <div key={qIndex} className="question-block">
+              <div className="question-header">
+                <span className="question-number">{qIndex + 1}.</span>
+                <select
+                  className="question-type"
+                  value={frage.type}
+                  onChange={(e) => updateQuestion(qIndex, "type", e.target.value)}
+                >
+                  <option value="multiple-choice">Multiple-Choice</option>
+                  <option value="text">Texteingabe</option>
+                </select>
+              </div>
+
+              <input
+                className="question-input"
+                placeholder="Frage"
+                value={frage.questionText}
+                onChange={(e) => updateQuestion(qIndex, "questionText", e.target.value)}
+              />
+              <input
+                className="explanation-input"
+                placeholder="Erklärung (optional)"
+                value={frage.explanation}
+                onChange={(e) => updateQuestion(qIndex, "explanation", e.target.value)}
+              />
+
+              <div className="answers-section">
+                <p>Antworten</p>
+                {frage.type === "multiple-choice"
+                  ? frage.answers.map((antwort: any, aIndex: number) => (
+                      <div key={aIndex} className="answer-row">
+                        <input
+                          className="answer-input"
+                          placeholder="Antwort"
+                          value={antwort.text}
+                          onChange={(e) => updateAnswer(qIndex, aIndex, e.target.value)}
+                        />
+                        <label className="checkbox-label">
+                          <input
+                            type="checkbox"
+                            checked={antwort.isCorrect}
+                            onChange={() => toggleIsCorrect(qIndex, aIndex)}
+                          />
+                          Richtige Antwort?
+                        </label>
+                      </div>
+                    ))
+                  : (
+                      <textarea
+                        className="text-answer-input"
+                        placeholder="Richtige Antwort"
+                        value={frage.answers[0]?.text || ""}
+                        onChange={(e) => updateAnswer(qIndex, 0, e.target.value)}
+                      />
+                    )}
+              </div>
+
+              <button
+                type="button"
+                className="button-secondary"
+                onClick={() => addAnswer(qIndex)}
+              >
+                Weitere Antwort
+              </button>
+            </div>
+          ))}
+
+          <button type="button" className="button-add" onClick={addQuestion}>
+            Neue Frage hinzufügen
+          </button>
+          <button type="submit" className="button-submit">
+            Quiz speichern
+          </button>
+        </form>
+      </div>
+    </Layout>
   );
 }

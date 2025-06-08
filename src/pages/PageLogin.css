@@ -1,0 +1,176 @@
+
+/* ========================
+   PageLogin.css & PageRegister.css 
+   ======================== */
+
+.outer-wrapper {
+  background-color: var(--background);
+  height: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 1rem;
+}
+
+.gradient-box {
+  background: linear-gradient(90deg, #FC56E4, #3EE9FF);
+  padding: 3px;
+  border-radius: 0;
+  box-shadow: none;
+  width: 100%;
+  max-width: 420px;
+  min-height: 95vh;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card,
+.register-card {
+  width: 320px;
+  padding: 2.5rem 2rem;
+  border-radius: 8px;
+  text-align: center;
+  background-color: var(--card-background);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.login-card h1,
+.register-card h1,
+.login-card h2 {
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin-bottom: 0.8rem;
+}
+
+.subtitle,
+.login-subtitle {
+  margin-bottom: 2rem;
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.login-form,
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.input-wrapper {
+  background: linear-gradient(90deg, #FC56E4, #3EE9FF) !important;
+  padding: 2px;
+  border-radius: 0;
+  margin-bottom: 1rem;
+}
+
+.input-wrapper input {
+  background: linear-gradient(90deg, #FC56E4, #3EE9FF) !important;
+  color: white !important;
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+  border: none;
+  outline: none;
+  box-sizing: border-box;
+}
+
+
+.input-wrapper input::placeholder {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .input-wrapper input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.login-button,
+.register-button {
+  background: linear-gradient(90deg, #FC56E4, #3EE9FF);
+  border: none;
+  border-radius: 0;
+  padding: 0.8rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: black;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: opacity 0.3s;
+  width: 60%;
+  align-self: center;
+}
+
+.login-button:hover,
+.register-button:hover {
+  opacity: 0.9;
+}
+
+.login-text,
+.login-footer {
+  font-size: 0.9rem;
+  margin-top: 2rem;
+  color: var(--text-secondary);
+}
+
+.login-link {
+  color: #3EE9FF;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+}
+
+.error-message,
+.error-box {
+  background-color: #ff5555;
+  color: white;
+  padding: 0.8rem;
+  border-radius: 0;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+
+/*  Viewport Responsive Erweiterung */
+
+@media (min-width: 768px) {
+  .gradient-box {
+    max-width: 600px; 
+    min-height: 95vh;
+  }
+
+  .login-card,
+  .register-card {
+    width: 100%;
+    max-width: 500px;
+    min-height: 600px;
+  }
+}
+
+@media (max-width: 480px) {
+  .outer-wrapper {
+    padding: 0.5rem;
+  }
+
+  .gradient-box {
+    max-width: 90%;
+    min-height: 900px;
+  }
+
+  .login-card,
+  .register-card {
+    padding: 1.5rem 1rem;
+  }
+
+  .login-button,
+  .register-button {
+    width: 100%;
+  }
+}
