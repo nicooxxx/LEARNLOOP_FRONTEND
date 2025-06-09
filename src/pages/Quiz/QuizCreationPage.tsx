@@ -1,3 +1,4 @@
+// QuizCreationPage.tsx
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "../../components/Layout"; 
@@ -6,6 +7,7 @@ import "./QuizCreationPage.css";
 export default function QuizCreationPage() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [linkedCourseId, setLinkedCourseId] = useState("");
   const [questions, setQuestions] = useState<any[]>([]);
   const navigate = useNavigate();
 
@@ -48,7 +50,7 @@ export default function QuizCreationPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const token = localStorage.getItem("token");
-    const payload = { title, description, questions };
+    const payload = { title, description, questions, linkedCourseId };
 
     try {
       const res = await fetch("/api/quiz", {
@@ -162,6 +164,15 @@ export default function QuizCreationPage() {
           <button type="button" className="button-add" onClick={addQuestion}>
             Neue Frage hinzufügen
           </button>
+
+          <h2>Verknüpfte Kurse angeben</h2>
+          <input
+            className="input-title"
+            placeholder="Kurs ID einfügen"
+            value={linkedCourseId}
+            onChange={(e) => setLinkedCourseId(e.target.value)}
+          />
+
           <button type="submit" className="button-submit">
             Quiz speichern
           </button>
