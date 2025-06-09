@@ -36,7 +36,7 @@ function App() {
         <Route path="/quiz/:id/start" element={<QuizPage />} />
         <Route path='/test' element={<TokenTestPage/>}/>
         {/* Kurs Routes */}
-        <Route path="/kurs-creator" element={<KursCreationPage/>} />
+        <Route path="/kurs-erstellen" element={<KursCreationPage/>} />
         <Route path="/kurse" element={<KursListPage />} />
         <Route path="/kurs/:id" element={<KursDetailPage/>} />
       </Routes>
