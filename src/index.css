@@ -1,8 +1,25 @@
-
 /* ========================
    index.css – globale Variablen & Basislayout
    ======================== */
 
+/* ========== Reset & Layout-Grundstruktur ========== */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  overscroll-behavior-x: none;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+/* ========== Theme-Variablen ========== */
 :root {
   --primary: #ff00ff;
   --secondary: #00e0ff;
@@ -32,10 +49,7 @@ body.dark-mode {
   --header-footer-background: #080D18;
 }
 
-html, body {
-  height: 100%;
-}
-
+/* ========== Body ========== */
 body {
   margin: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -46,6 +60,7 @@ body {
   overflow-x: hidden;
 }
 
+/* ========== Buttons ========== */
 button {
   border-radius: 8px;
   padding: 0.6em 1.2em;
@@ -55,6 +70,7 @@ button {
   transition: all 0.25s;
 }
 
+/* ========== Inputs ========== */
 .standard-input {
   background-color: var(--input-background);
   color: var(--input-text);
@@ -70,11 +86,13 @@ body.dark-mode input::placeholder {
   color: rgba(255, 255, 255, 0.6);
 }
 
+/* ========== Darkmode Toggle ========== */
 .darkmode-toggle {
   background-color: var(--primary);
   color: white;
 }
 
+/* ========== Utility Klassen ========== */
 .md-hide { display: none; }
 
 @media (max-width: 767px) {

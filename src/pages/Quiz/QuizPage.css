@@ -115,40 +115,49 @@
   color: black;
 }
 
+
 .question-grid-wrapper {
-  min-width: 100%;
-  width: fit-content;
-  height: 40%;
+  width: 100%;
+  padding: 1rem;
+  border-radius: 12px;
+  background: #0f172a;
   border: 2px solid;
   border-image: linear-gradient(to right, #ff00cc, #00ffff) 1;
-  padding: 10px;
-  border-radius: 10px;
-  background: #0f172a;
   display: flex;
   justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
 }
 
 .question-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  display: flex;
+  grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+  gap: 0.5rem;
   justify-content: center;
-  width: fit-content;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  flex-wrap: wrap;
 }
 
-
 .grid-number {
-  width: 30px;
-  height: 30px;
+  width: 40px;
+  height: 40px;
   background: white;
   color: black;
   display: flex;
   justify-content: center;
   align-items: center;
   font-weight: bold;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+  transition: transform 0.2s;
+}
+
+.grid-number:hover {
+  transform: scale(1.05);
 }
 
 .grid-number.answered {
@@ -179,4 +188,67 @@
   max-width: 100%;
   border-radius: 10px;
   border: 2px solid #555;
+}
+
+@media (max-width: 768px) {
+  .quiz-card-container {
+    padding: 1rem;
+  }
+
+  .quiz-card {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .quiz-card-grid {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .quiz-left,
+  .quiz-right {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .question-grid-wrapper {
+    width: 100%;
+    min-width: auto;
+    padding: 1rem;
+  }
+
+  .question-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
+  .grid-number {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+
+  .navigation {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .pink-btn,
+  .cyan-btn {
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  .quiz-media img,
+  .quiz-media video {
+    width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+  }
+
+  .quiz-title,
+  .question-text {
+    font-size: 1.2rem;
+  }
 }

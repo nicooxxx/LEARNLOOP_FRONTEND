@@ -40,7 +40,6 @@ export default function QuizDetailPage() {
             <div className="quiz-detail-left">
               <p><strong>Kurzbeschreibung:</strong></p>
               <p>{quiz.description}</p>
-              <div className="quiz-thumbnail">640 × 361 px</div>
 
               {quiz.content && (
                 <div className="quiz-media">
