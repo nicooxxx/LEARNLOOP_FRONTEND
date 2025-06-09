@@ -27,7 +27,7 @@ function App() {
         <Route path="/dashboard" element={<PageDashboard/>} />
         <Route path='/test' element={<TokenTestPage/>}/>
         <Route path="/upload" element={<PageUpload />} />
-        <Route path="/profile" element={<PageProfil />} />
+        <Route path="/profil" element={<PageProfil />} />
         <Route path="/profile/settings" element={<PageSettings />} />
         {/* Quiz Routes */}
         <Route path="/quiz-overview" element={<QuizOverviewPage />} />
