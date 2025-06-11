@@ -77,6 +77,17 @@ button[type="submit"]:hover {
   box-sizing: border-box;
   background-color: #fff;
   max-width: 80ch; /* Begrenzung auf 80 Zeichen Breite */
+  min-width: 80ch;
   word-wrap: break-word;
   white-space: pre-wrap;
+}
+
+pre, p code {
+  padding: 1rem;
+  overflow: auto;
+  font-size: 85%;
+  line-height: 1.45;
+  color: #1f2328;
+  background-color: #f6f8fa;
+  border-radius: 6px;
 }
