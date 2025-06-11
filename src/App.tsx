@@ -14,6 +14,7 @@ import QuizDetailPage from './pages/Quiz/QuizDetailPage';
 import KursListPage from './pages/Kurs/KursListPage';
 import KursDetailPage from './pages/Kurs/KursDetailPage';
 import KursCreationPage from './pages/Kurs/KursCreationPage';
+import QuizResultPage from './pages/ResultPage/ResultePage';
 
 
 function App() {
@@ -35,6 +36,8 @@ function App() {
         <Route path="/quiz-erstellen" element={<QuizCreationPage />} />
         <Route path="/quiz/:id/start" element={<QuizPage />} />
         <Route path='/test' element={<TokenTestPage/>}/>
+        <Route path="/quiz/:id/result" element={<QuizResultPage />} />
+
         {/* Kurs Routes */}
         <Route path="/kurs-creator" element={<KursCreationPage/>} />
         <Route path="/kurse" element={<KursListPage />} />
