@@ -11,7 +11,7 @@ export default function KursListPage() {
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-    const fetchQuizzes = async () => {
+    const fetchCourses = async () => {
       const token = localStorage.getItem("token");
       try {
         const res = await fetch("/api/course/all", {
@@ -21,15 +21,15 @@ export default function KursListPage() {
         const data = await res.json();
         setKurse(data);
       } catch (err) {
-        console.error("Fehler beim Laden:", err);
+        console.error("Fehler beim Laden der Kurse:", err);
         setError("Kurse konnten nicht geladen werden.");
       } finally {
         setLoading(false);
       }
     };
 
-    fetchQuizzes();
-  }, []);
+    fetchCourses();
+  }, []); // leerer Array → wird nur einmal beim Mount ausgeführt
 
   const filteredKurse = kurse.filter((kurs) =>
     kurs.title.toLowerCase().includes(search.toLowerCase())

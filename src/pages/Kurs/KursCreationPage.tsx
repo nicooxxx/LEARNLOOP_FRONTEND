@@ -12,173 +12,325 @@ import "react-resizable/css/styles.css";
 import "./KursCreationPage.css";
 import Layout from "../../components/Layout";
 
-function ServerImage({ src, alt, style }: { src: string; alt: string; style?: React.CSSProperties }) {
-  return <img src={src} alt={alt} style={style} onError={(e) => (e.currentTarget.src = "/default-avatar.png")} />;
+// Neu: ServerImage-Component mit Retry-Logik bei 404
+function ServerImage({
+    src,
+    alt,
+    style,
+    maxRetries = 5,
+    retryDelayMs = 1000,
+}: {
+    src: string;
+    alt: string;
+    style?: React.CSSProperties;
+    maxRetries?: number;
+    retryDelayMs?: number;
+}) {
+    const [imgSrc, setImgSrc] = useState(src);
+    const [retries, setRetries] = useState(0);
+
+    useEffect(() => {
+        setImgSrc(src);
+        setRetries(0);
+    }, [src]);
+
+    const onError = () => {
+        if (retries < maxRetries) {
+            setTimeout(() => {
+                setImgSrc(`${src}?t=${Date.now()}`); // Cache-Buster
+                setRetries((r) => r + 1);
+            }, retryDelayMs);
+        }
+    };
+
+    return <img src={imgSrc} alt={alt} style={style} onError={onError} />;
 }
 
-export default function KursCreationPage() {
-  const [markdownInput, setMarkdownInput] = useState<string>("");
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [quizId, setQuizId] = useState("");
-  const [uploadedFiles, setUploadedFiles] = useState<any[]>([]);
-  const [showHelp, setShowHelp] = useState(false);
-  const navigate = useNavigate();
+export default function LiveMarkdown() {
+    const [markdownInput, setMarkdownInput] = useState<string>("");
+    const [title, setTitle] = useState("");
+    const [description, setDescription] = useState("");
+    const [uploadedFiles, setUploadedFiles] = useState<
+        Array<{ id: string; filename: string; mime: string; blobUrl?: string }>
+    >([]);
+    const navigate = useNavigate();
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const token = localStorage.getItem("token");
-    const rawHtml = marked(markdownInput);
-    const sanitizedHtml = DOMPurify.sanitize(rawHtml);
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
 
-    const payload = { title, description, content: sanitizedHtml, quizId };
+        const token = localStorage.getItem("token");
 
-    try {
-      const response = await fetch("/api/course", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(payload),
-      });
+        const rawHtml = marked(markdownInput);
+        const sanitizedHtml = DOMPurify.sanitize(rawHtml);
 
-      if (response.ok) {
-        alert("Kurs erfolgreich gespeichert!");
-        navigate("/kurs-list");
-      } else {
-        const errorData = await response.json().catch(() => ({}));
-        alert(errorData?.error || "Fehler beim Speichern");
-      }
-    } catch (error) {
-      alert("Serverfehler");
-    }
-  };
+        const payload = {
+            title,
+            description,
+            content: sanitizedHtml,
+        };
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const token = localStorage.getItem("token");
-    const files = e.target.files;
-    if (!files) return;
+        try {
+            const response = await fetch("api/course", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify(payload),
+            });
 
-    const uploads = Array.from(files).map(async (file) => {
-      const formData = new FormData();
-      formData.append("file", file);
-      const res = await fetch("/api/media/upload", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
-        body: formData,
-      });
-      if (!res.ok) return null;
-      const { id } = await res.json();
-      return {
-        id,
-        filename: file.name,
-        mime: file.type,
-        blobUrl: URL.createObjectURL(file),
-      };
-    });
+            if (response.ok) {
+                alert("Daten erfolgreich hochgeladen!");
+                navigate("/kurs-list");
+            } else {
+                const errorData = await response.json().catch(() => ({}));
+                alert(
+                    `Fehler: ${
+                        errorData?.error ||
+                        response.statusText ||
+                        "Unbekannter Fehler"
+                    }`
+                );
+            }
+        } catch (error) {
+            console.error("Fehler beim Upload:", error);
+            alert("Serverfehler.");
+        }
+    };
 
-    const uploaded = await Promise.all(uploads);
-    setUploadedFiles((prev) => [...prev, ...(uploaded.filter(Boolean) as any)]);
-  };
+    const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const token = localStorage.getItem("token");
+        const files = e.target.files;
+        if (!files || files.length === 0) return;
 
-  const handleInsertMarkdown = (file: any) => {
-    const url = `/api/media/view/${file.id}`;
-    const snippet = file.mime.startsWith("image/")
-      ? `<div style=\"text-align: center;\"><img src=\"${url}\" alt=\"${file.filename}\" style=\"width: 300px; border-radius: 4px;\" /></div>`
-      : file.mime.startsWith("video/")
-      ? `<video controls src=\"${url}\" style=\"max-width: 100%;\"></video>`
-      : `[${file.filename}](${url})`;
-    setMarkdownInput((prev) => prev + "\n" + snippet);
-  };
+        const uploads = Array.from(files).map(async (file) => {
+            const formData = new FormData();
+            formData.append("file", file);
 
-  return (
-    <Layout>
-      <form className="course-form" onSubmit={handleSubmit}>
-        <h1 className="course-title">Kurs erstellen</h1>
-        <input className="input-field" type="text" placeholder="Titel" value={title} onChange={(e) => setTitle(e.target.value)} />
-        <textarea className="input-field description" placeholder="Beschreibung" value={description} onChange={(e) => setDescription(e.target.value)} />
+            const response = await fetch("api/media/upload", {
+                method: "POST",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+                body: formData,
+            });
 
-        <div className="file-upload-wrapper">
-          <label className="file-upload-label" htmlFor="file-upload">Dateien auswählen</label>
-          <input className="file-input-hidden" type="file" id="file-upload" multiple onChange={handleFileUpload} />
-          <span className="file-upload-info">{uploadedFiles.length === 0 ? "Keine ausgewählt" : `${uploadedFiles.length} Dateien`}</span>
-        </div>
+            if (!response.ok) {
+                console.error("Fehler beim Upload:", await response.json());
+                return null;
+            }
 
-        <div className="editor-preview-grid">
-          <div className="markdown-preview-box">
-            <div className="box-header">
-              <div className="header-left">
-                <VisibilityIcon />
-                <span>Markdown</span>
-              </div>
-            <button type="button" className="help-button" onClick={() => setShowHelp(true)}>
-              <span className="help-icon">?</span>
-            </button>
+            const { id } = await response.json();
+            const blobUrl = URL.createObjectURL(file);
+
+            return { id, filename: file.name, mime: file.type, blobUrl };
+        });
+
+        const uploaded = await Promise.all(uploads);
+        setUploadedFiles((prev) => [
+            ...prev,
+            ...(uploaded.filter(Boolean) as any),
+        ]);
+    };
+
+    const handleInsertMarkdown = (file: {
+        id: string;
+        filename: string;
+        mime: string;
+    }) => {
+        const fileUrl = `/api/media/view/${file.id}`;
+        let markdownSnippet;
+
+        if (file.mime.startsWith("image/")) {
+            // markdownSnippet = `![${file.filename}](${fileUrl})`;
+            markdownSnippet = `<div style="text-align: center;"><img src="${fileUrl}" alt="${file.filename}" style="width: 300px; border-radius: 4px;" /></div>`;
+        } else if (file.mime.startsWith("video/")) {
+            // Custom Syntax für Videos, z.B. HTML-Tag direkt
+            markdownSnippet = `<video controls src="${fileUrl}" style="max-width: 100%;"></video>`;
+        } else {
+            markdownSnippet = `[${file.filename}](${fileUrl})`;
+        }
+        setMarkdownInput((prev) => prev + "\n" + markdownSnippet);
+    };
+
+    return (
+        <form className="App" onSubmit={handleSubmit}>
+            <input
+                type="text"
+                placeholder="Titel"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+            />
+            <textarea
+                placeholder="Beschreibung"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                rows={4}
+                style={{ width: "100%" }}
+            />
+
+            <input type="file" multiple onChange={handleFileUpload} />
+
+            <div className="file-gallery">
+                {uploadedFiles.map((file) => {
+                    const isImage = file.mime.startsWith("image/");
+                    const isVideo = file.mime.startsWith("video/");
+                    const fileUrl =
+                        file.blobUrl || `/api/media/view/${file.id}`;
+
+                    return (
+                        <div
+                            key={file.id}
+                            className="file-item"
+                            style={{ cursor: "pointer", margin: "10px" }}
+                            onClick={() => handleInsertMarkdown(file)}
+                        >
+                            {isImage ? (
+                                <img
+                                    src={fileUrl}
+                                    alt={file.filename}
+                                    style={{
+                                        width: "100px",
+                                        borderRadius: "4px",
+                                    }}
+                                />
+                            ) : isVideo ? (
+                                <video
+                                    src={fileUrl}
+                                    style={{
+                                        width: "100px",
+                                        borderRadius: "4px",
+                                    }}
+                                    muted
+                                    loop
+                                    playsInline
+                                />
+                            ) : (
+                                <div
+                                    style={{
+                                        width: "100px",
+                                        height: "80px",
+                                        border: "1px solid gray",
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                        borderRadius: "4px",
+                                    }}
+                                >
+                                    📄 {file.filename}
+                                </div>
+                            )}
+                        </div>
+                    );
+                })}
             </div>
 
-            {showHelp && (
-              <div className="markdown-help-modal">
-                <button className="close-button" onClick={() => setShowHelp(false)}>×</button>
-                  <h3>Überschriften</h3>
-                  <ul><li># Überschrift 1</li><li>## Überschrift 2</li><li>### Überschrift 3</li></ul>
-                  <h3>Textformatierung</h3>
-                  <ul><li><b>Fett</b>: **Text**</li><li><i>Kursiv</i>: *Text*</li><li><s>Durchgestrichen</s>: ~~Text~~</li></ul>
-                  <h3>Listen</h3>
-                  <ul><li>- Punkt</li><li>1. Punkt</li></ul>
-                  <h3>Links</h3>
-                  <p>[Linktext](https://example.com)</p>
-                  <h3>Bilder</h3>
-                  <p>![Alttext](https://bild.de)</p>
-                  <h3>Code</h3>
-                  <p>`inline` oder ```mehrzeilig```</p>
+            <div className="editor-preview-container">
+                <div className="wrapper">
+                    <div className="head">
+                        <VisibilityIcon />
+                        MARKDOWN
+                    </div>
+                    <textarea
+                        autoFocus
+                        className="textarea"
+                        value={markdownInput}
+                        onChange={(e) => setMarkdownInput(e.target.value)}
+                    ></textarea>
                 </div>
-              )}
 
-              <textarea
-                className="textarea"
-                value={markdownInput}
-                onChange={(e) => setMarkdownInput(e.target.value)}
-              ></textarea>
-            </div>
-          <div className="markdown-preview-box">
-            <div className="box-header">
-              <div className="header-left">
-                <VisibilityIcon />
-                <span>Preview</span>
-              </div>
-            </div>
+                <div className="preview">
+                    <div className="wrapper">
+                        <div className="head">
+                            <VisibilityIcon />
+                            PREVIEW
+                        </div>
+                        <div className="preview-content">
+                            <ReactMarkdown
+                                rehypePlugins={[rehypeRaw]} // erlaubt HTML im Markdown
+                                components={{
+                                    code: CodeBlock,
 
-            <div className="preview-content">
-              <ReactMarkdown rehypePlugins={[rehypeRaw]} components={{
-                code: CodeBlock,
-                img: ({ src = "", alt }) => /\.(mp4|webm|ogg)$/i.test(src)
-                  ? <video src={src} style={{ width: "300px", borderRadius: "4px" }} controls preload="metadata" />
-                  : <ServerImage src={src} alt={alt ?? ""} style={{ width: "300px", borderRadius: "4px" }} />,
-                p: ({ node, children }) =>
-                  node?.children?.length === 1 && node.children[0].type === "element" && node.children[0].tagName === "img"
-                    ? <>{children}</>
-                    : <p>{children}</p>,
-              }}>{markdownInput}</ReactMarkdown>
-            </div>
-          </div>
-        </div>
+                                    img: ({ src = "", alt }) => {
+                                        const isVideo =
+                                            /\.(mp4|webm|ogg)$/i.test(src);
 
-        <h2 className="course-subtitle">Verknüpfte Quizze angeben</h2>
-        <input className="input-field" type="text" placeholder="Quiz ID einfügen" value={quizId} onChange={(e) => setQuizId(e.target.value)} />
-        <button type="submit" className="submit-button">Kurs speichern</button>
-      </form>
-    </Layout>
-  );
+                                        if (isVideo) {
+                                            return (
+                                                <video
+                                                    key={src}
+                                                    src={src}
+                                                    style={{
+                                                        width: "300px",
+                                                        borderRadius: "4px",
+                                                    }}
+                                                    controls
+                                                    preload="metadata"
+                                                />
+                                            );
+                                        }
+
+                                        return (
+                                            <ServerImage
+                                                src={src}
+                                                alt={alt ?? ""}
+                                                style={{
+                                                    width: "300px",
+                                                    borderRadius: "4px",
+                                                    textAlign: "center",
+                                                }}
+                                            />
+                                        );
+                                    },
+                                    p: ({ node, children }) => {
+                                        const isImageOnly =
+                                            node?.children?.length === 1 &&
+                                            node.children[0].type ===
+                                                "element" &&
+                                            node.children[0].tagName === "img";
+
+                                        return isImageOnly ? (
+                                            <>{children}</>
+                                        ) : (
+                                            <p>{children}</p>
+                                        );
+                                    },
+                                }}
+                            >
+                                {markdownInput}
+                            </ReactMarkdown>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button type="submit">Send</button>
+        </form>
+    );
 }
 
-const CodeBlock = ({ inline, className, children, ...props }: any) => {
-  const match = /language-(\w+)/.exec(className || "");
-  return !inline && match ? (
-    <SyntaxHighlighter style={docco} language={match[1]} PreTag="div" {...props}>
-      {String(children).replace(/\n$/, "")}
-    </SyntaxHighlighter>
-  ) : (
-    <code className={className} {...props}>{children}</code>
-  );
+// Syntax-Highlighting für Codeblöcke
+type CodeProps = {
+    inline?: boolean;
+    className?: string;
+    children?: React.ReactNode;
+    [key: string]: any;
+};
+
+const CodeBlock = ({ inline, className, children, ...props }: CodeProps) => {
+    const match = /language-(\w+)/.exec(className || "");
+
+    return !inline && match ? (
+        <SyntaxHighlighter
+            style={docco}
+            language={match[1]}
+            PreTag="div"
+            {...props}
+        >
+            {String(children).replace(/\n$/, "")}
+        </SyntaxHighlighter>
+    ) : (
+        <code className={className} {...props}>
+            {children}
+        </code>
+    );
 };

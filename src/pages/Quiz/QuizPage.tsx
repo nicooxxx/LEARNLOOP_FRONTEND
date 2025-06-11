@@ -1,7 +1,7 @@
 
 /*
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./QuizPage.css";
 
@@ -11,6 +11,8 @@ export default function QuizPage() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
   const [submitted, setSubmitted] = useState(false);
+  const navigate = useNavigate();
+
 
   useEffect(() => {
     const fetchQuiz = async () => {
@@ -37,7 +39,29 @@ export default function QuizPage() {
     }));
   };
 
-  const handleSubmit = () => setSubmitted(true);
+  const handleSubmit = async () => {
+    setSubmitted(true);
+  
+    // Optional: Request an Backend schicken
+    const token = localStorage.getItem("token");
+    await fetch(`/api/quiz/${id}/attempt`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        answers: Object.entries(selectedAnswers).map(([questionIndex, selectedIndex]) => ({
+          questionIndex: Number(questionIndex),
+          selectedOptionIndexes: [selectedIndex], // falls Mehrfachantworten später unterstützt werden
+        })),
+      }),
+    });
+  
+    // Zur Ergebnis-Seite navigieren
+    navigate(`/quiz/${id}/result`);
+  };
+  
   const goToNext = () => setCurrentQuestion((i) => Math.min(i + 1, quiz.questions.length - 1));
   const goToPrev = () => setCurrentQuestion((i) => Math.max(i - 1, 0));
 
