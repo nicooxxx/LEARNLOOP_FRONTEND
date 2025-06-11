@@ -1,57 +1,100 @@
-import React from 'react';
-import './PageHome.css';
+import React from "react";
+import "./PageHome.css";
+import { useTranslation } from "react-i18next";
+import Layout from "../components/Layout";
 
 export default function PageHome() {
+  const { t } = useTranslation("home");
+
+  const trending = [
+    "Mittelalter",
+    "Epochen der Musikgeschichte",
+    "Textanalyse und -interpretation",
+    "Geometrie",
+    "Optik (Licht, Linsen)",
+    "Bruchrechnung",
+    "Photosynthese",
+  ];
+
+  const uploads = [
+    "Prozentrechnung",
+    "Rechtschreibung und Grammatik",
+    "Evolution",
+    "Periodensystem",
+    "Atom- und Kernphysik",
+  ];
+
+  const legends = Array.from({ length: 10 }, (_, i) => ({
+    name: `Player #${(i + 1).toString().padStart(5, "0")}`,
+    xp: 10000 - i * 500,
+  }));
+
   return (
-    <div className="app-container">
-      <header className="main-header">
-        <div className="header-logo">LearnLoop</div>
-        
-        <nav className="header-nav">
-          <span className="nav-item active">Home</span>
-          <span className="nav-item">Kurs</span>
-          <span className="nav-item">Quiz</span>
-          <span className="nav-item">Shop</span>
-        </nav>
-      </header>
+    <Layout>
+    <div className="home-wrapper">
+      <div className="search-bar">
+        <svg className="search-icon" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8" stroke="white" strokeWidth="2" fill="none" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="white" strokeWidth="2" />
+        </svg>
+        <input type="text" placeholder="Suche nach Quizze..." />
+      </div>
 
-      <main className="homepage-main">
-        <section className="left-section">
-          <h2 className="slogan">
-            Spielerisch.<br />
-            <strong>Flexibel.</strong><br />
-            <strong>Gemeinsam Lernen.</strong>
-          </h2>
-          <div className="infinity-icon">∞</div>
-        </section>
+      <h1 className="welcome-title">Willkommen zurück</h1>
+      <h2 className="welcome-subtitle">Spieler #000001</h2>
 
-        <section className="profile-section">
-          <div className="profile-card">
-            <div className="avatar-placeholder" />
-            <div className="vertical-line" />
-            <div className="user-info">
-              <span>Username</span>
-              <span>Level</span>
-              <span>Kommentare</span>
-              <span>Coins</span>
+      
+      <section>
+        <h3 className="section-title">Im Trend</h3>
+        <div className="scroll-container">
+          <div className="tile-row">
+          <button className="scroll-btn left">&#9664;</button>
+          <div className="card-row">
+            {trending.map((t, i) => (
+              <div className="gradient-card" key={i}>
+                {t}
+              </div>
+            ))}
             </div>
           </div>
-        </section>
-      </main>
+          <button className="scroll-btn right">&#9654;</button>
+        </div>
+      </section>
 
-      <section className="continue-section">
-        <p>Weitermachen wo du aufgehört hast</p>
-        <div className="course-tiles">
-          <div className="course-tile active">
-            <span className="code-icon">&lt;/&gt;</span>
-            <p>Programmieren</p>
+      
+      <section>
+        <h3 className="section-title">Neuste Uploads:</h3>
+        <div className="scroll-container">
+          <div className="tile-row">
+          <button className="scroll-btn left">&#9664;</button>
+          <div className="card-row">
+            {uploads.map((u, i) => (
+              <div className="gradient-card" key={i}>
+                {u}
+              </div>
+            ))}
+            </div>
           </div>
-          <div className="course-tile"></div>
-          <div className="course-tile"></div>
-          <div className="course-tile"></div>
-          <div className="course-tile"></div>
+          <button className="scroll-btn right">&#9654;</button>
+        </div>
+      </section>
+
+      
+      <section>
+        <h3 className="section-title">Die Besten der Besten</h3>
+        <div className="xp-legend-wrapper">
+          <div className="xp-legend-title">XP-Legenden der Woche</div>
+          <div className="xp-legend-inner">
+            {legends.map((p, i) => (
+              <div className="xp-entry" key={i}>
+                <span className="xp-name">👤 {p.name}</span>
+                <span className="xp-value">{p.xp} XP</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>
+    </Layout>
   );
 }

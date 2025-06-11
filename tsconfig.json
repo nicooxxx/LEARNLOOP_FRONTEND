@@ -20,7 +20,7 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
 
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
   },
   "include": ["src", "vite-env.d.ts"]
 }

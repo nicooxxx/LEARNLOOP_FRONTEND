@@ -2,15 +2,8 @@ import React, { useEffect, useState } from 'react';
 import './PageDashboard.css';
 
 export default function PageDashboard() {
-  const username = 'admin';
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<{ status: string; activity: string } | null>(null);
-  const [darkMode, setDarkMode] = useState(false);
-
-  const toggleDarkMode = () => {
-    setDarkMode((prev) => !prev);
-    document.body.classList.toggle('dark-mode');
-  };
 
   useEffect(() => {
     setTimeout(() => {
@@ -24,17 +17,6 @@ export default function PageDashboard() {
 
   return (
     <div className="dashboard-container">
-      <header className="dashboard-header">
-        <h1>Dashboard</h1>
-        <div className="user-info">
-          <span>👤 {username}</span>
-          <button className="profil-button">Mein Profil</button>
-          <button className="darkmode-toggle" onClick={toggleDarkMode}>
-            {darkMode ? 'Light Mode' : 'Dark Mode'}
-          </button>
-        </div>
-      </header>
-
       <main className="dashboard-main">
         {loading ? (
           <div className="loader">Lade Daten...</div>

@@ -1,0 +1,12 @@
+{
+  "title": "Willkommen bei LearnLoop!",
+  "subtitle": "Dein smarter Begleiter fürs tägliche Lernen. Melde dich jetzt an und starte deine Lernreise – effizient, motiviert und auf dich zugeschnitten!",
+  "username": "Benutzername",
+  "password": "Passwort",
+  "login": "Login",
+  "loading": "Einloggen...",
+  "noAccount": "Noch keinen Account?",
+  "register": "Jetzt registrieren",
+  "errorLogin": "Login fehlgeschlagen",
+  "errorServer": "Serverfehler. Bitte versuche es später."
+}

@@ -1,0 +1,132 @@
+.kurs-detail-wrapper {
+  padding: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  color: white;
+}
+
+.kurs-detail-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  color: var(--text-color);
+}
+
+.kurs-detail-border-gradient {
+  position: relative;
+  border-radius: 14px;
+  background: linear-gradient(45deg, #00e0ff, #ff00ff); 
+  padding: 2px;
+  margin-bottom: 2rem;
+}
+
+.kurs-detail-container {
+  background-color: #101828;
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.kurs-detail-grid {
+  display: flex;
+  gap: 3rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.kurs-detail-left,
+.kurs-detail-right {
+  flex: 1;
+  min-width: 300px;
+}
+
+.kurs-detail-left p,
+.kurs-detail-right p {
+  margin-bottom: 0.5rem;
+}
+
+.kurs-markdown-content {
+  background: #0a1429;
+  padding: 2rem;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  position: relative;
+  color: white;
+}
+
+.kurs-markdown-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1rem auto;
+}
+
+.status-text {
+  text-align: center;
+  color: white;
+  font-size: 1.2rem;
+  margin-top: 2rem;
+}
+
+.status-text.error {
+  color: red;
+}
+
+.shadow-box {
+  background: #111;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  color: white;
+  border: 1px solid #333;
+  margin-top: 2rem;
+}
+
+.kurs-detail-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+.kurs-detail-video {
+  width: 100%;
+  max-width: 640px;
+  margin: 1rem 0;
+  border-radius: 8px;
+  background-color: #000;
+}
+
+.kurs-markdown-inline {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .kurs-detail-wrapper {
+    padding: 1rem;
+  }
+
+  .kurs-detail-grid {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .kurs-detail-container {
+    padding: 1.5rem;
+  }
+
+  .kurs-detail-title {
+    font-size: 1.5rem;
+  }
+
+  .kurs-detail-left,
+  .kurs-detail-right {
+    min-width: 100%;
+  }
+
+  .kurs-markdown-content {
+    padding: 1rem;
+  }
+}

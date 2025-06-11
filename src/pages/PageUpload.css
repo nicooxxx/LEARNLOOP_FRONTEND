@@ -1,0 +1,81 @@
+.upload-wrapper {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.upload-wrapper h1 {
+  margin-bottom: 3rem;
+  font-size: 1.8rem;
+}
+
+.upload-options {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.upload-card-wrapper {
+  padding: 2px;
+  border-radius: 20px;
+  background: linear-gradient(to bottom right, #00f0ff, #ff00f7);
+  width: 220px;
+  height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.upload-card-inner {
+  border-radius: 18px;
+  background-color: #0f172a;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.upload-card-inner:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(62, 233, 255, 0.3);
+}
+
+.upload-card-inner .plus {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+
+.upload-card-inner .label {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 500px) {
+  .upload-options {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .upload-card-wrapper {
+    width: 90%;
+    max-width: 300px;
+    height: auto;
+  }
+
+  .upload-card-inner {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+  }
+
+  .upload-wrapper h1 {
+    font-size: 1.4rem;
+    padding: 0 1rem;
+  }
+}

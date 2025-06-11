@@ -7,7 +7,6 @@ import { marked } from "marked";
 import DOMPurify from "dompurify";
 import rehypeRaw from "rehype-raw";
 import { useNavigate } from "react-router-dom";
-
 import "react-resizable/css/styles.css";
 import "./LiveMarkDown.css";
 
