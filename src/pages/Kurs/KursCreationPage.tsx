@@ -10,6 +10,7 @@ import rehypeRaw from "rehype-raw";
 import { useNavigate } from "react-router-dom";
 import "react-resizable/css/styles.css";
 import "./KursCreationPage.css";
+import "./LiveMarkDown.css"
 import Layout from "../../components/Layout";
 
 // Neu: ServerImage-Component mit Retry-Logik bei 404
@@ -334,3 +335,4 @@ const CodeBlock = ({ inline, className, children, ...props }: CodeProps) => {
         </code>
     );
 };
+
