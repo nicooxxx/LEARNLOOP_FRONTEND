@@ -1,7 +1,7 @@
 import DOMPurify from "dompurify";
 import { marked } from "marked";
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./KursDetailPage.css";
 
@@ -10,6 +10,7 @@ export default function KursDetailPage() {
   const [kurs, setKurs] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchKurs = async () => {
@@ -41,6 +42,10 @@ export default function KursDetailPage() {
   return (
     <Layout>
       <div className="kurs-detail-wrapper">
+        <button className="zurueck-button" onClick={() => navigate(-1)}>
+          ← Zurück
+        </button>
+
         <h1 className="kurs-detail-title">{kurs.title}</h1>
 
         <div className="kurs-detail-border-gradient">
