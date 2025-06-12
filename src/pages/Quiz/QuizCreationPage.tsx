@@ -51,7 +51,6 @@ export default function QuizCreationPage() {
     e.preventDefault();
     const token = localStorage.getItem("token");
 
-    // Wandle Fragen ins Backend-Format um
     const transformedQuestions = questions.map((frage) => {
       if (frage.type === "text") {
         return {
@@ -59,14 +58,14 @@ export default function QuizCreationPage() {
           explanation: frage.explanation,
           type: "text",
           correctTextAnswer: frage.answers[0]?.text || "",
-          options: [],
+          answers: [],
         };
       } else {
         return {
           questionText: frage.questionText,
           explanation: frage.explanation,
           type: "multiple",
-          options: frage.answers,
+          answers: frage.answers, 
         };
       }
     });
@@ -210,4 +209,3 @@ export default function QuizCreationPage() {
     </Layout>
   );
 }
-
