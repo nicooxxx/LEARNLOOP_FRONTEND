@@ -1,0 +1,87 @@
+.quiz-result-container {
+  padding: 2rem;
+  background-color: #0e0e1b;
+  min-height: 100vh;
+  color: white;
+  font-family: "Orbitron", sans-serif;
+}
+
+.back-button {
+  background: transparent;
+  border: 1px solid #aa44ff;
+  color: white;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.quiz-result-card {
+  border: 2px solid #aa44ff;
+  padding: 2rem;
+  background-color: #101a2a;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.periodic-box {
+  margin: 2rem auto;
+  border: 1px solid #00e0ff;
+  padding: 1rem;
+  border-radius: 8px;
+  max-width: 500px;
+}
+
+.periodic-title {
+  margin-bottom: 1rem;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.periodic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+  gap: 0.5rem;
+  justify-items: center;
+}
+
+.cell {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  border-radius: 5px;
+  font-weight: bold;
+  background-color: gray;
+  color: white;
+}
+
+.correct {
+  background-color: #00d65c;
+  color: #000;
+}
+
+.wrong {
+  background-color: #e33939;
+  color: #000;
+}
+
+.reward-section {
+  margin-top: 2rem;
+}
+
+.result-buttons {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.result-buttons button {
+  background-color: #00e0ff;
+  color: black;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
