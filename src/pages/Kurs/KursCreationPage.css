@@ -17,9 +17,12 @@
   margin-bottom: 1rem;
 }
 
-.input-field {
+.input-field-titel {
   all: unset;
+  display: block;
+  margin: 0 auto;
   width: 100%;
+  max-width: 1000px;
   padding: 0.9rem 1.2rem;
   font-size: 1rem;
   font-family: 'Orbitron', sans-serif;
@@ -29,26 +32,24 @@
   border: 1px solid;
   border-image: linear-gradient(to right, #00e0ff, #ff00ff) 1;
   box-sizing: border-box;
+  margin-bottom: 2rem;
 }
 
-.input-field::placeholder {
+.input-field-titel::placeholder {
   color: #aaa;
   opacity: 0.8;
 }
 
-.input-field:hover {
+.input-field-titel:hover {
   background-color: #101828;
-}
-
-.input-field.description {
-  min-height: 100px;
-  resize: vertical;
 }
 
 /* FILE UPLOAD STYLES */
 .file-upload-wrapper {
   display: flex;
   align-items: center;
+  margin: 0 auto;
+  max-width: 968px;
   gap: 1.2rem;
   padding: 1rem;
   border: 1px solid;
@@ -56,6 +57,8 @@
   border-image: linear-gradient(to right, #00e0ff, #ff00ff) 1;
   background-color: #0a1020;
   font-family: 'Orbitron', sans-serif;
+  margin-bottom: 2rem;
+  margin-top: 2rem;
 }
 
 .file-input-hidden {
@@ -63,6 +66,8 @@
 }
 
 .file-upload-label {
+  display: block;
+  margin: 0 auto;
   background-color: #77BDF7;
   color: black;
   padding: 0.6rem 1.2rem;
@@ -85,20 +90,25 @@
 .editor-preview-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  height: 25vw;
+  min-height: 0;
   gap: 2rem;
   margin: 1rem 0;
   position: relative;
 }
 
 .markdown-preview-box {
-  position: relative;
+  flex: 1;
   background-color: #0a1020;
   border-radius: 0.75rem;
   border: 1px solid;
   border-image: linear-gradient(to right, #00e0ff, #ff00ff) 1;
   display: flex;
   flex-direction: column;
-  min-height: 400px;
+  min-height: 0;
+  position: relative;
+  padding-top: 2rem;
+
 }
 
 .box-header {
@@ -106,7 +116,7 @@
   align-items: center;
   justify-content: space-between;
   min-height: 56px;
-  padding: 0 1rem;
+  padding: 0 1rem ;
   position: relative;
   font-weight: bold;
   font-size: 1rem;
@@ -149,6 +159,8 @@
   background-color: transparent;
   color: white;
   font-size: 1rem;
+  overflow: auto;
+  height: 100%;
 }
 
 .preview-content img,
@@ -170,6 +182,13 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  margin-right: 8rem;
+}
+
+.help-container {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
 }
 
 .help-icon {
@@ -189,18 +208,17 @@
 /* MODAL HILFEBOX */
 .markdown-help-modal {
   position: absolute;
-  top: 60px;
-  right: 1rem;
-  z-index: 20;
+  top: 2.5rem;
+  right: 0;
+  width: 300px;
+  max-height: 70vh;
+  overflow-y: auto;
   background: white;
+  border: 1px solid #ccc;
+  padding: 1rem;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   color: black;
-  padding: 1.5rem;
-  width: 90%;
-  max-width: 460px;
-  border-radius: 0;
-  border: 2px solid;
-  border-image: linear-gradient(to right, #00e0ff, #ff00ff) 1;
-  box-shadow: 0 0 12px rgba(0, 224, 255, 0.3);
 }
 
 .markdown-help-modal h3 {
@@ -219,14 +237,13 @@
 
 /* X-Schließen-Button */
 .close-button {
+  z-index: 1000;
   position: absolute;
-  top: 0.8rem;
-  right: 1rem;
+  top: 0.2rem;
+  right: 0.5rem;
   background: transparent;
   border: none;
-  color: black;
-  font-size: 1.4rem;
-  font-weight: bold;
+  font-size: 1.2rem;
   cursor: pointer;
 }
 
@@ -238,7 +255,7 @@
 }
 
 .submit-button {
-  width: fit-content;
+  display: block;
   margin: 0 auto;
   padding: 0.75rem 1.5rem;
   border-radius: 0.5rem;
@@ -273,4 +290,63 @@
     padding: 1rem;
     font-size: 0.9rem;
   }
+}
+.markdown-textarea {
+  background-color: transparent;
+  color: white;
+  border: none;
+  padding: 1rem;
+  flex: 1;
+  resize: none;
+  height: 100%;
+  overflow: auto;
+}
+
+.preview-content::-webkit-scrollbar,
+.markdown-textarea::-webkit-scrollbar {
+  width: 8px;
+}
+.preview-content::-webkit-scrollbar-thumb,
+.markdown-textarea::-webkit-scrollbar-thumb {
+  background: #777;
+  border-radius: 4px;
+}
+
+/* FILE GALLERY */
+.file-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  max-width: 1000px;
+  margin: 0 auto 1rem auto;
+  border: 1px solid;
+  border-radius: 0.75rem;
+  border-image: linear-gradient(to right, #00e0ff, #ff00ff) 1;
+  background-color: #0a1020; /* optional, damit es zu deinem Stil passt */
+}
+
+
+.file-item img,
+.file-item video {
+	max-width: 200px;
+	border-radius: 0.4rem;
+	border: 1px solid #333;
+	object-fit: cover;
+}
+
+.file-item {
+	cursor: pointer;
+	text-align: center;
+}
+
+.send-button {
+  display: block;
+  margin: 2rem auto; /* zentriert + Luft nach oben/unten */
+  background-color: #77BDF7;
+  color: black;
+  padding: 0.6rem 10rem;
+  border-radius: 0.6rem;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1.5rem;
 }
