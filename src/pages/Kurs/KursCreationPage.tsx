@@ -81,7 +81,7 @@ export default function LiveMarkdown() {
 
             if (response.ok) {
                 alert("Daten erfolgreich hochgeladen!");
-                navigate("/kurs-list");
+                navigate("/kurse");
             } else {
                 const errorData = await response.json().catch(() => ({}));
                 alert(
