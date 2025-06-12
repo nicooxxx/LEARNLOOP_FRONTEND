@@ -268,3 +268,24 @@ select:focus {
     gap: 0.5rem;
   }
 }
+
+/* Zurück-Button */
+
+.zurueck-button {
+  background: transparent;
+  border: 1px solid;
+  border-image: linear-gradient(to right, #00e0ff, #ff00ff) 1;
+  color: white;
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.zurueck-button:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: white;
+}

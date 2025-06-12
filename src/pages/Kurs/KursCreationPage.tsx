@@ -11,7 +11,6 @@ import { useNavigate } from "react-router-dom";
 import "react-resizable/css/styles.css";
 import "./KursCreationPage.css";
 import "./LiveMarkDown.css"
-import Layout from "../../components/Layout";
 
 // Neu: ServerImage-Component mit Retry-Logik bei 404
 function ServerImage({
