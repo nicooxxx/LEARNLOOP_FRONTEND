@@ -28,7 +28,7 @@ function App() {
         <Route path="/dashboard" element={<PageDashboard/>} />
         <Route path='/test' element={<TokenTestPage/>}/>
         <Route path="/upload" element={<PageUpload />} />
-        <Route path="/profile" element={<PageProfil />} />
+        <Route path="/profil" element={<PageProfil />} />
         <Route path="/profile/settings" element={<PageSettings />} />
         {/* Quiz Routes */}
         <Route path="/quiz-overview" element={<QuizOverviewPage />} />
@@ -39,7 +39,7 @@ function App() {
         <Route path="/quiz/:id/result" element={<QuizResultPage />} />
 
         {/* Kurs Routes */}
-        <Route path="/kurs-creator" element={<KursCreationPage/>} />
+        <Route path="/kurs-erstellen" element={<KursCreationPage/>} />
         <Route path="/kurse" element={<KursListPage />} />
         <Route path="/kurs/:id" element={<KursDetailPage/>} />
       </Routes>

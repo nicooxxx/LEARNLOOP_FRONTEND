@@ -1,11 +1,13 @@
+// QuizCreationPage.tsx
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Layout from "../../components/Layout"; 
+import Layout from "../../components/Layout";
 import "./QuizCreationPage.css";
 
 export default function QuizCreationPage() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [linkedCourseId, setLinkedCourseId] = useState("");
   const [questions, setQuestions] = useState<any[]>([]);
   const navigate = useNavigate();
 
@@ -48,7 +50,33 @@ export default function QuizCreationPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const token = localStorage.getItem("token");
-    const payload = { title, description, questions };
+
+    // Wandle Fragen ins Backend-Format um
+    const transformedQuestions = questions.map((frage) => {
+      if (frage.type === "text") {
+        return {
+          questionText: frage.questionText,
+          explanation: frage.explanation,
+          type: "text",
+          correctTextAnswer: frage.answers[0]?.text || "",
+          options: [],
+        };
+      } else {
+        return {
+          questionText: frage.questionText,
+          explanation: frage.explanation,
+          type: "multiple",
+          options: frage.answers,
+        };
+      }
+    });
+
+    const payload = {
+      title,
+      description,
+      linkedCourseId,
+      questions: transformedQuestions,
+    };
 
     try {
       const res = await fetch("/api/quiz", {
@@ -73,6 +101,9 @@ export default function QuizCreationPage() {
 
   return (
     <Layout>
+      <button className="zurueck-button" onClick={() => navigate(-1)}>
+        ← Zurück
+      </button>
       <div className="quiz-create-wrapper">
         <h1>Quiz erstellen</h1>
         <form onSubmit={handleSubmit} className="quiz-form">
@@ -162,6 +193,15 @@ export default function QuizCreationPage() {
           <button type="button" className="button-add" onClick={addQuestion}>
             Neue Frage hinzufügen
           </button>
+
+          <h2>Verknüpfte Kurse angeben</h2>
+          <input
+            className="input-title"
+            placeholder="Kurs ID einfügen"
+            value={linkedCourseId}
+            onChange={(e) => setLinkedCourseId(e.target.value)}
+          />
+
           <button type="submit" className="button-submit">
             Quiz speichern
           </button>
@@ -170,3 +210,4 @@ export default function QuizCreationPage() {
     </Layout>
   );
 }
+

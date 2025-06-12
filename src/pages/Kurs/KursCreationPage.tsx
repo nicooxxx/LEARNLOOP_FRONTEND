@@ -1,3 +1,4 @@
+// KursCreationPage.tsx
 import React, { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
@@ -8,7 +9,8 @@ import DOMPurify from "dompurify";
 import rehypeRaw from "rehype-raw";
 import { useNavigate } from "react-router-dom";
 import "react-resizable/css/styles.css";
-import "./LiveMarkDown.css";
+import "./KursCreationPage.css";
+import "./LiveMarkDown.css"
 
 // Neu: ServerImage-Component mit Retry-Logik bei 404
 function ServerImage({
@@ -148,7 +150,6 @@ export default function LiveMarkdown() {
         } else {
             markdownSnippet = `[${file.filename}](${fileUrl})`;
         }
-
         setMarkdownInput((prev) => prev + "\n" + markdownSnippet);
     };
 
@@ -333,3 +334,4 @@ const CodeBlock = ({ inline, className, children, ...props }: CodeProps) => {
         </code>
     );
 };
+

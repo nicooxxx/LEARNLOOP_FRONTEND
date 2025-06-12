@@ -7,10 +7,9 @@ export default function QuizPage() {
   const { id } = useParams<{ id: string }>();
   const [quiz, setQuiz] = useState<any | null>(null);
   const [currentQuestion, setCurrentQuestion] = useState(0);
-  const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
+  const [selectedAnswers, setSelectedAnswers] = useState<Record<number, any>>({});
   const [submitted, setSubmitted] = useState(false);
   const navigate = useNavigate();
-
 
   useEffect(() => {
     const fetchQuiz = async () => {
@@ -27,36 +26,58 @@ export default function QuizPage() {
   if (!quiz) return <p style={{ textAlign: "center" }}>Lädt…</p>;
 
   const frage = quiz.questions[currentQuestion];
-  const selected = selectedAnswers[currentQuestion];
+  const answer = selectedAnswers[currentQuestion] || (frage.type === "multiple" ? [] : "");
 
-  const handleSelect = (answerIndex: number) => {
+  const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     if (submitted) return;
-    setSelectedAnswers((prev) => ({ ...prev, [currentQuestion]: answerIndex }));
+    setSelectedAnswers((prev) => ({
+      ...prev,
+      [currentQuestion]: e.target.value,
+    }));
+  };
+
+  const toggleMultipleSelection = (index: number) => {
+    if (submitted) return;
+    const prev = selectedAnswers[currentQuestion] || [];
+    const updated = prev.includes(index)
+      ? prev.filter((i: number) => i !== index)
+      : [...prev, index];
+    setSelectedAnswers((prevAnswers) => ({
+      ...prevAnswers,
+      [currentQuestion]: updated,
+    }));
   };
 
   const handleSubmit = async () => {
     setSubmitted(true);
-  
-    // Optional: Request an Backend schicken
+
     const token = localStorage.getItem("token");
+    const mappedAnswers = Object.entries(selectedAnswers).map(([questionIndex, selected]) => {
+      const selectedIndexes =
+        typeof selected === "string"
+          ? [parseInt(selected)]
+          : Array.isArray(selected)
+          ? selected
+          : [];
+      return {
+        questionIndex: Number(questionIndex),
+        selectedOptionIndexes: selectedIndexes,
+        textAnswer: typeof selected === "string" && isNaN(parseInt(selected)) ? selected : undefined,
+      };
+    });
+
     await fetch(`/api/quiz/${id}/attempt`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        answers: Object.entries(selectedAnswers).map(([questionIndex, selectedIndex]) => ({
-          questionIndex: Number(questionIndex),
-          selectedOptionIndexes: [selectedIndex], // falls Mehrfachantworten später unterstützt werden
-        })),
-      }),
+      body: JSON.stringify({ answers: mappedAnswers }),
     });
-  
-    // Zur Ergebnis-Seite navigieren
+
     navigate(`/quiz/${id}/result`);
   };
-  
+
   const goToNext = () => setCurrentQuestion((i) => Math.min(i + 1, quiz.questions.length - 1));
   const goToPrev = () => setCurrentQuestion((i) => Math.max(i - 1, 0));
 
@@ -83,33 +104,67 @@ export default function QuizPage() {
 
               <h3 className="question-text">{`Frage ${currentQuestion + 1}: ${frage.questionText}`}</h3>
 
-              <ul className="answer-options">
-                {frage.options.map((option: any, index: number) => {
-                  const isSelected = selected === index;
-                  const isCorrect = option.isCorrect;
-                  let className = "radio-label";
-                  if (submitted) {
-                    if (isSelected && isCorrect) className += " correct";
-                    else if (isSelected && !isCorrect) className += " wrong";
-                  } else if (isSelected) {
-                    className += " selected";
-                  }
+              {frage.type === "text" ? (
+                <div className="text-answer-box">
+                  <textarea
+                    value={answer}
+                    onChange={handleTextChange}
+                    placeholder="Deine Antwort hier..."
+                    className="text-answer-input"
+                  />
+                  {submitted && frage.correctTextAnswer && (
+                    <div className="explanation-box">
+                      <strong>Richtige Antwort:</strong> {frage.correctTextAnswer}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <ul className="answer-options">
+                  {frage.options.map((option: any, index: number) => {
+                    const isSelected =
+                      frage.type === "multiple"
+                        ? answer.includes(index)
+                        : answer === index.toString();
 
-                  return (
-                    <li key={index} className={className} onClick={() => handleSelect(index)}>
-                      <label>
-                        <input
-                          type="radio"
-                          name={`question-${currentQuestion}`}
-                          checked={isSelected}
-                          readOnly
-                        />
-                        {String.fromCharCode(97 + index)}) {option.text}
-                      </label>
-                    </li>
-                  );
-                })}
-              </ul>
+                    const isCorrect = option.isCorrect;
+                    let className = "radio-label";
+                    if (submitted) {
+                      if (isSelected && isCorrect) className += " correct";
+                      else if (isSelected && !isCorrect) className += " wrong";
+                    } else if (isSelected) {
+                      className += " selected";
+                    }
+
+                    return (
+                      <li
+                        key={index}
+                        className={className}
+                        onClick={() => {
+                          if (submitted) return;
+                          if (frage.type === "multiple") {
+                            toggleMultipleSelection(index);
+                          } else {
+                            setSelectedAnswers((prev) => ({
+                              ...prev,
+                              [currentQuestion]: index.toString(),
+                            }));
+                          }
+                        }}
+                      >
+                        <label>
+                          <input
+                            type={frage.type === "multiple" ? "checkbox" : "radio"}
+                            name={`question-${currentQuestion}`}
+                            checked={isSelected}
+                            readOnly
+                          />
+                          {String.fromCharCode(97 + index)}) {option.text}
+                        </label>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
 
               {submitted && frage.explanation && (
                 <div className="explanation-box">
@@ -122,9 +177,13 @@ export default function QuizPage() {
                   Vorherige Frage
                 </button>
                 {currentQuestion < quiz.questions.length - 1 ? (
-                  <button className="cyan-btn" onClick={goToNext}>Nächste Frage</button>
+                  <button className="cyan-btn" onClick={goToNext}>
+                    Nächste Frage
+                  </button>
                 ) : !submitted ? (
-                  <button className="cyan-btn" onClick={handleSubmit}>Abschicken</button>
+                  <button className="cyan-btn" onClick={handleSubmit}>
+                    Abschicken
+                  </button>
                 ) : null}
               </div>
             </div>

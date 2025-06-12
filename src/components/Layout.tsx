@@ -65,7 +65,14 @@ export default function Layout({ children }: { children: ReactNode }) {
             <Link to="/upload" className={`nav-item ${isActive("/upload") ? "active" : ""}`} onClick={closeMenu}>Upload</Link>
           </nav>
 
-          <div className="profile-icon-link"></div>
+          <Link to="/profil" className="profile-icon-link">
+            <img
+              src={localStorage.getItem("profileImage") || "/default-avatar.png"}
+              alt="Profil"
+              className="profile-icon-image"
+            />
+          </Link>
+
         </div>
       </header>
 

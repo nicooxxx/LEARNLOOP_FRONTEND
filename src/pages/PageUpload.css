@@ -26,6 +26,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  transition: width 0.3s ease, height 0.3s ease;
 }
 
 .upload-card-inner {
@@ -56,6 +57,7 @@
   font-size: 1.2rem;
 }
 
+/* === Responsive: kleine Bildschirme === */
 @media (max-width: 500px) {
   .upload-options {
     flex-direction: column;
@@ -77,5 +79,33 @@
   .upload-wrapper h1 {
     font-size: 1.4rem;
     padding: 0 1rem;
+  }
+}
+
+/* === Responsive: große Bildschirme ab 1024px === */
+@media (min-width: 1024px) {
+@media (min-width: 1024px) {
+  .upload-card-wrapper {
+    width: 360px;
+    height: 360px;
+  }
+
+  .upload-card-inner .plus {
+    font-size: 4.2rem;
+  }
+
+  .upload-card-inner .label {
+    font-size: 1.6rem;
+  }
+
+  .upload-wrapper h1 {
+    font-size: 2.2rem;
+  }
+}
+}
+
+@media (min-width: 1200px) {
+  .upload-options {
+    gap: 6rem;
   }
 }

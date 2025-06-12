@@ -32,6 +32,9 @@ export default function QuizDetailPage() {
 
   return (
     <Layout>
+      <button className="zurueck-button" onClick={() => navigate(-1)}>
+          ← Zurück
+        </button>
       <div className="quiz-detail-border-gradient">
         <div className="quiz-detail-container">
           <h2 className="quiz-detail-title">{quiz.title}</h2>
@@ -40,7 +43,6 @@ export default function QuizDetailPage() {
             <div className="quiz-detail-left">
               <p><strong>Kurzbeschreibung:</strong></p>
               <p>{quiz.description}</p>
-              <div className="quiz-thumbnail">640 × 361 px</div>
 
               {quiz.content && (
                 <div className="quiz-media">
