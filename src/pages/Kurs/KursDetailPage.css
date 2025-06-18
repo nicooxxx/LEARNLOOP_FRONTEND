@@ -152,3 +152,36 @@
   color: white;
 }
 
+
+
+.kurs-detail-buttons {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.bearbeiten-button,
+.loeschen-button,
+.quiz-erstellen-button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #3f51b5;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.loeschen-button {
+  background: #d32f2f;
+}
+
+.quiz-erstellen-button {
+  background: #388e3c;
+}
+
+.bearbeiten-button:hover,
+.loeschen-button:hover,
+.quiz-erstellen-button:hover {
+  opacity: 0.9;
+}

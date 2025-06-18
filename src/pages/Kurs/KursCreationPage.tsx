@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom";
 import "react-resizable/css/styles.css";
 import "./KursCreationPage.css";
 import Layout from "../../components/Layout";
+import remarkGfm from "remark-gfm";
 
 // Neu: ServerImage-Component mit Retry-Logik bei 404
 function ServerImage({
@@ -27,6 +28,7 @@ function ServerImage({
 }) {
     const [imgSrc, setImgSrc] = useState(src);
     const [retries, setRetries] = useState(0);
+    const [isPublished, setIsPublished] = useState(false);
 
     useEffect(() => {
         setImgSrc(src);
@@ -55,6 +57,33 @@ export default function LiveMarkdown() {
     const navigate = useNavigate();
     const [showHelp, setShowHelp] = useState(false);
 
+    useEffect(() => {
+        const saveDraftBeforeUnload = (e: BeforeUnloadEvent) => {
+            // Hier nur asynchronen Upload triggern, falls nötig
+            // Vorsicht: Fetch/async in beforeunload hat Einschränkungen
+            // Am besten localStorage als Backup nutzen und beim Laden ggf. sync mit Server
+
+            localStorage.setItem(
+                "kurs-entwurf",
+                JSON.stringify({
+                    title,
+                    description,
+                    markdownInput,
+                })
+            );
+
+            // Falls du unbedingt serverseitig speichern willst:
+            // e.preventDefault();
+            // handleSave(false);
+            // e.returnValue = "";
+        };
+
+        window.addEventListener("beforeunload", saveDraftBeforeUnload);
+        return () => {
+            window.removeEventListener("beforeunload", saveDraftBeforeUnload);
+        };
+    }, [title, description, markdownInput]);
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
@@ -70,6 +99,8 @@ export default function LiveMarkdown() {
         };
 
         try {
+            console.log("Daten die gesendet werden:", payload);
+
             const response = await fetch("api/course", {
                 method: "POST",
                 headers: {
@@ -98,6 +129,55 @@ export default function LiveMarkdown() {
         }
     };
 
+    const handleSave = async (published: boolean) => {
+        const token = localStorage.getItem("token");
+
+        const rawHtml = marked(markdownInput);
+        const sanitizedHtml = DOMPurify.sanitize(rawHtml);
+
+        const payload = {
+            title,
+            description,
+            content: sanitizedHtml,
+            isPublished: published,
+        };
+
+        try {
+            console.log("Payload wird gesendet:", payload);
+            const response = await fetch("api/course", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify(payload),
+            });
+
+            if (response.ok) {
+                alert(
+                    published
+                        ? "Kurs veröffentlicht!"
+                        : "Entwurf wurde gespeichert!"
+                );
+                if (published) {
+                    navigate("/kurse");
+                }
+            } else {
+                const errorData = await response.json().catch(() => ({}));
+                alert(
+                    `Fehler: ${
+                        errorData?.error ||
+                        response.statusText ||
+                        "Unbekannter Fehler"
+                    }`
+                );
+            }
+        } catch (error) {
+            console.error("Fehler beim Speichern:", error);
+            alert("Serverfehler.");
+        }
+    };
+
     const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const token = localStorage.getItem("token");
         const files = e.target.files;
@@ -116,7 +196,8 @@ export default function LiveMarkdown() {
             });
 
             if (!response.ok) {
-                console.error("Fehler beim Upload:", await response.json());
+                const errorMsg = await response.text();
+                console.error("Fehler beim Upload:" + errorMsg);
                 return null;
             }
 
@@ -173,6 +254,29 @@ export default function LiveMarkdown() {
                     rows={4}
                 />
                 <div className="file-upload-wrapper">
+                    <div
+                        className="drag-drop-area"
+                        onDragOver={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                        }}
+                        onDrop={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+
+                            const dt = e.dataTransfer;
+                            const files = dt?.files;
+                            if (files?.length) {
+                                const fileInputEvent = {
+                                    target: { files },
+                                } as unknown as React.ChangeEvent<HTMLInputElement>;
+
+                                handleFileUpload(fileInputEvent);
+                            }
+                        }}
+                    >
+                        Dateien hierher ziehen und ablegen
+                    </div>
                     <label htmlFor="file-upload" className="file-upload-label">
                         Datei auswählen
                     </label>
@@ -213,6 +317,7 @@ export default function LiveMarkdown() {
                                         src={fileUrl}
                                         style={{
                                             width: "100px",
+                                            maxHeight: "100px",
                                             borderRadius: "4px",
                                         }}
                                         muted
@@ -234,6 +339,17 @@ export default function LiveMarkdown() {
                                         📄 {file.filename}
                                     </div>
                                 )}
+                                {/* Dateiname oder Alt-Text */}
+                                <div
+                                    style={{
+                                        fontSize: "12px",
+                                        marginTop: "4px",
+                                        wordBreak: "break-word",
+                                        color: "#555",
+                                    }}
+                                >
+                                    {file.filename}
+                                </div>
                             </div>
                         );
                     })}
@@ -243,84 +359,87 @@ export default function LiveMarkdown() {
                         <div className="box-header">
                             <VisibilityIcon />
                             MARKDOWN
-                        
-                        <div className="help-container">
-                            <button
-                                type="button"
-                                className="help-button"
-                                onClick={() => setShowHelp(true)}
-                                title="Markdown-Hilfe anzeigen"
-                            >
-                                <span className="help-icon">?</span>
-                            </button>
-                            {showHelp && (
-                                <div className="markdown-help-modal">
-                                    <button
-                                        className="close-button"
-                                        onClick={() => setShowHelp(false)}
-                                    >
-                                        &times;
-                                    </button>
-                                    <div className="box-header">
-                                        <span className="header-left">
-                                            <span className="help-icon">?</span>
-                                            Markdown-Hilfe
-                                        </span>
-                                    </div>
+                            <div className="help-container">
+                                <button
+                                    type="button"
+                                    className="help-button"
+                                    onClick={() => setShowHelp(true)}
+                                    title="Markdown-Hilfe anzeigen"
+                                >
+                                    <span className="help-icon">?</span>
+                                </button>
+                                {showHelp && (
+                                    <div className="markdown-help-modal">
+                                        <button
+                                            className="close-button"
+                                            onClick={() => setShowHelp(false)}
+                                        >
+                                            &times;
+                                        </button>
+                                        <div className="box-header">
+                                            <span className="header-left">
+                                                <span className="help-icon">
+                                                    ?
+                                                </span>
+                                                Markdown-Hilfe
+                                            </span>
+                                        </div>
 
-                                    <p>
-                                        Hier sind einige nützliche
-                                        Markdown-Formatierungen:
-                                    </p>
+                                        <p>
+                                            Hier sind einige nützliche
+                                            Markdown-Formatierungen:
+                                        </p>
 
-                                    <h3>Überschriften</h3>
-                                    <ul>
-                                        <li># Titel 1</li>
-                                        <li>## Titel 2</li>
-                                        <li>### Titel 3</li>
-                                    </ul>
+                                        <h3>Überschriften</h3>
+                                        <ul>
+                                            <li># Titel 1</li>
+                                            <li>## Titel 2</li>
+                                            <li>### Titel 3</li>
+                                        </ul>
 
-                                    <h3>Textformatierung</h3>
-                                    <ul>
-                                        <li>
-                                            <code>**fett**</code>
-                                        </li>
-                                        <li>
-                                            <code>*kursiv*</code>
-                                        </li>
-                                        <li>
-                                            <code>~~durchgestrichen~~</code>
-                                        </li>
-                                    </ul>
+                                        <h3>Textformatierung</h3>
+                                        <ul>
+                                            <li>
+                                                <code>**fett**</code>
+                                            </li>
+                                            <li>
+                                                <code>*kursiv*</code>
+                                            </li>
+                                            <li>
+                                                <code>~~durchgestrichen~~</code>
+                                            </li>
+                                        </ul>
 
-                                    <h3>Links & Bilder</h3>
-                                    <ul>
-                                        <li>
-                                            <code>
-                                                [Linktext](https://example.com)
-                                            </code>
-                                        </li>
-                                        <li>
-                                            <code>![Alt-Text](bild.jpg)</code>
-                                        </li>
-                                    </ul>
+                                        <h3>Links & Bilder</h3>
+                                        <ul>
+                                            <li>
+                                                <code>
+                                                    [Linktext](https://example.com)
+                                                </code>
+                                            </li>
+                                            <li>
+                                                <code>
+                                                    ![Alt-Text](bild.jpg)
+                                                </code>
+                                            </li>
+                                        </ul>
 
-                                    <h3>Code</h3>
-                                    <ul>
-                                        <li>
-                                            <code>`Inline-Code`</code>
-                                        </li>
-                                        <li>
-                                            <pre>
-                                                {` \`\`\`js
+                                        <h3>Code</h3>
+                                        <ul>
+                                            <li>
+                                                <code>`Inline-Code`</code>
+                                            </li>
+                                            <li>
+                                                <pre>
+                                                    {` \`\`\`js
 console.log("Hallo Welt");
 \`\`\``}
-                                            </pre>
-                                        </li>
-                                    </ul>
-                                </div>
-                            )}
-                        </div>
+                                                </pre>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                )}
+                            </div>
                         </div>
                         <textarea
                             autoFocus
@@ -392,6 +511,22 @@ console.log("Hallo Welt");
                             </ReactMarkdown>
                         </div>
                     </div>
+                </div>
+                <div className="button-group">
+                    <button
+                        type="button"
+                        onClick={() => handleSave(false)}
+                        className="file-upload-label draft-button"
+                    >
+                        Entwurf speichern
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => handleSave(true)}
+                        className="file-upload-label publish-button"
+                    >
+                        Veröffentlichen
+                    </button>
                 </div>
                 <button type="submit" className="file-upload-label send-button">
                     Send

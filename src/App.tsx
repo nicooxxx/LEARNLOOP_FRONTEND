@@ -15,6 +15,7 @@ import KursListPage from './pages/Kurs/KursListPage';
 import KursDetailPage from './pages/Kurs/KursDetailPage';
 import KursCreationPage from './pages/Kurs/KursCreationPage';
 import QuizResultPage from './pages/ResultPage/ResultePage';
+import KursEditPage from './pages/Kurs/KursEditPage';
 
 
 function App() {
@@ -42,6 +43,8 @@ function App() {
         <Route path="/kurs-erstellen" element={<KursCreationPage/>} />
         <Route path="/kurse" element={<KursListPage />} />
         <Route path="/kurs/:id" element={<KursDetailPage/>} />
+        <Route path="/kurs/edit/:id" element={<KursEditPage/>} />
+
       </Routes>
     </Router>
   );

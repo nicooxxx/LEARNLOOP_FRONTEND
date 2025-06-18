@@ -1,14 +1,15 @@
 // QuizCreationPage.tsx
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./QuizCreationPage.css";
 
 export default function QuizCreationPage() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [linkedCourseId, setLinkedCourseId] = useState("");
   const [questions, setQuestions] = useState<any[]>([]);
+  const [searchParams] = useSearchParams();
+  const linkedCourseId = searchParams.get("courseId");
   const navigate = useNavigate();
 
   const addQuestion = () => {
@@ -78,6 +79,7 @@ export default function QuizCreationPage() {
     };
 
     try {
+      console.log("Daten die gesendet werden:", payload);
       const res = await fetch("/api/quiz", {
         method: "POST",
         headers: {
@@ -89,7 +91,7 @@ export default function QuizCreationPage() {
 
       if (res.ok) {
         alert("Quiz erfolgreich erstellt");
-        navigate("/quiz-list");
+        navigate("/quiz-overview");
       } else {
         alert("Fehler: " + (await res.text()));
       }
@@ -193,13 +195,9 @@ export default function QuizCreationPage() {
             Neue Frage hinzufügen
           </button>
 
-          <h2>Verknüpfte Kurse angeben</h2>
-          <input
-            className="input-title"
-            placeholder="Kurs ID einfügen"
-            value={linkedCourseId}
-            onChange={(e) => setLinkedCourseId(e.target.value)}
-          />
+          {linkedCourseId && (
+  <p>Verknüpft mit Kurs: <strong>{linkedCourseId}</strong></p>
+)}
 
           <button type="submit" className="button-submit">
             Quiz speichern
