@@ -88,6 +88,9 @@ export default function QuizPage() {
 
   return (
     <Layout>
+      <button className="zurueck-button" onClick={() => navigate(-1)}>
+        ← Zurück
+      </button>
       <div className="quiz-card-container">
         <div className="quiz-card">
           <div className="quiz-card-grid">

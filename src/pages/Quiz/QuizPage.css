@@ -270,7 +270,7 @@
   padding: 2rem;
   border-radius: 8px;
   border: 2px solid;
-  border-image: linear-gradient(to right, #ff00cc, #00ffff) 1;
+  border-image: linear-gradient(to right, #ff00c8, #ff9900) 1;
 }
 
 .quiz-card-grid {
@@ -332,7 +332,7 @@
 }
 
 .radio-label.selected {
-  outline: 2px solid #00ffff;
+  outline: 2px solid #FF9900;
 }
 
 .radio-label.correct {
@@ -364,12 +364,12 @@
 }
 
 .pink-btn {
-  background: #ff00cc;
-  color: white;
+  background: #FF00C8;
+  color: black;
 }
 
 .cyan-btn {
-  background: #00ffff;
+  background: #FF9900;
   color: black;
 }
 
@@ -379,7 +379,7 @@
   border-radius: 12px;
   background: #0f172a;
   border: 2px solid;
-  border-image: linear-gradient(to right, #ff00cc, #00ffff) 1;
+  border-image: linear-gradient(to right, #ff00c8, #ff9900) 1;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -418,11 +418,11 @@
 }
 
 .grid-number.answered {
-  background: #00ffff;
+  background: #FF9900 !important;
 }
 
 .grid-number.active {
-  background: #a78bfa;
+  background: #FC56E4 !important;
   color: white;
 }
 
@@ -430,7 +430,7 @@
   margin-top: 1.5rem;
   padding: 1rem;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid #00ffff;
+  border: 1px solid #FF9900;
   border-radius: 8px;
   color: white;
   font-size: 0.95rem;
@@ -457,7 +457,7 @@
 .text-answer-input {
   padding: 1rem;
   border-radius: 8px;
-  border: 1px solid #00ffff;
+  border: 1px solid #FF9900;
   background: #1a1a2e;
   color: white;
   font-size: 1rem;
@@ -540,7 +540,7 @@
   padding: 1rem;
   border-radius: 8px;
   background: linear-gradient(#1a1a2e, #1a1a2e) padding-box,
-              linear-gradient(to right, #ff00cc, #00ffff) border-box;
+              linear-gradient(to right, #ff00c8, #ff9900) border-box;
   border: 2px solid transparent;
   color: white;
   font-size: 1rem;
@@ -555,7 +555,7 @@
 .zurueck-button {
   background: transparent;
   border: 1px solid;
-  border-image: linear-gradient(to right, #00e0ff, #ff00ff) 1;
+  border-image: linear-gradient(to right, #ff00c8, #ff9900) 1;
   color: white;
   border-radius: 12px;
   padding: 0.5rem 1rem;
@@ -595,11 +595,11 @@
 }
 
 .quiz-progress::-webkit-progress-value {
-  background: linear-gradient(to right, #00f5ff, #00bcd4);
+  background: linear-gradient(to right, #ff00c8, #ff9900);
   border-radius: 6px;
 }
 
 .quiz-progress::-moz-progress-bar {
-  background: linear-gradient(to right, #00f5ff, #00bcd4);
+  background: linear-gradient(to right, #ff00c8, #ff9900);
   border-radius: 6px;
 }

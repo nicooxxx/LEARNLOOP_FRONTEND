@@ -125,7 +125,7 @@
 .quiz-button:hover,
 .submit-button:hover,
 .start-button:hover {
-  background-color: #00c0e0;
+  background-color: #FF9900;
 }
 
 /* ========== Detail-Ansicht ========== */
@@ -324,7 +324,7 @@
 }
 
 .grid-number.active {
-  background-color: #a088ff;
+  background-color: #FF9900;
   color: white;
 }
 
@@ -350,12 +350,12 @@
 }
 
 .quiz-button.pink {
-  background: #ff4ecd;
+  background: #FF00C8;
   color: white;
 }
 
 .quiz-button.cyan {
-  background: #00e0ff;
+  background: #FF9900;
   color: black;
 }
 
@@ -384,7 +384,7 @@
 }
 
 .grid-number.active {
-  background: #a088ff;
+  background: #FC56E4;
   color: white;
 }
 
