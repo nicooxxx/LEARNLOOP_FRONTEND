@@ -15,7 +15,7 @@ export default function PageUpload() {
             </Link>
           </div>
 
-          <div className="upload-card-wrapper">
+          <div className="upload-card-wrapper quiz-gradient">
             <Link to="/quiz-erstellen" className="upload-card-inner">
               <span className="plus">+</span>
               <span className="label">Quiz erstellen</span>

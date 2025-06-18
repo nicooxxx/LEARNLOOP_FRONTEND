@@ -1,0 +1,201 @@
+/* ========================
+   QuizOverviewPage.css 
+   ======================== */
+
+.quiz-overview-wrapper {
+  background-color: #0a0d1b;
+  width: 100%;
+  padding: 2rem 2erm;
+  box-sizing: border-box;
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+  margin: 0 auto;
+}
+
+.quiz-search-wrapper {
+  display: flex;
+  align-items: center;
+  background: #ED3F3F;
+  border-radius: 50px;
+  padding: 0.6rem 1rem;
+  margin-bottom: 2rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+.quiz-search-icon-img {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.8rem;
+}
+
+.quiz-search {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  outline: none;
+}
+
+/* ========= Create Quiz Box mit Gradient Border ========= */
+
+.create-quiz-box-wrapper {
+  background: linear-gradient(to right, #ff00c8, #ff9900);
+  border-radius: 20px;
+  padding: 2px;
+  margin: 0 auto 2rem auto;
+  max-width: 800px;
+}
+
+.create-quiz-box {
+  background-color: #10172b;
+  border-radius: 18px;
+  padding: 2rem;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.create-quiz-box:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 12px #ff00c8;
+}
+
+.plus-icon {
+  font-size: 4rem; /* größer */
+  font-weight: 900; /* dicker */
+  background: linear-gradient(to right, #ff00c8, #ff9900);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+  margin-bottom: 0.2rem;
+  transform: translateY(-12px);
+}
+
+.create-text {
+  font-size: 1.2rem;
+  color: white;
+}
+
+/* ========= Quizkarten im Grid ========= */
+
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.quiz-tile-wrapper {
+  background: linear-gradient(to right, #ff00c8, #ff9900);
+  border-radius: 20px;
+  padding: 2px;
+  height: 100%;
+  width: 100%;
+  display: flex;
+}
+
+.quiz-tile {
+  background-color: #10172b;
+  border-radius: 18px;
+  padding: 2rem 1rem;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-grow: 1;
+  transition: transform 0.2s;
+}
+
+.quiz-tile:hover {
+  transform: scale(1.05);
+}
+
+.quiz-title {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #00f0ff;
+}
+
+.quiz-questions {
+  font-size: 0.9rem;
+  color: #ff00c8;
+}
+
+.quiz-filter-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.filter-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke: white;
+}
+
+.quiz-filter-button img {
+  width: 1.5rem;
+  height: 1.5rem;
+  filter: invert(1);
+  transition: transform 0.2s;
+}
+
+.quiz-filter-button:hover img {
+  transform: scale(1.15);
+}
+
+.quiz-filter-dropdown {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  background-color: #10172b;
+  border: 2px solid #ff00c8;
+  border-radius: 12px;
+  padding: 1rem;
+  color: white;
+  font-family: Orbitron, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 300px;
+}
+
+.quiz-filter-dropdown input[type="number"] {
+  width: 4rem;
+  margin-left: 0.5rem;
+  padding: 0.3rem;
+  background: #0a0d1b;
+  border: 1px solid #ff9900;
+  border-radius: 6px;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .quiz-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+
+  .create-quiz-box {
+    padding: 1.5rem;
+  }
+
+  .quiz-title {
+    font-size: 1rem;
+  }
+
+  .quiz-questions {
+    font-size: 0.85rem;
+  }
+}

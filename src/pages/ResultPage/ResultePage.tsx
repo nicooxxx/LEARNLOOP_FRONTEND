@@ -77,8 +77,8 @@ export default function QuizResultPage() {
         </div>
 
         <div className="result-buttons">
-          <button onClick={() => navigate(`/quiz/${id}/questions`)}>Fragen ansehen</button>
-          <button onClick={() => navigate("/quiz")}>Quiz beenden</button>
+          <button onClick={() => navigate("/quiz/:id/start")}>Fragen ansehen</button>
+          <button onClick={() => navigate("/quiz/:id")}>Quiz beenden</button>
         </div>
       </div>
     </div>
