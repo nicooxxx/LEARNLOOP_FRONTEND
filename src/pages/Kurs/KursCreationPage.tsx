@@ -10,7 +10,6 @@ import { useNavigate } from "react-router-dom";
 import "react-resizable/css/styles.css";
 import "./KursCreationPage.css";
 import Layout from "../../components/Layout";
-import remarkGfm from "remark-gfm";
 
 // Neu: ServerImage-Component mit Retry-Logik bei 404
 function ServerImage({
