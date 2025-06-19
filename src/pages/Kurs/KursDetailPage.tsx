@@ -11,6 +11,7 @@ export default function KursDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
+  
 
   const userJson = localStorage.getItem("user");
   const currentUser = userJson ? JSON.parse(userJson) : null;

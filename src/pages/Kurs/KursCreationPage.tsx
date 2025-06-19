@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { docco } from "react-syntax-highlighter/dist/esm/styles/hljs";
@@ -235,6 +235,40 @@ export default function LiveMarkdown() {
         setMarkdownInput((prev) => prev + "\n" + markdownSnippet);
     };
 
+    const [content, setContent] = useState("");
+
+// Ref zum direkten Zugriff auf das Textarea DOM-Element
+const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+const makeBold = () => {
+  if (!textareaRef.current) return;
+
+  const textarea = textareaRef.current;
+  const start = textarea.selectionStart;
+  const end = textarea.selectionEnd;
+
+  const selectedText = content.substring(start, end);
+  const before = content.substring(0, start);
+  const after = content.substring(end);
+
+  // Umklammern mit **
+  const newText = before + `**${selectedText || "fett" }**` + after;
+  setContent(newText);
+
+  // Cursor setzen: direkt hinter die zweite **
+  // Wenn kein Text markiert war, Cursor zwischen die ** **
+  setTimeout(() => {
+    if (selectedText.length === 0) {
+      textarea.selectionStart = textarea.selectionEnd = start + 2;
+    } else {
+      textarea.selectionStart = start;
+      textarea.selectionEnd = end + 4; // 2 Sternchen links + 2 rechts
+    }
+    textarea.focus();
+  }, 0);
+};
+
+
     return (
         <Layout>
             <h2>Kurs erstellen</h2>
@@ -357,13 +391,18 @@ export default function LiveMarkdown() {
                 <div className="editor-preview-grid">
                     <div className="markdown-preview-box">
                         <div className="box-header">
+                        EDITOR x MARKDOWN
                             <VisibilityIcon />
-                            MARKDOWN
+                            <>
+                            <button onClick={makeBold}>Fett</button>
+  </>
+                            
                             <div className="help-container">
                                 <button
                                     type="button"
                                     className="help-button"
-                                    onClick={() => setShowHelp(true)}
+                                    onClick={() => setShowHelp(prev => !prev)}
+
                                     title="Markdown-Hilfe anzeigen"
                                 >
                                     <span className="help-icon">?</span>
@@ -392,9 +431,9 @@ export default function LiveMarkdown() {
 
                                         <h3>Überschriften</h3>
                                         <ul>
-                                            <li># Titel 1</li>
-                                            <li>## Titel 2</li>
-                                            <li>### Titel 3</li>
+                                            <li><h1>#Titel 1</h1></li>
+                                            <li><h3>## Titel 2</h3></li>
+                                            <li><h4>### Titel 3</h4></li>
                                         </ul>
 
                                         <h3>Textformatierung</h3>
@@ -406,7 +445,7 @@ export default function LiveMarkdown() {
                                                 <code>*kursiv*</code>
                                             </li>
                                             <li>
-                                                <code>~~durchgestrichen~~</code>
+                                                <code>+/- liste</code>
                                             </li>
                                         </ul>
 
@@ -417,13 +456,21 @@ export default function LiveMarkdown() {
                                                     [Linktext](https://example.com)
                                                 </code>
                                             </li>
+                                        </ul>
+
+                                        <h3>Anderes</h3>
+                                        <ul>
                                             <li>
                                                 <code>
-                                                    ![Alt-Text](bild.jpg)
+                                                    Liste -/+
+                                                </code>
+                                            </li>
+                                            <li>
+                                                <code>
+                                                    Einzug &lt; &gt;
                                                 </code>
                                             </li>
                                         </ul>
-
                                         <h3>Code</h3>
                                         <ul>
                                             <li>

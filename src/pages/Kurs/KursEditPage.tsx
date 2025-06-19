@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Layout from "../../components/Layout";
+import { marked } from "marked";
+import DOMPurify from "dompurify";
 
 export default function KursEditPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
-  // States für Kursdaten
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [content, setContent] = useState("");
-  const [tags, setTags] = useState<string>(""); // Komma-getrennte Tags
+  const [content, setContent] = useState(""); // Markdown-Text
+  const [tags, setTags] = useState<string>("");
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -26,9 +27,12 @@ export default function KursEditPage() {
         if (!res.ok) throw new Error("Kurs konnte nicht geladen werden.");
         const data = await res.json();
 
+        const decoded = decodeHtml(data.content);
+        // Inhalt hier als Markdown behalten
+        setContent(decoded || data.content || "");
+
         setTitle(data.title || "");
         setDescription(data.description || "");
-        setContent(data.content || "");
         setTags((data.tags || []).join(", "));
       } catch (err: any) {
         setError(err.message || "Fehler beim Laden des Kurses.");
@@ -47,18 +51,24 @@ export default function KursEditPage() {
 
     const token = localStorage.getItem("token");
     try {
+      // Markdown in HTML konvertieren und sanitisieren, um HTML im Backend zu speichern
+      const rawHtml = marked(content);
+      const sanitizedHtml = DOMPurify.sanitize(rawHtml);
+
+      const payload = {
+        title,
+        description,
+        content: sanitizedHtml,
+        tags: tags.split(",").map((t) => t.trim()).filter((t) => t.length > 0),
+      };
+
       const res = await fetch(`/api/course/${id}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({
-          title,
-          description,
-          content,
-          tags: tags.split(",").map(t => t.trim()).filter(t => t.length > 0),
-        }),
+        body: JSON.stringify(payload),
       });
 
       if (!res.ok) {
@@ -66,7 +76,6 @@ export default function KursEditPage() {
         throw new Error(errorData.error || "Fehler beim Speichern.");
       }
 
-      // Nach erfolgreichem Speichern zurück zur Detailseite
       navigate(`/kurs/${id}`);
     } catch (err: any) {
       setError(err.message);
@@ -78,6 +87,9 @@ export default function KursEditPage() {
   if (loading) return <p>Lädt Kursdaten…</p>;
   if (error) return <p className="error">Fehler: {error}</p>;
 
+  // Gerendertes HTML aus Markdown für Preview
+  const renderedHtml = DOMPurify.sanitize(marked(content));
+
   return (
     <Layout>
       <div className="kurs-edit-wrapper">
@@ -88,7 +100,7 @@ export default function KursEditPage() {
             <input
               type="text"
               value={title}
-              onChange={e => setTitle(e.target.value)}
+              onChange={(e) => setTitle(e.target.value)}
               required
             />
           </label>
@@ -97,19 +109,35 @@ export default function KursEditPage() {
             Kurzbeschreibung:
             <textarea
               value={description}
-              onChange={e => setDescription(e.target.value)}
+              onChange={(e) => setDescription(e.target.value)}
               rows={3}
             />
           </label>
 
           <label>
             Inhalt (Markdown):
-            <textarea
-              value={content}
-              onChange={e => setContent(e.target.value)}
-              rows={10}
-              required
-            />
+            <div style={{ display: "flex", gap: "1rem" }}>
+              {/* Markdown Editor */}
+              <textarea
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+                rows={15}
+                style={{ flex: 1, fontFamily: "monospace" }}
+                required
+              />
+              {/* Live Preview */}
+              <div
+                style={{
+                  flex: 1,
+                  border: "1px solid #ccc",
+                  padding: "1rem",
+                  overflowY: "auto",
+                  maxHeight: "300px",
+                  backgroundColor: "#f9f9f9",
+                }}
+                dangerouslySetInnerHTML={{ __html: renderedHtml }}
+              />
+            </div>
           </label>
 
           <label>
@@ -117,7 +145,7 @@ export default function KursEditPage() {
             <input
               type="text"
               value={tags}
-              onChange={e => setTags(e.target.value)}
+              onChange={(e) => setTags(e.target.value)}
             />
           </label>
 
@@ -128,4 +156,10 @@ export default function KursEditPage() {
       </div>
     </Layout>
   );
+}
+
+function decodeHtml(html: string) {
+  const txt = document.createElement("textarea");
+  txt.innerHTML = html;
+  return txt.value;
 }
