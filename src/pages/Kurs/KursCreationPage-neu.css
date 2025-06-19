@@ -1,0 +1,199 @@
+.course-form {
+	width: 100%;
+	max-width: 100%;
+	margin: 0 auto;
+	padding: 1rem;
+	font-family: 'Orbitron', sans-serif;
+	color: white;
+	display: flex;
+	background-color: transparent !important;
+	flex-direction: column;
+	gap: 10rem;
+	text-align: center;
+}
+
+.course-title {
+	text-align: center;
+	font-size: 1.8rem;
+	margin-bottom: 1rem;
+}
+
+.input-field-titel,
+.input-field-description {
+	all: unset;
+	width: 1000px;
+	padding: 0.9rem 1.2rem;
+	font-size: 1rem;
+	font-family: 'Orbitron', sans-serif;
+	color: var(--text-primary);
+	background-color: #0a1020;
+	border-radius: 0.7rem;
+	border: 1px solid;
+	border-image: linear-gradient(to right, #00e0ff, #ff00ff) 1;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+
+}
+
+.input-field::placeholder,
+.textarea::placeholder {
+	color: #aaa;
+	opacity: 0.8;
+}
+
+.input-field:hover {
+	background-color: #101828;
+}
+
+
+/* FILE UPLOAD STYLES */
+.file-upload-wrapper {
+	display: flex;
+	width: 968px;
+	align-items: center;
+	gap: 1.2rem;
+	padding: 1rem;
+	border: 1px solid;
+	border-radius: 0.7rem;
+	border-image: linear-gradient(to right, #00e0ff, #ff00ff) 1;
+	background-color: #0a1020;
+	font-family: 'Orbitron', sans-serif;
+}
+
+.file-input-hidden {
+	display: none;
+}
+
+.file-upload-label {
+	background-color: #77BDF7;
+	color: black;
+	padding: 0.6rem 1.2rem;
+	border-radius: 0.6rem;
+	font-weight: bold;
+	cursor: pointer;
+	font-size: 1rem;
+}
+
+.file-upload-label:hover {
+	background-color: #62ace7;
+}
+
+.file-upload-info {
+	color: var(--text-secondary);
+	font-size: 0.95rem;
+}
+
+/* FILE GALLERY */
+.file-gallery {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.file-item img,
+.file-item video {
+	max-width: 100px;
+	border-radius: 0.4rem;
+	border: 1px solid #333;
+	object-fit: cover;
+}
+
+.file-item {
+	cursor: pointer;
+	text-align: center;
+}
+
+/* EDITOR GRID */
+.editor-preview-container {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2rem;
+	margin: 1rem 0;
+	position: relative;
+}
+
+.wrapper {
+	background-color: #0a1020;
+	border-radius: 0.75rem;
+	border: 1px solid;
+	border-image: linear-gradient(to right, #00e0ff, #ff00ff) 1;
+	display: flex;
+	flex-direction: column;
+	min-height: 400px;
+	padding: 1rem;
+}
+
+.head {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-weight: bold;
+	font-size: 1.1rem;
+	color: #00e0ff;
+	margin-bottom: 0.5rem;
+}
+
+.preview-content {
+	flex-grow: 1;
+	overflow-y: auto;
+	color: white;
+	font-family: 'Orbitron', sans-serif;
+	font-size: 1rem;
+}
+
+/* Markdown Inhalte */
+.preview-content h1,
+.preview-content h2,
+.preview-content h3 {
+	color: #00e0ff;
+}
+
+.preview-content code {
+	background-color: #111;
+	padding: 0.2rem 0.4rem;
+	border-radius: 0.3rem;
+	font-family: 'Fira Code', monospace;
+}
+
+.preview-content pre {
+	background-color: #111;
+	padding: 1rem;
+	border-radius: 0.5rem;
+	overflow-x: auto;
+}
+
+.preview-content img {
+	display: block;
+	margin: 0 auto;
+	max-width: 100%;
+	border-radius: 0.5rem;
+}
+
+.preview-content video {
+	display: block;
+	margin: 0 auto;
+	max-width: 100%;
+	border-radius: 0.5rem;
+}
+
+/* BUTTON */
+button[type="submit"] {
+	background: var(--text-secondary);
+	color: white;
+	border: none;
+	border-radius: 0.5rem;
+	padding: 0.8rem 1.6rem;
+	font-family: 'Orbitron', sans-serif;
+	font-size: 1rem;
+	cursor: pointer;
+	transition: background 0.3s ease;
+	margin-top: 1rem;
+}
+
+button[type="submit"]:hover {
+	background: linear-gradient(to right, #00c4e0, #e000e0);
+}
