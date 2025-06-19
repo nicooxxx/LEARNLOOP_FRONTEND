@@ -194,7 +194,7 @@
 .quiz-detail-border-gradient {
   position: relative;
   border-radius: 14px;
-  background: linear-gradient(to right, #ff00c8, #ff9900) 1 !important ;
+  background: linear-gradient(to right, #ff00c8, #ff9900);
   padding: 1px; 
 }
 
