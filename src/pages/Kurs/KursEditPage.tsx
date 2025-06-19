@@ -3,6 +3,9 @@ import { useParams, useNavigate } from "react-router-dom";
 import Layout from "../../components/Layout";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
+import FileGallery from "../../components/FileGallery";
+import MarkdownEditor from "../../components/MarkdownEditor";
+import "./KursCreationPage.css"
 
 export default function KursEditPage() {
   const { id } = useParams<{ id: string }>();
@@ -87,9 +90,6 @@ export default function KursEditPage() {
   if (loading) return <p>Lädt Kursdaten…</p>;
   if (error) return <p className="error">Fehler: {error}</p>;
 
-  // Gerendertes HTML aus Markdown für Preview
-  const renderedHtml = DOMPurify.sanitize(marked(content));
-
   return (
     <Layout>
       <div className="kurs-edit-wrapper">
@@ -116,8 +116,17 @@ export default function KursEditPage() {
 
           <label>
             Inhalt (Markdown):
-            <div style={{ display: "flex", gap: "1rem" }}>
-              {/* Markdown Editor */}
+            <FileGallery
+                    onInsertMarkdown={(snippet) => {
+                        setContent((prev) => prev + "\n" + snippet);
+                    }}
+                />
+                <MarkdownEditor
+                    markdownInput={content}
+                    setMarkdownInput={setContent}
+                />
+            {/* <div style={{ display: "flex", gap: "1rem" }}>
+              
               <textarea
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
@@ -125,7 +134,7 @@ export default function KursEditPage() {
                 style={{ flex: 1, fontFamily: "monospace" }}
                 required
               />
-              {/* Live Preview */}
+              
               <div
                 style={{
                   flex: 1,
@@ -137,7 +146,7 @@ export default function KursEditPage() {
                 }}
                 dangerouslySetInnerHTML={{ __html: renderedHtml }}
               />
-            </div>
+            </div> */}
           </label>
 
           <label>
