@@ -109,12 +109,16 @@ export default function QuizCreationPage() {
       }
     });
 
-    const payload = {
+    const payload: any = {
       title,
       description,
-      linkedCourseId,
       questions: transformedQuestions,
     };
+
+    if (linkedCourseId.trim() !== "") {
+      payload.linkedCourseId = linkedCourseId.trim();
+    }
+
 
     try {
       const res = await fetch("/api/quiz", {

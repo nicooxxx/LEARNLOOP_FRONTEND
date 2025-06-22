@@ -1,27 +1,55 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useLocation } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./QuizPage.css";
 
 export default function QuizPage() {
   const { id } = useParams<{ id: string }>();
+  const location = useLocation();
+  const navigate = useNavigate();
+
   const [quiz, setQuiz] = useState<any | null>(null);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, any>>({});
+  const [correctAnswers, setCorrectAnswers] = useState<boolean[]>([]);
   const [submitted, setSubmitted] = useState(false);
-  const navigate = useNavigate();
+
+  const isReview = new URLSearchParams(location.search).get("review") === "true";
 
   useEffect(() => {
-    const fetchQuiz = async () => {
+    const fetchQuizData = async () => {
       const token = localStorage.getItem("token");
-      const res = await fetch(`http://localhost:5000/api/quiz/${id}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      const data = await res.json();
-      setQuiz(data);
+      if (!token || !id) return;
+
+      const headers = { Authorization: `Bearer ${token}` };
+
+      // Lade das Quiz
+      const quizRes = await fetch(`/api/quiz/${id}`, { headers });
+      const quizData = await quizRes.json();
+      setQuiz(quizData);
+
+      // Wenn Review-Modus, lade gespeicherte Antworten + Bewertung
+      if (isReview) {
+        const attemptRes = await fetch(`/api/quiz/${id}/attempt`, { headers });
+        const attemptData = await attemptRes.json();
+
+        const initialAnswers: Record<number, any> = {};
+        attemptData.answers?.forEach((a: any) => {
+          if (a.selectedOptionIndexes) {
+            initialAnswers[a.questionIndex] = a.selectedOptionIndexes;
+          } else if (a.textAnswer) {
+            initialAnswers[a.questionIndex] = a.textAnswer;
+          }
+        });
+
+        setSelectedAnswers(initialAnswers);
+        setCorrectAnswers(attemptData.correctAnswers);
+        setSubmitted(true);
+      }
     };
-    fetchQuiz();
-  }, [id]);
+
+    fetchQuizData();
+  }, [id, isReview]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -31,14 +59,6 @@ export default function QuizPage() {
 
   const frage = quiz.questions[currentQuestion];
   const answer = selectedAnswers[currentQuestion] || (frage.type === "multiple" ? [] : "");
-
-  const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    if (submitted) return;
-    setSelectedAnswers((prev) => ({
-      ...prev,
-      [currentQuestion]: e.target.value,
-    }));
-  };
 
   const toggleMultipleSelection = (index: number) => {
     if (submitted) return;
@@ -57,30 +77,46 @@ export default function QuizPage() {
     setSubmitted(true);
 
     const token = localStorage.getItem("token");
+
     const mappedAnswers = Object.entries(selectedAnswers).map(([questionIndex, selected]) => {
+      const frageTyp = quiz.questions[Number(questionIndex)].type;
+      const base = { questionIndex: Number(questionIndex) };
+
+      if (frageTyp === "text") {
+        return { ...base, textAnswer: selected };
+      }
+
       const selectedIndexes =
         typeof selected === "string"
           ? [parseInt(selected)]
           : Array.isArray(selected)
           ? selected
           : [];
-      return {
-        questionIndex: Number(questionIndex),
-        selectedOptionIndexes: selectedIndexes,
-        textAnswer: typeof selected === "string" && isNaN(parseInt(selected)) ? selected : undefined,
-      };
+
+      return { ...base, selectedOptionIndexes: selectedIndexes };
     });
 
-    await fetch(`/api/quiz/${id}/attempt`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ answers: mappedAnswers }),
-    });
+    try {
+      const res = await fetch(`/api/quiz/${id}/attempt`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ answers: mappedAnswers }),
+      });
 
-    navigate(`/quiz/${id}/result`);
+      if (!res.ok) {
+        console.error("Fehler beim Einreichen:", await res.text());
+        setSubmitted(false);
+        return;
+      }
+
+      navigate(`/quiz/${id}/result`);
+    } catch (err) {
+      console.error("Einreich-Fehler:", err);
+      setSubmitted(false);
+    }
   };
 
   const goToNext = () => setCurrentQuestion((i) => Math.min(i + 1, quiz.questions.length - 1));
@@ -126,9 +162,16 @@ export default function QuizPage() {
                 <div className="text-answer-box">
                   <textarea
                     value={answer}
-                    onChange={handleTextChange}
+                    onChange={(e) =>
+                      !submitted &&
+                      setSelectedAnswers((prev) => ({
+                        ...prev,
+                        [currentQuestion]: e.target.value,
+                      }))
+                    }
                     placeholder="Deine Antwort hier..."
                     className="text-answer-input"
+                    disabled={submitted}
                   />
                   {submitted && frage.correctTextAnswer && (
                     <div className="explanation-box">
@@ -146,9 +189,13 @@ export default function QuizPage() {
 
                     const isCorrect = option.isCorrect;
                     let className = "radio-label";
+
                     if (submitted) {
-                      if (isSelected && isCorrect) className += " correct";
-                      else if (isSelected && !isCorrect) className += " wrong";
+                      if (isCorrect) {
+                        className += " correct";
+                      } else if (isSelected && !isCorrect) {
+                        className += " wrong";
+                      }
                     } else if (isSelected) {
                       className += " selected";
                     }
@@ -205,7 +252,7 @@ export default function QuizPage() {
                 ) : null}
               </div>
 
-              {submitted && (
+              {submitted && !isReview && (
                 <button className="zurueck-button" onClick={() => navigate("/quiz")}>
                   Zurück zur Übersicht
                 </button>
@@ -215,17 +262,24 @@ export default function QuizPage() {
             <div className="quiz-right">
               <div className="question-grid-wrapper">
                 <div className="question-grid">
-                  {quiz.questions.map((_: any, i: number) => (
-                    <div
-                      key={i}
-                      className={`grid-number ${i === currentQuestion ? "active" : ""} ${
-                        selectedAnswers[i] !== undefined ? "answered" : ""
-                      }`}
-                      onClick={() => setCurrentQuestion(i)}
-                    >
-                      {i + 1}
-                    </div>
-                  ))}
+                  {quiz.questions.map((_: any, i: number) => {
+                    let statusClass = "";
+                    if (submitted && correctAnswers.length > 0) {
+                      statusClass = correctAnswers[i] ? "correct" : "wrong";
+                    } else if (selectedAnswers[i] !== undefined) {
+                      statusClass = "answered";
+                    }
+
+                    return (
+                      <div
+                        key={i}
+                        className={`grid-number ${i === currentQuestion ? "active" : ""} ${statusClass}`}
+                        onClick={() => setCurrentQuestion(i)}
+                      >
+                        {i + 1}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>

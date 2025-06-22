@@ -88,7 +88,6 @@ export default function QuizResultPage() {
   );
 }
 */
-
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import "./QuizResultPage.css";
@@ -102,8 +101,8 @@ export default function QuizResultPage() {
     totalQuestions: number;
     percentage: number;
     awardedXP: number;
-    correctAnswers?: boolean[];
-    quizTitle?: string;
+    correctAnswers: boolean[];
+    quizTitle: string;
   }>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -117,13 +116,14 @@ export default function QuizResultPage() {
 
         if (!res.ok) throw new Error(`Status ${res.status}`);
         const data = await res.json();
+
         setResult({
           score: data.score,
           totalQuestions: data.totalQuestions,
           percentage: data.percentage,
           awardedXP: data.awardedXP,
-          correctAnswers: data.correctAnswers,
-          quizTitle: data.quizTitle,
+          correctAnswers: data.correctAnswers || [],
+          quizTitle: data.quizTitle || "Antwortübersicht",
         });
       } catch (err) {
         console.error("Fehler beim Laden der Ergebnisse:", err);
@@ -136,7 +136,6 @@ export default function QuizResultPage() {
 
   if (error) return <p style={{ color: "red" }}>{error}</p>;
   if (!result) return <p>Lädt…</p>;
-  console.log("Antworten:", result.correctAnswers);
 
   return (
     <Layout>
@@ -144,36 +143,49 @@ export default function QuizResultPage() {
         <button className="back-button" onClick={() => navigate(-1)}>← Zurück</button>
 
         <div className="quiz-result-card">
-          <h2>Dein Ergebnis</h2>
-          <p className="score-line">Punkte: {result.score}/{result.totalQuestions}</p>
-          <p className="percentage-line">Das entspricht: {result.percentage.toFixed(0)}%</p>
+          <h2 className="result-title">🎉 Dein Ergebnis</h2>
 
-          {Array.isArray(result.correctAnswers) && (
-            <div className="periodic-box">
-              <p className="periodic-title">{result.quizTitle || "Antwortübersicht"}</p>
-              <div className="periodic-grid">
-                {result.correctAnswers.map((correct, index) => (
-                  <div
-                    key={index}
-                    className={`cell ${correct ? "correct" : "wrong"}`}
-                  >
-                    {index + 1}
-                  </div>
-                ))}
-              </div>
+          <p className="score-line">
+            Punkte: <strong>{result.score}</strong> / {result.totalQuestions}
+          </p>
+          <p className="percentage-line">
+            Das entspricht: <strong>{result.percentage.toFixed(0)}%</strong>
+          </p>
+
+          <div className="periodic-box">
+            <p className="periodic-title">{result.quizTitle}</p>
+            <div className="periodic-grid">
+              {result.correctAnswers.map((correct, index) => (
+                <div
+                  key={index}
+                  className={`cell ${correct ? "correct" : "wrong"}`}
+                >
+                  {index + 1}
+                </div>
+              ))}
             </div>
-          )}
+          </div>
 
           <div className="reward-section">
-            <h3>Belohnungen</h3>
+            <h3>🏅 Belohnung</h3>
             <ul>
-              <li>• Erhaltene XP: {result.awardedXP} XP</li>
+              <li>Erhaltene XP: <strong>{result.awardedXP}</strong></li>
             </ul>
           </div>
 
           <div className="result-buttons">
-            <button className="view-button" onClick={() => navigate(`/quiz/${id}/start`)}>Fragen ansehen</button>
-            <button className="end-button" onClick={() => navigate(`/quiz/${id}`)}>Quiz beenden</button>
+            <button
+              className="view-button"
+              onClick={() => navigate(`/quiz/${id}/start?review=true`)}
+            >
+              Fragen ansehen
+            </button>
+            <button
+              className="end-button"
+              onClick={() => navigate(`/quiz/${id}`)}
+            >
+              Quiz beenden
+            </button>
           </div>
         </div>
       </div>
