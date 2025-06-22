@@ -23,10 +23,9 @@ export default function QuizCreationPage() {
     }
 
     const saveDraft = () => {
-      localStorage.setItem(
-        "quizDraft",
-        JSON.stringify({ title, description, linkedCourseId, questions })
-      );
+      const draft: any = { title, description, questions };
+      if (linkedCourseId.trim() !== "") draft.linkedCourseId = linkedCourseId.trim();
+      localStorage.setItem("quizDraft", JSON.stringify(draft));
     };
 
     window.addEventListener("beforeunload", saveDraft);
@@ -118,7 +117,6 @@ export default function QuizCreationPage() {
     if (linkedCourseId.trim() !== "") {
       payload.linkedCourseId = linkedCourseId.trim();
     }
-
 
     try {
       const res = await fetch("/api/quiz", {
@@ -248,19 +246,20 @@ export default function QuizCreationPage() {
           <h2>Verknüpfte Kurse angeben</h2>
           <input
             className="input-title"
-            placeholder="Kurs ID einfügen"
+            placeholder="Kurs ID einfügen (optional)"
             value={linkedCourseId}
             onChange={(e) => setLinkedCourseId(e.target.value)}
           />
+
           <div className="quiz-action-buttons">
             <button
               type="button"
               className="draft-button"
               onClick={() => {
-                localStorage.setItem(
-                  "quizDraft",
-                  JSON.stringify({ title, description, linkedCourseId, questions })
-                );
+                const draft: any = { title, description, questions };
+                if (linkedCourseId.trim() !== "")
+                  draft.linkedCourseId = linkedCourseId.trim();
+                localStorage.setItem("quizDraft", JSON.stringify(draft));
                 alert("Quiz als Entwurf gespeichert");
               }}
             >
