@@ -1,5 +1,5 @@
 // QuizCreationPage.tsx
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./QuizCreationPage.css";
@@ -9,7 +9,29 @@ export default function QuizCreationPage() {
   const [description, setDescription] = useState("");
   const [linkedCourseId, setLinkedCourseId] = useState("");
   const [questions, setQuestions] = useState<any[]>([]);
+  const [showModal, setShowModal] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const saved = localStorage.getItem("quizDraft");
+    if (saved) {
+      const { title, description, linkedCourseId, questions } = JSON.parse(saved);
+      setTitle(title || "");
+      setDescription(description || "");
+      setLinkedCourseId(linkedCourseId || "");
+      setQuestions(questions || []);
+    }
+
+    const saveDraft = () => {
+      localStorage.setItem(
+        "quizDraft",
+        JSON.stringify({ title, description, linkedCourseId, questions })
+      );
+    };
+
+    window.addEventListener("beforeunload", saveDraft);
+    return () => window.removeEventListener("beforeunload", saveDraft);
+  }, []);
 
   const addQuestion = () => {
     setQuestions([
@@ -35,6 +57,12 @@ export default function QuizCreationPage() {
     setQuestions(updated);
   };
 
+  const removeAnswer = (qIndex: number, aIndex: number) => {
+    const updated = [...questions];
+    updated[qIndex].answers.splice(aIndex, 1);
+    setQuestions(updated);
+  };
+
   const updateAnswer = (qIndex: number, aIndex: number, value: string) => {
     const updated = [...questions];
     updated[qIndex].answers[aIndex].text = value;
@@ -49,6 +77,17 @@ export default function QuizCreationPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    for (const frage of questions) {
+      if (frage.type === "multiple-choice") {
+        const hatMindestensEineRichtige = frage.answers.some((a: any) => a.isCorrect);
+        if (!hatMindestensEineRichtige) {
+          alert("Mindestens eine richtige Antwort pro Multiple-Choice-Frage ist erforderlich.");
+          return;
+        }
+      }
+    }
+
     const token = localStorage.getItem("token");
 
     const transformedQuestions = questions.map((frage) => {
@@ -65,7 +104,7 @@ export default function QuizCreationPage() {
           questionText: frage.questionText,
           explanation: frage.explanation,
           type: "multiple",
-          answers: frage.answers, 
+          answers: frage.answers,
         };
       }
     });
@@ -88,8 +127,8 @@ export default function QuizCreationPage() {
       });
 
       if (res.ok) {
-        alert("Quiz erfolgreich erstellt");
-        navigate("/quiz-list");
+        localStorage.removeItem("quizDraft");
+        setShowModal(true);
       } else {
         alert("Fehler: " + (await res.text()));
       }
@@ -125,14 +164,16 @@ export default function QuizCreationPage() {
             <div key={qIndex} className="question-block">
               <div className="question-header">
                 <span className="question-number">{qIndex + 1}.</span>
-                <select
-                  className="question-type"
-                  value={frage.type}
-                  onChange={(e) => updateQuestion(qIndex, "type", e.target.value)}
-                >
-                  <option value="multiple-choice">Multiple-Choice</option>
-                  <option value="text">Texteingabe</option>
-                </select>
+                <div className="question-type-wrapper">
+                  <select
+                    className="question-type"
+                    value={frage.type}
+                    onChange={(e) => updateQuestion(qIndex, "type", e.target.value)}
+                  >
+                    <option value="multiple-choice">Multiple-Choice</option>
+                    <option value="text">Texteingabe</option>
+                  </select>
+                </div>
               </div>
 
               <input
@@ -167,6 +208,13 @@ export default function QuizCreationPage() {
                           />
                           Richtige Antwort?
                         </label>
+                        <button
+                          type="button"
+                          onClick={() => removeAnswer(qIndex, aIndex)}
+                          className="button-secondary"
+                        >
+                          ✖
+                        </button>
                       </div>
                     ))
                   : (
@@ -200,12 +248,51 @@ export default function QuizCreationPage() {
             value={linkedCourseId}
             onChange={(e) => setLinkedCourseId(e.target.value)}
           />
+          <div className="quiz-action-buttons">
+            <button
+              type="button"
+              className="draft-button"
+              onClick={() => {
+                localStorage.setItem(
+                  "quizDraft",
+                  JSON.stringify({ title, description, linkedCourseId, questions })
+                );
+                alert("Quiz als Entwurf gespeichert");
+              }}
+            >
+              Quiz als Entwurf speichern
+            </button>
 
-          <button type="submit" className="button-submit">
-            Quiz speichern
-          </button>
+            <button type="submit" className="button-submit">
+              Quiz Veröffentlichen
+            </button>
+          </div>
         </form>
       </div>
+
+      {showModal && (
+        <div className="modal-overlay">
+          <div className="modal-content">
+            <h2>Quiz wurde erfolgreich erstellt!</h2>
+            <div className="modal-buttons">
+              <button
+                onClick={() => {
+                  setTitle("");
+                  setDescription("");
+                  setQuestions([]);
+                  setLinkedCourseId("");
+                  setShowModal(false);
+                }}
+              >
+                Noch ein Quiz erstellen
+              </button>
+              <button onClick={() => navigate("/quiz-overview")}>
+                Bestätigen
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </Layout>
   );
 }
