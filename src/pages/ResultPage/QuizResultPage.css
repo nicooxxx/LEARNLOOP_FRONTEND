@@ -1,87 +1,157 @@
 .quiz-result-container {
   padding: 2rem;
+  color: white;
   background-color: #0e0e1b;
   min-height: 100vh;
-  color: white;
-  font-family: "Orbitron", sans-serif;
 }
 
 .back-button {
-  background: transparent;
-  border: 1px solid #aa44ff;
+  background-color: transparent;
   color: white;
-  padding: 0.5rem 1rem;
-  margin-bottom: 1rem;
+  padding: 0.4rem 1.2rem;
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.9rem;
+  font-weight: bold;
+  border-radius: 8px;
   cursor: pointer;
-  border-radius: 5px;
+  transition: transform 0.2s;
+  text-decoration: none;
+
+  border: 2px solid;
+  border-image-slice: 1;
+  border-width: 2px;
+  border-image-source: linear-gradient(to right, #ff00c8, #ff9900);
+}
+
+.back-button:hover {
+  transform: scale(1.05);
+  text-decoration: none;
 }
 
 .quiz-result-card {
-  border: 2px solid #aa44ff;
+  background-color: #111628;
+  border-radius: 12px;
   padding: 2rem;
-  background-color: #101a2a;
-  border-radius: 10px;
   text-align: center;
+  position: relative;
+  z-index: 1;
+
+  border: 2px solid transparent;
+  background-image:
+    linear-gradient(#111628, #111628),
+    linear-gradient(to right, #ff00c8, #ff9900);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.quiz-result-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.score-line,
+.percentage-line {
+  font-size: 1.2rem;
+  margin: 0.4rem 0;
+}
+
+.gradient-border {
+  padding: 2px;
+  border-radius: 12px;
+  background: linear-gradient(to right, #00c8ff, #ff00c8);
+  display: inline-block;
+  margin: 20px 0;
 }
 
 .periodic-box {
-  margin: 2rem auto;
-  border: 1px solid #00e0ff;
-  padding: 1rem;
-  border-radius: 8px;
-  max-width: 500px;
+  background-color: #111A30;
+  border-radius: 10px;
+  padding: 16px;
+  color: white;
+  text-align: center;
 }
 
 .periodic-title {
-  margin-bottom: 1rem;
   font-weight: bold;
-  font-size: 1rem;
+  margin-bottom: 12px;
+  color: #ffffff;
 }
 
-.periodic-grid {
+.cell-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
-  gap: 0.5rem;
-  justify-items: center;
+  gap: 8px;
+  justify-content: center;
+  padding: 8px;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
 }
 
 .cell {
-  width: 40px;
-  height: 40px;
-  line-height: 40px;
-  border-radius: 5px;
-  font-weight: bold;
-  background-color: gray;
+  background-color: #333;
   color: white;
+  text-align: center;
+  border-radius: 6px;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  font-weight: bold;
+  font-size: 14px;
 }
 
-.correct {
-  background-color: #00d65c;
-  color: #000;
+.cell.correct {
+  background-color: #34CA3E;
 }
 
-.wrong {
-  background-color: #e33939;
-  color: #000;
+.cell.wrong {
+  background-color: #DB3E3E;
 }
 
 .reward-section {
   margin-top: 2rem;
+  font-family: "Orbitron", sans-serif;
+}
+
+.reward-section h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.reward-section ul {
+  list-style-type: none;
+  padding: 0;
+  font-size: 1rem;
 }
 
 .result-buttons {
   margin-top: 2rem;
   display: flex;
+  gap: 1.5rem;
   justify-content: center;
-  gap: 2rem;
 }
 
 .result-buttons button {
-  background-color: #00e0ff;
-  color: black;
-  padding: 0.75rem 1.5rem;
+  padding: 0.6rem 1.5rem;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   font-weight: bold;
+  font-family: "Orbitron", sans-serif;
   cursor: pointer;
+  font-size: 1rem;
+  transition: transform 0.2s;
+}
+
+.view-button {
+  background-color: #ffa500;
+  color: black;
+}
+
+.end-button {
+  background-color: #ff9900;
+  color: black;
+}
+
+.result-buttons button:hover {
+  transform: scale(1.05);
 }
