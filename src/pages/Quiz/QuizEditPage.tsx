@@ -24,7 +24,8 @@ export default function QuizEditPage() {
         }
         data.questions = data.questions.map((q: any) => ({
           ...q,
-          answers: q.options || [],
+          type: q.type === "multiple" ? "multiple-choice" : q.type || "multiple-choice",
+          answers: q.options || q.answers || [],
         }));
         setQuiz(data);
         setLoading(false);
@@ -43,7 +44,20 @@ export default function QuizEditPage() {
 
   const handleQuestionChange = (index: number, field: string, value: string) => {
     const updatedQuestions = [...quiz.questions];
-    updatedQuestions[index][field] = value;
+
+    if (field === "type") {
+      updatedQuestions[index].type = value;
+      if (value === "text") {
+        updatedQuestions[index].answers = [];
+        updatedQuestions[index].correctTextAnswer = "";
+      } else {
+        updatedQuestions[index].correctTextAnswer = "";
+        updatedQuestions[index].answers = [{ text: "", isCorrect: false }];
+      }
+    } else {
+      updatedQuestions[index][field] = value;
+    }
+
     setQuiz((prev: any) => ({ ...prev, questions: updatedQuestions }));
   };
 
@@ -65,8 +79,33 @@ export default function QuizEditPage() {
     setQuiz((prev: any) => ({ ...prev, questions: updatedQuestions }));
   };
 
+  const handleRemoveAnswer = (qIndex: number, aIndex: number) => {
+    const updatedQuestions = [...quiz.questions];
+    updatedQuestions[qIndex].answers.splice(aIndex, 1);
+    setQuiz((prev: any) => ({ ...prev, questions: updatedQuestions }));
+  };
+
   const handleSave = async () => {
     const token = localStorage.getItem("token");
+
+    const transformedQuestions = quiz.questions.map((q: any) => {
+      if (q.type === "text") {
+        return {
+          questionText: q.questionText,
+          explanation: q.explanation,
+          type: "text",
+          correctTextAnswer: q.correctTextAnswer,
+          answers: [],
+        };
+      } else {
+        return {
+          questionText: q.questionText,
+          explanation: q.explanation,
+          type: "multiple",
+          answers: q.answers,
+        };
+      }
+    });
 
     const res = await fetch(`/api/quiz/${id}`, {
       method: "PATCH",
@@ -79,7 +118,7 @@ export default function QuizEditPage() {
         description: quiz.description,
         content: quiz.content,
         isPublished: true,
-        questions: quiz.questions,
+        questions: transformedQuestions,
       }),
     });
 
@@ -127,6 +166,16 @@ export default function QuizEditPage() {
             <div key={qIndex} className="question-block">
               <div className="question-header">
                 <span className="question-number">{qIndex + 1}.</span>
+                <div className="question-type-wrapper">
+                  <select
+                    className="question-type"
+                    value={q.type}
+                    onChange={(e) => handleQuestionChange(qIndex, "type", e.target.value)}
+                  >
+                    <option value="multiple-choice">Multiple-Choice</option>
+                    <option value="text">Texteingabe</option>
+                  </select>
+                </div>
               </div>
               <input
                 className="question-input"
@@ -167,6 +216,13 @@ export default function QuizEditPage() {
                         />
                         Richtige Antwort?
                       </label>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveAnswer(qIndex, aIdx)}
+                        className="button-secondary"
+                      >
+                        ✖
+                      </button>
                     </div>
                   ))}
                   <button
