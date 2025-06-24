@@ -12,6 +12,7 @@ export default function QuizResultPage() {
     percentage: number;
     awardedXP: number;
     correctAnswers: boolean[];
+    answers: any[];
     quizTitle: string;
   }>(null);
   const [error, setError] = useState<string | null>(null);
@@ -26,6 +27,7 @@ export default function QuizResultPage() {
 
         if (!res.ok) throw new Error(`Status ${res.status}`);
         const data = await res.json();
+        console.log("Received correctAnswers:", data.correctAnswers);
 
         setResult({
           score: data.score,
@@ -33,6 +35,7 @@ export default function QuizResultPage() {
           percentage: data.percentage,
           awardedXP: data.awardedXP,
           correctAnswers: data.correctAnswers || [],
+          answers: data.answers || [],
           quizTitle: data.quizTitle || "Antwortübersicht",
         });
       } catch (err) {
@@ -87,7 +90,7 @@ export default function QuizResultPage() {
           <div className="result-buttons">
             <button
               className="view-button"
-              onClick={() => navigate(`/quiz/${id}/start?review=true`)}
+              onClick={() => navigate(`/quiz/${id}/review`)}
             >
               Fragen ansehen
             </button>

@@ -77,11 +77,18 @@ export default function QuizCreationPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    for (const frage of questions) {
+    for (let i = 0; i < questions.length; i++) {
+      const frage = questions[i];
       if (frage.type === "multiple-choice") {
         const hatMindestensEineRichtige = frage.answers.some((a: any) => a.isCorrect);
         if (!hatMindestensEineRichtige) {
-          alert("Mindestens eine richtige Antwort pro Multiple-Choice-Frage ist erforderlich.");
+          alert(`Frage ${i + 1} hat keine richtige Antwort. Bitte korrigieren.`);
+          return;
+        }
+      }
+      if (frage.type === "text") {
+        if (!frage.answers[0] || !frage.answers[0].text.trim()) {
+          alert(`Frage ${i + 1} (Textfrage) hat keine richtige Antwort. Bitte ausfüllen.`);
           return;
         }
       }

@@ -166,6 +166,21 @@
   color: black !important;
 }
 
+.grid-number.unanswered {
+  background: linear-gradient(to right, #888888, #aaaaaa); /* grauer Verlauf */
+  color: white;
+  border: 1px solid #ccc;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.grid-number.unanswered:hover {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+
 /* ✅ Neue Styles für Quiz-Review: Richtige/falsche Antworten */
 .grid-number.correct {
   background: #2e7d32 !important;
@@ -366,4 +381,12 @@
   .question-text {
     text-align: center;
   }
+}
+
+.review-back-button {
+  margin-top: 2rem;
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
 }

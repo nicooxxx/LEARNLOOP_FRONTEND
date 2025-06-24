@@ -1,20 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate, useParams, useLocation } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./QuizPage.css";
 
 export default function QuizPage() {
   const { id } = useParams<{ id: string }>();
-  const location = useLocation();
   const navigate = useNavigate();
 
   const [quiz, setQuiz] = useState<any | null>(null);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, any>>({});
-  const [correctAnswers, setCorrectAnswers] = useState<boolean[]>([]);
   const [submitted, setSubmitted] = useState(false);
-
-  const isReview = new URLSearchParams(location.search).get("review") === "true";
 
   useEffect(() => {
     const fetchQuizData = async () => {
@@ -23,33 +19,13 @@ export default function QuizPage() {
 
       const headers = { Authorization: `Bearer ${token}` };
 
-      // Lade das Quiz
       const quizRes = await fetch(`/api/quiz/${id}`, { headers });
       const quizData = await quizRes.json();
       setQuiz(quizData);
-
-      // Wenn Review-Modus, lade gespeicherte Antworten + Bewertung
-      if (isReview) {
-        const attemptRes = await fetch(`/api/quiz/${id}/attempt`, { headers });
-        const attemptData = await attemptRes.json();
-
-        const initialAnswers: Record<number, any> = {};
-        attemptData.answers?.forEach((a: any) => {
-          if (a.selectedOptionIndexes) {
-            initialAnswers[a.questionIndex] = a.selectedOptionIndexes;
-          } else if (a.textAnswer) {
-            initialAnswers[a.questionIndex] = a.textAnswer;
-          }
-        });
-
-        setSelectedAnswers(initialAnswers);
-        setCorrectAnswers(attemptData.correctAnswers);
-        setSubmitted(true);
-      }
     };
 
     fetchQuizData();
-  }, [id, isReview]);
+  }, [id]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -124,24 +100,12 @@ export default function QuizPage() {
 
   return (
     <Layout>
-      <button className="zurueck-button" onClick={() => navigate(-1)}>
-        ← Zurück
-      </button>
+      <button className="zurueck-button" onClick={() => navigate(-1)}>← Zurück</button>
       <div className="quiz-card-container">
         <div className="quiz-card">
           <div className="quiz-card-grid">
             <div className="quiz-left">
               <h2 className="quiz-title">{quiz.title}</h2>
-
-              <div className="frage-nummer">
-                Frage {currentQuestion + 1} von {quiz.questions.length}
-              </div>
-
-              <progress
-                className="quiz-progress"
-                value={currentQuestion + 1}
-                max={quiz.questions.length}
-              />
 
               {quiz.content && (
                 <div className="quiz-media">
@@ -173,11 +137,6 @@ export default function QuizPage() {
                     className="text-answer-input"
                     disabled={submitted}
                   />
-                  {submitted && frage.correctTextAnswer && (
-                    <div className="explanation-box">
-                      <strong>Richtige Antwort:</strong> {frage.correctTextAnswer}
-                    </div>
-                  )}
                 </div>
               ) : (
                 <ul className="answer-options">
@@ -187,16 +146,8 @@ export default function QuizPage() {
                         ? answer.includes(index)
                         : answer === index.toString();
 
-                    const isCorrect = option.isCorrect;
                     let className = "radio-label";
-
-                    if (submitted) {
-                      if (isCorrect) {
-                        className += " correct";
-                      } else if (isSelected && !isCorrect) {
-                        className += " wrong";
-                      }
-                    } else if (isSelected) {
+                    if (isSelected) {
                       className += " selected";
                     }
 
@@ -231,31 +182,19 @@ export default function QuizPage() {
                 </ul>
               )}
 
-              {submitted && frage.explanation && (
-                <div className="explanation-box">
-                  <strong>Erklärung:</strong> {frage.explanation}
-                </div>
-              )}
-
               <div className="navigation">
                 <button className="pink-btn" onClick={goToPrev} disabled={currentQuestion === 0}>
                   Vorherige Frage
                 </button>
                 {currentQuestion < quiz.questions.length - 1 ? (
-                  <button className="cyan-btn" onClick={goToNext}>
-                    Nächste Frage
-                  </button>
+                  <button className="cyan-btn" onClick={goToNext}>Nächste Frage</button>
                 ) : !submitted ? (
-                  <button className="cyan-btn" onClick={handleSubmit}>
-                    Abschicken
-                  </button>
+                  <button className="cyan-btn" onClick={handleSubmit}>Abschicken</button>
                 ) : null}
               </div>
 
-              {submitted && !isReview && (
-                <button className="zurueck-button" onClick={() => navigate("/quiz")}>
-                  Zurück zur Übersicht
-                </button>
+              {submitted && (
+                <button className="zurueck-button" onClick={() => navigate("/quiz")}>Zurück zur Übersicht</button>
               )}
             </div>
 
@@ -263,12 +202,8 @@ export default function QuizPage() {
               <div className="question-grid-wrapper">
                 <div className="question-grid">
                   {quiz.questions.map((_: any, i: number) => {
-                    let statusClass = "";
-                    if (submitted && correctAnswers.length > 0) {
-                      statusClass = correctAnswers[i] ? "correct" : "wrong";
-                    } else if (selectedAnswers[i] !== undefined) {
-                      statusClass = "answered";
-                    }
+                    const hasAnswer = selectedAnswers[i] !== undefined;
+                    const statusClass = hasAnswer ? "answered" : "";
 
                     return (
                       <div

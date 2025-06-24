@@ -88,6 +88,23 @@ export default function QuizEditPage() {
   const handleSave = async () => {
     const token = localStorage.getItem("token");
 
+    for (let i = 0; i < quiz.questions.length; i++) {
+      const frage = quiz.questions[i];
+
+      if (frage.type === "multiple-choice") {
+        const hatMindestensEineRichtige = frage.answers?.some((a: any) => a.isCorrect);
+        if (!hatMindestensEineRichtige) {
+          alert(`Frage ${i + 1} (Multiple-Choice) hat keine richtige Antwort.`);
+          return;
+        }
+      } else if (frage.type === "text") {
+        if (!frage.correctTextAnswer || !frage.correctTextAnswer.trim()) {
+          alert(`Frage ${i + 1} (Textfrage) hat keine richtige Antwort.`);
+          return;
+        }
+      }
+    }
+
     const transformedQuestions = quiz.questions.map((q: any) => {
       if (q.type === "text") {
         return {
