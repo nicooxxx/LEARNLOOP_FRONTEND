@@ -23,6 +23,10 @@ export default function QuizPage() {
     fetchQuiz();
   }, [id]);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [currentQuestion]);
+
   if (!quiz) return <p style={{ textAlign: "center" }}>Lädt…</p>;
 
   const frage = quiz.questions[currentQuestion];
@@ -49,6 +53,7 @@ export default function QuizPage() {
   };
 
   const handleSubmit = async () => {
+    if (submitted) return;
     setSubmitted(true);
 
     const token = localStorage.getItem("token");
@@ -83,11 +88,24 @@ export default function QuizPage() {
 
   return (
     <Layout>
+      <button className="zurueck-button" onClick={() => navigate(-1)}>
+        ← Zurück
+      </button>
       <div className="quiz-card-container">
         <div className="quiz-card">
           <div className="quiz-card-grid">
             <div className="quiz-left">
               <h2 className="quiz-title">{quiz.title}</h2>
+
+              <div className="frage-nummer">
+                Frage {currentQuestion + 1} von {quiz.questions.length}
+              </div>
+
+              <progress
+                className="quiz-progress"
+                value={currentQuestion + 1}
+                max={quiz.questions.length}
+              />
 
               {quiz.content && (
                 <div className="quiz-media">
@@ -102,7 +120,7 @@ export default function QuizPage() {
                 </div>
               )}
 
-              <h3 className="question-text">{`Frage ${currentQuestion + 1}: ${frage.questionText}`}</h3>
+              <h3 className="question-text">{frage.questionText}</h3>
 
               {frage.type === "text" ? (
                 <div className="text-answer-box">
@@ -186,6 +204,12 @@ export default function QuizPage() {
                   </button>
                 ) : null}
               </div>
+
+              {submitted && (
+                <button className="zurueck-button" onClick={() => navigate("/quiz")}>
+                  Zurück zur Übersicht
+                </button>
+              )}
             </div>
 
             <div className="quiz-right">

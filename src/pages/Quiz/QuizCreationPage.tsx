@@ -246,6 +246,8 @@ export default function QuizCreationPage() {
             Neue Frage hinzufügen
           </button>
 
+          {linkedCourseId && (<p>Verknüpft mit Kurs: <strong>{linkedCourseId}</strong></p>
+)}
 
           <div className="quiz-action-buttons">
             <button
@@ -261,7 +263,6 @@ export default function QuizCreationPage() {
             >
               Quiz als Entwurf speichern
             </button>
-
             <button type="submit" className="button-submit">
               Quiz Veröffentlichen
             </button>
