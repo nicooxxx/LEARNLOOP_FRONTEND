@@ -70,12 +70,9 @@ export default function KursListPage() {
               <p className="status-text">Keine Kurse gefunden.</p>
             ) : (
               filteredKurse.map((kurs) => (
-                <Link key={kurs._id} to={`/kurs/${kurs._id}`} className="quiz-tile">
+                <Link key={kurs._id} to={`/kurs/${kurs._id}`} className="kurs-tile">
                   <div className="kurs-icon">📘</div>
                   <div className="kurs-title">{kurs.title}</div>
-                  <div className="kurs-description">
-                    {kurs.description || "Keine Beschreibung"}
-                  </div>
                 </Link>
               ))
             )}

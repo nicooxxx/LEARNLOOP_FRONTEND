@@ -38,7 +38,18 @@ export default function PageHome() {
             <circle cx="11" cy="11" r="8" stroke="white" strokeWidth="2" fill="none" />
             <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="white" strokeWidth="2" />
           </svg>
+
           <input type="text" placeholder="Suche nach Quizze..." />
+
+          <svg className="filter-icon" viewBox="0 0 24 24">
+            <path
+              d="M4 6h16M6 12h12M10 18h4"
+              stroke="white"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </div>
 
         <h1 className="welcome-title">Willkommen zurück</h1>

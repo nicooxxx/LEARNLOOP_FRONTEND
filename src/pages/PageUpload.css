@@ -2,12 +2,15 @@
   text-align: center;
   padding: 4rem 2rem;
   color: white;
-  font-family: 'Orbitron', sans-serif;
 }
 
 .upload-wrapper h1 {
   margin-bottom: 3rem;
-  font-size: 1.8rem;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  text-align: center;
 }
 
 .upload-options {
