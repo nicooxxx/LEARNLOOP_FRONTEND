@@ -1,15 +1,17 @@
 // QuizCreationPage.tsx
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./QuizCreationPage.css";
 
 export default function QuizCreationPage() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [linkedCourseId, setLinkedCourseId] = useState("");
   const [questions, setQuestions] = useState<any[]>([]);
   const [showModal, setShowModal] = useState(false);
+  // Für Automatische Kurs Id, statt setLinkedCourseId --> ersetzt durch linkedCourseId
+  const [searchParams] = useSearchParams();
+  const linkedCourseId = searchParams.get("courseId");
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -18,7 +20,7 @@ export default function QuizCreationPage() {
       const { title, description, linkedCourseId, questions } = JSON.parse(saved);
       setTitle(title || "");
       setDescription(description || "");
-      setLinkedCourseId(linkedCourseId || "");
+      linkedCourseId;
       setQuestions(questions || []);
     }
 
@@ -144,6 +146,9 @@ export default function QuizCreationPage() {
       </button>
       <div className="quiz-create-wrapper">
         <h1>Quiz erstellen</h1>
+        {linkedCourseId && (
+  <p>Verknüpft mit Kurs: <strong>{linkedCourseId}</strong></p>
+)}
         <form onSubmit={handleSubmit} className="quiz-form">
           <input
             className="input-title"
@@ -241,13 +246,7 @@ export default function QuizCreationPage() {
             Neue Frage hinzufügen
           </button>
 
-          <h2>Verknüpfte Kurse angeben</h2>
-          <input
-            className="input-title"
-            placeholder="Kurs ID einfügen"
-            value={linkedCourseId}
-            onChange={(e) => setLinkedCourseId(e.target.value)}
-          />
+
           <div className="quiz-action-buttons">
             <button
               type="button"
@@ -280,7 +279,7 @@ export default function QuizCreationPage() {
                   setTitle("");
                   setDescription("");
                   setQuestions([]);
-                  setLinkedCourseId("");
+                  linkedCourseId;
                   setShowModal(false);
                 }}
               >
