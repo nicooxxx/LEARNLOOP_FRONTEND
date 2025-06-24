@@ -23,10 +23,9 @@ export default function QuizCreationPage() {
     }
 
     const saveDraft = () => {
-      localStorage.setItem(
-        "quizDraft",
-        JSON.stringify({ title, description, linkedCourseId, questions })
-      );
+      const draft: any = { title, description, questions };
+      if (linkedCourseId.trim() !== "") draft.linkedCourseId = linkedCourseId.trim();
+      localStorage.setItem("quizDraft", JSON.stringify(draft));
     };
 
     window.addEventListener("beforeunload", saveDraft);
@@ -78,11 +77,18 @@ export default function QuizCreationPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    for (const frage of questions) {
+    for (let i = 0; i < questions.length; i++) {
+      const frage = questions[i];
       if (frage.type === "multiple-choice") {
         const hatMindestensEineRichtige = frage.answers.some((a: any) => a.isCorrect);
         if (!hatMindestensEineRichtige) {
-          alert("Mindestens eine richtige Antwort pro Multiple-Choice-Frage ist erforderlich.");
+          alert(`Frage ${i + 1} hat keine richtige Antwort. Bitte korrigieren.`);
+          return;
+        }
+      }
+      if (frage.type === "text") {
+        if (!frage.answers[0] || !frage.answers[0].text.trim()) {
+          alert(`Frage ${i + 1} (Textfrage) hat keine richtige Antwort. Bitte ausfüllen.`);
           return;
         }
       }
@@ -109,12 +115,15 @@ export default function QuizCreationPage() {
       }
     });
 
-    const payload = {
+    const payload: any = {
       title,
       description,
-      linkedCourseId,
       questions: transformedQuestions,
     };
+
+    if (linkedCourseId.trim() !== "") {
+      payload.linkedCourseId = linkedCourseId.trim();
+    }
 
     try {
       const res = await fetch("/api/quiz", {
@@ -244,19 +253,20 @@ export default function QuizCreationPage() {
           <h2>Verknüpfte Kurse angeben</h2>
           <input
             className="input-title"
-            placeholder="Kurs ID einfügen"
+            placeholder="Kurs ID einfügen (optional)"
             value={linkedCourseId}
             onChange={(e) => setLinkedCourseId(e.target.value)}
           />
+
           <div className="quiz-action-buttons">
             <button
               type="button"
               className="draft-button"
               onClick={() => {
-                localStorage.setItem(
-                  "quizDraft",
-                  JSON.stringify({ title, description, linkedCourseId, questions })
-                );
+                const draft: any = { title, description, questions };
+                if (linkedCourseId.trim() !== "")
+                  draft.linkedCourseId = linkedCourseId.trim();
+                localStorage.setItem("quizDraft", JSON.stringify(draft));
                 alert("Quiz als Entwurf gespeichert");
               }}
             >
