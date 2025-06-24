@@ -5,22 +5,26 @@ import "./QuizPage.css";
 
 export default function QuizPage() {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+
   const [quiz, setQuiz] = useState<any | null>(null);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, any>>({});
   const [submitted, setSubmitted] = useState(false);
-  const navigate = useNavigate();
 
   useEffect(() => {
-    const fetchQuiz = async () => {
+    const fetchQuizData = async () => {
       const token = localStorage.getItem("token");
-      const res = await fetch(`http://localhost:5000/api/quiz/${id}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      const data = await res.json();
-      setQuiz(data);
+      if (!token || !id) return;
+
+      const headers = { Authorization: `Bearer ${token}` };
+
+      const quizRes = await fetch(`/api/quiz/${id}`, { headers });
+      const quizData = await quizRes.json();
+      setQuiz(quizData);
     };
-    fetchQuiz();
+
+    fetchQuizData();
   }, [id]);
 
   useEffect(() => {
@@ -31,14 +35,6 @@ export default function QuizPage() {
 
   const frage = quiz.questions[currentQuestion];
   const answer = selectedAnswers[currentQuestion] || (frage.type === "multiple" ? [] : "");
-
-  const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    if (submitted) return;
-    setSelectedAnswers((prev) => ({
-      ...prev,
-      [currentQuestion]: e.target.value,
-    }));
-  };
 
   const toggleMultipleSelection = (index: number) => {
     if (submitted) return;
@@ -57,30 +53,46 @@ export default function QuizPage() {
     setSubmitted(true);
 
     const token = localStorage.getItem("token");
+
     const mappedAnswers = Object.entries(selectedAnswers).map(([questionIndex, selected]) => {
+      const frageTyp = quiz.questions[Number(questionIndex)].type;
+      const base = { questionIndex: Number(questionIndex) };
+
+      if (frageTyp === "text") {
+        return { ...base, textAnswer: selected };
+      }
+
       const selectedIndexes =
         typeof selected === "string"
           ? [parseInt(selected)]
           : Array.isArray(selected)
           ? selected
           : [];
-      return {
-        questionIndex: Number(questionIndex),
-        selectedOptionIndexes: selectedIndexes,
-        textAnswer: typeof selected === "string" && isNaN(parseInt(selected)) ? selected : undefined,
-      };
+
+      return { ...base, selectedOptionIndexes: selectedIndexes };
     });
 
-    await fetch(`/api/quiz/${id}/attempt`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ answers: mappedAnswers }),
-    });
+    try {
+      const res = await fetch(`/api/quiz/${id}/attempt`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ answers: mappedAnswers }),
+      });
 
-    navigate(`/quiz/${id}/result`);
+      if (!res.ok) {
+        console.error("Fehler beim Einreichen:", await res.text());
+        setSubmitted(false);
+        return;
+      }
+
+      navigate(`/quiz/${id}/result`);
+    } catch (err) {
+      console.error("Einreich-Fehler:", err);
+      setSubmitted(false);
+    }
   };
 
   const goToNext = () => setCurrentQuestion((i) => Math.min(i + 1, quiz.questions.length - 1));
@@ -88,24 +100,12 @@ export default function QuizPage() {
 
   return (
     <Layout>
-      <button className="zurueck-button" onClick={() => navigate(-1)}>
-        ← Zurück
-      </button>
+      <button className="zurueck-button" onClick={() => navigate(-1)}>← Zurück</button>
       <div className="quiz-card-container">
         <div className="quiz-card">
           <div className="quiz-card-grid">
             <div className="quiz-left">
               <h2 className="quiz-title">{quiz.title}</h2>
-
-              <div className="frage-nummer">
-                Frage {currentQuestion + 1} von {quiz.questions.length}
-              </div>
-
-              <progress
-                className="quiz-progress"
-                value={currentQuestion + 1}
-                max={quiz.questions.length}
-              />
 
               {quiz.content && (
                 <div className="quiz-media">
@@ -126,15 +126,17 @@ export default function QuizPage() {
                 <div className="text-answer-box">
                   <textarea
                     value={answer}
-                    onChange={handleTextChange}
+                    onChange={(e) =>
+                      !submitted &&
+                      setSelectedAnswers((prev) => ({
+                        ...prev,
+                        [currentQuestion]: e.target.value,
+                      }))
+                    }
                     placeholder="Deine Antwort hier..."
                     className="text-answer-input"
+                    disabled={submitted}
                   />
-                  {submitted && frage.correctTextAnswer && (
-                    <div className="explanation-box">
-                      <strong>Richtige Antwort:</strong> {frage.correctTextAnswer}
-                    </div>
-                  )}
                 </div>
               ) : (
                 <ul className="answer-options">
@@ -144,12 +146,8 @@ export default function QuizPage() {
                         ? answer.includes(index)
                         : answer === index.toString();
 
-                    const isCorrect = option.isCorrect;
                     let className = "radio-label";
-                    if (submitted) {
-                      if (isSelected && isCorrect) className += " correct";
-                      else if (isSelected && !isCorrect) className += " wrong";
-                    } else if (isSelected) {
+                    if (isSelected) {
                       className += " selected";
                     }
 
@@ -184,48 +182,39 @@ export default function QuizPage() {
                 </ul>
               )}
 
-              {submitted && frage.explanation && (
-                <div className="explanation-box">
-                  <strong>Erklärung:</strong> {frage.explanation}
-                </div>
-              )}
-
               <div className="navigation">
                 <button className="pink-btn" onClick={goToPrev} disabled={currentQuestion === 0}>
                   Vorherige Frage
                 </button>
                 {currentQuestion < quiz.questions.length - 1 ? (
-                  <button className="cyan-btn" onClick={goToNext}>
-                    Nächste Frage
-                  </button>
+                  <button className="cyan-btn" onClick={goToNext}>Nächste Frage</button>
                 ) : !submitted ? (
-                  <button className="cyan-btn" onClick={handleSubmit}>
-                    Abschicken
-                  </button>
+                  <button className="cyan-btn" onClick={handleSubmit}>Abschicken</button>
                 ) : null}
               </div>
 
               {submitted && (
-                <button className="zurueck-button" onClick={() => navigate("/quiz")}>
-                  Zurück zur Übersicht
-                </button>
+                <button className="zurueck-button" onClick={() => navigate("/quiz")}>Zurück zur Übersicht</button>
               )}
             </div>
 
             <div className="quiz-right">
               <div className="question-grid-wrapper">
                 <div className="question-grid">
-                  {quiz.questions.map((_: any, i: number) => (
-                    <div
-                      key={i}
-                      className={`grid-number ${i === currentQuestion ? "active" : ""} ${
-                        selectedAnswers[i] !== undefined ? "answered" : ""
-                      }`}
-                      onClick={() => setCurrentQuestion(i)}
-                    >
-                      {i + 1}
-                    </div>
-                  ))}
+                  {quiz.questions.map((_: any, i: number) => {
+                    const hasAnswer = selectedAnswers[i] !== undefined;
+                    const statusClass = hasAnswer ? "answered" : "";
+
+                    return (
+                      <div
+                        key={i}
+                        className={`grid-number ${i === currentQuestion ? "active" : ""} ${statusClass}`}
+                        onClick={() => setCurrentQuestion(i)}
+                      >
+                        {i + 1}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
