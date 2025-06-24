@@ -114,7 +114,7 @@ export default function QuizCreationPage() {
     const payload = {
       title,
       description,
-      linkedCourseId,
+      ...(linkedCourseId ? { linkedCourseId } : {}),
       questions: transformedQuestions,
     };
 
