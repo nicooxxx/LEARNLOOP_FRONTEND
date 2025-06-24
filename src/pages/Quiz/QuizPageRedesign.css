@@ -461,6 +461,7 @@
   font-family: 'Orbitron', sans-serif;
   font-size: 1rem;
   margin-bottom: 1.5rem;
+  margin-top: 2rem;
   cursor: pointer;
   transition: background 0.3s ease, color 0.3s ease;
 }
