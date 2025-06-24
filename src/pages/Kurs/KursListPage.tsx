@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import Layout from "../../components/Layout";
-import "../../pages/Quiz/QuizPageRedesign.css"; 
+import Layout from "../../components/Layout"; 
 import "./KursListPage.css";
 
 export default function KursListPage() {
@@ -37,10 +36,10 @@ export default function KursListPage() {
 
   return (
     <Layout>
-      <div className="quiz-overview-wrapper">
-        <div className="quiz-search-wrapper">
+      <div className="kurs-list-wrapper">
+        <div className="kurs-search-wrapper">
           <svg
-            className="quiz-search-icon-img"
+            className="kurs-search-icon-img"
             viewBox="0 0 24 24"
             fill="none"
             stroke="white"
@@ -52,7 +51,7 @@ export default function KursListPage() {
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
           <input
-            className="quiz-search"
+            className="kurs-search"
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -66,15 +65,15 @@ export default function KursListPage() {
         ) : error ? (
           <p className="status-text error">{error}</p>
         ) : (
-          <div className="quiz-grid">
+          <div className="kurs-grid">
             {filteredKurse.length === 0 ? (
               <p className="status-text">Keine Kurse gefunden.</p>
             ) : (
               filteredKurse.map((kurs) => (
                 <Link key={kurs._id} to={`/kurs/${kurs._id}`} className="quiz-tile">
-                  <div className="quiz-icon">📘</div>
-                  <div className="quiz-title">{kurs.title}</div>
-                  <div className="quiz-description">
+                  <div className="kurs-icon">📘</div>
+                  <div className="kurs-title">{kurs.title}</div>
+                  <div className="kurs-description">
                     {kurs.description || "Keine Beschreibung"}
                   </div>
                 </Link>

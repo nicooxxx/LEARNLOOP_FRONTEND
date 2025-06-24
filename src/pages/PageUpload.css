@@ -57,6 +57,10 @@
   font-size: 1.2rem;
 }
 
+.quiz-gradient {
+  background: linear-gradient(to right, #ff00c8, #ff9900);
+}
+
 /* === Responsive: kleine Bildschirme === */
 @media (max-width: 500px) {
   .upload-options {
