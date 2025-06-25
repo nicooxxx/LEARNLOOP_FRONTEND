@@ -1,5 +1,5 @@
 .kurs-detail-wrapper {
-  padding: 2rem 4rem;
+  padding: 3rem 4rem 2rem 4rem;
   width: 100%;
   max-width: none;
   color: white;
@@ -10,7 +10,7 @@
 .kurs-detail-title {
   text-align: center;
   font-size: 2rem;
-  font-weight: bold;
+  font-weight: 500;
   margin-bottom: 2rem;
   color: var(--text-color);
 }
@@ -40,11 +40,24 @@
 .kurs-detail-right {
   flex: 1;
   min-width: 300px;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 0.9rem;
+  position: relative;
+  padding-left: 1.5rem;
+  border-left: 2px solid transparent;
 }
 
-.kurs-detail-left p,
-.kurs-detail-right p {
-  margin-bottom: 0.5rem;
+.kurs-detail-right::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #00e0ff, #ff00ff);
+  border-radius: 1px;
 }
 
 .kurs-markdown-content {
@@ -54,6 +67,8 @@
   border: 2px solid transparent;
   position: relative;
   color: white;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 400;
 }
 
 .kurs-markdown-content img {
@@ -99,6 +114,10 @@
 }
 
 .kurs-markdown-inline {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  font-size: 0.9rem;
   background-color: rgba(255, 255, 255, 0.05);
   padding: 1rem;
   border-radius: 8px;
@@ -143,6 +162,8 @@
   font-family: 'Orbitron', sans-serif;
   font-size: 1rem;
   margin-bottom: 1.5rem;
+  margin-top: 1rem;
+  display: inline-block;
   cursor: pointer;
   transition: background 0.3s ease, color 0.3s ease;
 }
@@ -152,7 +173,9 @@
   color: white;
 }
 
-
+.kurs-gradient {
+  border-image: linear-gradient(to right, #00e0ff, #ff00ff) 1 !important;
+}
 
 .kurs-detail-buttons {
   margin-top: 1rem;
@@ -163,25 +186,56 @@
 .bearbeiten-button,
 .loeschen-button,
 .quiz-erstellen-button {
+  background: transparent;
+  border: 2px solid;
+  border-image: linear-gradient(to right, #00e0ff, #ff00ff) 1;
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
   padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+.bearbeiten-button:hover,
+.quiz-erstellen-button:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.loeschen-button {
+  background-color: #d32f2f;
+  color: black;
   border: none;
   border-radius: 8px;
-  background: #3f51b5;
-  color: white;
+  padding: 0.5rem 1rem;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
   cursor: pointer;
   transition: background 0.3s;
 }
 
+
 .loeschen-button {
-  background: #d32f2f;
+  background: #FF00C8;
 }
 
 .quiz-erstellen-button {
-  background: #388e3c;
+  background: transparent;
 }
 
 .bearbeiten-button:hover,
 .loeschen-button:hover,
 .quiz-erstellen-button:hover {
   opacity: 0.9;
+}
+
+.kurs-detail-buttons-centered {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
 }
