@@ -71,7 +71,6 @@ export default function QuizOverviewPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             aria-label="Suche"
-            placeholder="Suche nach Quizze..."
           />
 
           <button

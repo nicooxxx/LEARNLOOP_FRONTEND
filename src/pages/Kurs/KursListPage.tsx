@@ -56,7 +56,6 @@ export default function KursListPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             aria-label="Suche"
-            placeholder="Suche nach Kursen..."
           />
         </div>
 

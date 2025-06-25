@@ -39,7 +39,7 @@ export default function PageHome() {
             <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="white" strokeWidth="2" />
           </svg>
 
-          <input type="text" placeholder="Suche nach Quizze..." />
+          <input type="text"/>
 
           <svg className="filter-icon" viewBox="0 0 24 24">
             <path
