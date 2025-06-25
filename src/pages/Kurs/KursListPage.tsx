@@ -58,6 +58,13 @@ export default function KursListPage() {
             aria-label="Suche"
           />
         </div>
+        <div className="create-kurs-box-wrapper">
+          <Link to="/kurs-erstellen" className="create-kurs-box">
+            <div className="plus-icon">＋</div>
+            <div className="create-text">Eigenen Kurs erstellen !</div>
+          </Link>
+      </div>
+
 
         {loading ? (
           <p className="status-text">Lädt…</p>
@@ -65,16 +72,14 @@ export default function KursListPage() {
           <p className="status-text error">{error}</p>
         ) : (
           <div className="kurs-grid">
-            {filteredKurse.length === 0 ? (
-              <p className="status-text">Keine Kurse gefunden.</p>
-            ) : (
-              filteredKurse.map((kurs) => (
-                <Link key={kurs._id} to={`/kurs/${kurs._id}`} className="kurs-tile">
+            {filteredKurse.map((kurs) => (
+              <div key={kurs._id} className="kurs-tile-wrapper">
+                <Link to={`/kurs/${kurs._id}`} className="kurs-tile">
                   <div className="kurs-icon">📘</div>
                   <div className="kurs-title">{kurs.title}</div>
                 </Link>
-              ))
-            )}
+              </div>
+            ))}
           </div>
         )}
       </div>

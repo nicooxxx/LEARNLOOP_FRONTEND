@@ -1,10 +1,8 @@
 
-/* ========== Quiz-Kacheln (Overview Page) ========== */
+/* ========== Kurs-List========== */
 
-.kurs-list-wrapper {
+/*.kurs-list-wrapper {
   padding: 2rem;
-  max-width: 1400px;
-  margin: 0 auto;
   background-color: transparent;
   color: var(--text-color);
   overflow-x: hidden;
@@ -38,38 +36,86 @@
   box-sizing: border-box;
 }
 
+.create-kurs-box-wrapper {
+  background: linear-gradient(to right, #00e0ff, #ff00ff);
+  border-radius: 20px;
+  padding: 2px;
+  margin: 0 auto 2rem auto;
+  max-width: 700px;
+}
+
+.create-kurs-box {
+  background-color: #10172b;
+  border-radius: 18px;
+  padding: 2rem;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.create-kurs-box:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 12px #ff00c8;
+}
+
+.plus-icon {
+  font-size: 3.5rem;
+  font-weight: bold;
+  background: linear-gradient(to right, #00e0ff, #ff00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.2rem;
+}
+
+.create-text {
+  font-size: 1.2rem;
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+}
+
 .kurs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 2rem;
+  width: 100%;
   justify-items: center;
-  max-width: 1200px;
-  margin: 0 auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
 }
 
 /* === Gradient-Rahmen mit runden Ecken === */
-.kurs-tile-wrapper {
+/*.kurs-tile-wrapper {
   padding: 2px;
   border-radius: 18px;
-  background: linear-gradient(to right, #ff00c8, #ff9900) 1 ;
+  background: linear-gradient(to right, #00e0ff, #ff00ff) 1 ;
+  width: 100%;
+  height: 240px;
+  display: flex;
+  align-items: stretch;
 }
 
-/* === Quiz-Karte === */
-.kurs-tile {
+/* === Kurs-Karte === */
+/*.kurs-tile {
+  flex: 1;
   background: #0A1429;
   border-radius: 16px;
-  padding: 2rem;
+  padding: 1.5rem;
   font-size: 1rem;
   text-align: center;
   text-decoration: none;
   position: relative;
-  width: 100%;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
   box-sizing: border-box;
   transition: transform 0.3s ease;
   z-index: 0;
-
-  /* Gradient Border Effekt */
   border: 2px solid transparent;
   background-clip: padding-box;
 }
@@ -107,4 +153,154 @@
   color: white;
   margin-bottom: 0.5rem;
   text-align: center;
+}
+*/
+
+/* ========== Wrapper & Suche ========== */
+.kurs-list-wrapper {
+  padding: 2rem;
+  background-color: transparent;
+  color: var(--text-color);
+  overflow-x: hidden;
+}
+
+/* === Suchleiste mit Icon === */
+.kurs-search-wrapper {
+  position: relative;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.kurs-search-icon-img {
+  position: absolute;
+  left: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.kurs-search {
+  width: 100%;
+  padding: 1rem 1.5rem 1rem 3.5rem;
+  font-size: 1.1rem;
+  background: #48358C;
+  border: none;
+  border-radius: 999px;
+  color: white;
+  box-sizing: border-box;
+}
+
+/* ========== "Eigenen Kurs erstellen" Box ========== */
+.create-kurs-box-wrapper {
+  background: linear-gradient(to right, #00e0ff, #ff00ff);
+  border-radius: 20px;
+  padding: 3px;
+  margin: 0 auto 2rem auto;
+  max-width: 700px;
+}
+
+.create-kurs-box {
+  background-color: #10172b;
+  border-radius: 18px;
+  padding: 2rem;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.create-kurs-box:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 12px #ff00c8;
+}
+
+.plus-icon {
+  font-size: 3.5rem;
+  font-weight: bold;
+  background: linear-gradient(to right, #00e0ff, #ff00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.2rem;
+}
+
+.create-text {
+  font-size: 1.2rem;
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* ========== Kartenraster ========== */
+.kurs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* === Gradient-Rahmen für jede Karte === */
+.kurs-tile-wrapper {
+  height: 260px;
+  width: 100%;
+  padding: 1px;
+  border-radius: 18px;
+  background: linear-gradient(to right, #00e0ff, #ff00ff);
+  display: flex;
+}
+
+/* === Karteninhalt === */
+.kurs-tile {
+  flex: 1;
+  background: #0A1429;
+  border-radius: 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  padding: 1.2rem;
+  box-sizing: border-box;
+  position: relative;
+  transition: transform 0.3s ease;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.kurs-tile:hover {
+  transform: scale(1.05);
+}
+
+.kurs-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(45deg, #00e0ff, #ff00ff);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+}
+
+/* === Symbol & Titel innerhalb der Karte === */
+.kurs-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--secondary);
+}
+
+.kurs-title {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: white;
+  text-align: center;
+  word-break: break-word;
 }
