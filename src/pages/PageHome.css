@@ -273,7 +273,7 @@
   padding-bottom: 1rem;
 }
 
-.card-entry {
+.home-card-entry {
   height: 180px;
   width: 240px;
   padding: 1px;
@@ -285,7 +285,7 @@
   color: inherit;
 }
 
-.card-inner {
+.home-card-inner {
   flex: 1;
   background: #0A1429;
   border-radius: 18px;
@@ -299,7 +299,7 @@
   box-sizing: border-box;
 }
 
-.card-title {
+.home-card-title {
   font-family: 'Orbitron', sans-serif;
   font-weight: 500;
   font-size: 1.1rem;
@@ -308,7 +308,7 @@
   text-decoration: none !important;
 }
 
-.card-description {
+.home-card-description {
   font-size: 0.9rem;
   margin-top: 0.3rem;
   color: #bbb;
