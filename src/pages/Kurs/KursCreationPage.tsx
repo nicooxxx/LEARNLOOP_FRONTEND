@@ -4,6 +4,7 @@ import DOMPurify from "dompurify";
 import { useNavigate } from "react-router-dom";
 import "react-resizable/css/styles.css";
 import "./KursCreationPage.css";
+//import "./KursCreationPage-neu.css"
 import Layout from "../../components/Layout";
 import MarkdownEditor from "../../components/MarkdownEditor";
 import FileGallery from "../../components/FileGallery";

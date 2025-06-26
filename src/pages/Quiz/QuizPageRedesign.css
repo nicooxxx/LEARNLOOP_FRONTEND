@@ -3,8 +3,6 @@
    QuizPageRedesign.css 
    ======================== */
 
-/* ========== Layout für die QuizPage ========== */
-
 .quiz-layout {
   display: flex;
   gap: 2rem;
@@ -37,7 +35,6 @@
   text-align: center;
   padding: 0.5rem;
   border-radius: 6px;
-  font-weight: bold;
   transition: background-color 0.3s;
 }
 
@@ -113,7 +110,6 @@
 .start-button {
   background-color: var(--secondary);
   color: #000;
-  font-weight: bold;
   border: none;
   padding: 0.6rem 1.2rem;
   border-radius: 6px;
@@ -218,8 +214,9 @@
 .quiz-detail-title {
   color: white;
   text-align: center;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 400;
   font-size: 1.8rem;
-  font-weight: bold;
   margin-bottom: 2rem;
 }
 
@@ -249,6 +246,11 @@
 
 .quiz-detail-left,
 .quiz-detail-right {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: white;
   flex: 1;
   min-width: 300px;
 }
@@ -343,7 +345,6 @@
 .quiz-button {
   padding: 0.6rem 1.2rem;
   border: none;
-  font-weight: bold;
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.3s;
@@ -378,7 +379,6 @@
   border-radius: 6px;
   padding: 0.4rem 0.6rem;
   text-align: center;
-  font-weight: bold;
   min-width: 28px;
   cursor: pointer;
 }
@@ -461,6 +461,7 @@
   font-family: 'Orbitron', sans-serif;
   font-size: 1rem;
   margin-bottom: 1.5rem;
+  margin-top: 2rem;
   cursor: pointer;
   transition: background 0.3s ease, color 0.3s ease;
 }

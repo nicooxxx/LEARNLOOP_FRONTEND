@@ -1,6 +1,6 @@
 import DOMPurify from "dompurify";
 import { marked } from "marked";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./KursDetailPage.css";
@@ -11,7 +11,6 @@ export default function KursDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
-  
 
   const userJson = localStorage.getItem("user");
   const currentUser = userJson ? JSON.parse(userJson) : null;
@@ -49,61 +48,15 @@ export default function KursDetailPage() {
   return (
     <Layout>
       <div className="kurs-detail-wrapper">
-        <button className="zurueck-button" onClick={() => navigate(-1)}>
+        <button className="zurueck-button kurs-gradient" onClick={() => navigate(-1)}>
           ← Zurück
         </button>
 
-        <h1 className="kurs-detail-title">{kurs.title}</h1>
-
-        {isAuthor && (
-          <div className="kurs-detail-buttons">
-            <button
-              className="bearbeiten-button"
-              onClick={() => navigate(`/kurs/edit/${kurs._id}`)}
-            >
-              ✏️ Bearbeiten
-            </button>
-
-            <button
-              className="loeschen-button"
-              onClick={async () => {
-                const confirmDelete = window.confirm("Willst du diesen Kurs wirklich löschen?");
-                if (!confirmDelete) return;
-
-                try {
-                  const token = localStorage.getItem("token");
-                  const res = await fetch(`/api/course/${kurs._id}`, {
-                    method: "DELETE",
-                    headers: {
-                      Authorization: `Bearer ${token}`,
-                    },
-                  });
-
-                  if (!res.ok) throw new Error("Fehler beim Löschen");
-
-                  alert("Kurs gelöscht");
-                  navigate("/kurse");
-                } catch (err) {
-                  console.error(err);
-                  alert("Löschen fehlgeschlagen.");
-                }
-              }}
-            >
-              🗑️ Löschen
-            </button>
-
-            <button
-              className="quiz-erstellen-button"
-              onClick={() => navigate(`/quiz-erstellen?courseId=${kurs._id}`)}
-            >
-              ➕ Quiz erstellen
-            </button>
-          </div>
-        )}
-
-
         <div className="kurs-detail-border-gradient">
           <div className="kurs-detail-container">
+
+            <h1 className="kurs-detail-title">{kurs.title}</h1>
+
             <div className="kurs-detail-grid">
               <div className="kurs-detail-left">
                 <p><strong>Kurzbeschreibung:</strong></p>
@@ -111,10 +64,7 @@ export default function KursDetailPage() {
 
                 {kurs.media && kurs.media._id && (
                   kurs.media.contentType?.startsWith("video/") ? (
-                    <video
-                      controls
-                      className="kurs-detail-video"
-                    >
+                    <video controls className="kurs-detail-video">
                       <source
                         src={`/api/media/view/${kurs.media._id}`}
                         type={kurs.media.contentType}
@@ -146,6 +96,53 @@ export default function KursDetailPage() {
                 <p><strong>Was du nach dem Kurs kannst:</strong> –</p>
               </div>
             </div>
+
+            {isAuthor && (
+              <div className="kurs-detail-buttons kurs-detail-buttons-centered">
+                <button
+                  className="bearbeiten-button"
+                  onClick={() => navigate(`/kurs/edit/${kurs._id}`)}
+                >
+                  ✏️ Bearbeiten
+                </button>
+
+                <button
+                  className="loeschen-button"
+                  onClick={async () => {
+                    const confirmDelete = window.confirm("Willst du diesen Kurs wirklich löschen?");
+                    if (!confirmDelete) return;
+
+                    try {
+                      const token = localStorage.getItem("token");
+                      const res = await fetch(`/api/course/${kurs._id}`, {
+                        method: "DELETE",
+                        headers: {
+                          Authorization: `Bearer ${token}`,
+                        },
+                      });
+
+                      if (!res.ok) throw new Error("Fehler beim Löschen");
+
+                      alert("Kurs gelöscht");
+                      navigate("/kurse");
+                    } catch (err) {
+                      console.error(err);
+                      alert("Löschen fehlgeschlagen.");
+                    }
+                  }}
+                >
+                  🗑️ Löschen
+                </button>
+
+                <button
+                  className="quiz-erstellen-button"
+                  onClick={() => navigate(`/quiz-erstellen?courseId=${kurs._id}`)}
+                >
+                  ➕ Quiz erstellen
+                </button>
+              </div>
+            )}
+
           </div>
         </div>
       </div>
