@@ -144,10 +144,10 @@ export default function PageHome() {
                 <Link
                   to={t.type === "course" ? `/kurs/${t._id}` : `/quiz/${t._id}`}
                   key={i}
-                  className="card-entry"
+                  className="home-card-entry"
                 >
-                  <div className="card-inner">
-                    <div className="card-title">{t.title}</div>
+                  <div className="home-card-inner">
+                    <div className="home-card-title">{t.title}</div>
                   </div>
                 </Link>
               ))}
@@ -163,11 +163,11 @@ export default function PageHome() {
                 <Link
                   to={u.type === "course" ? `/kurs/${u._id}` : `/quiz/${u._id}`}
                   key={i}
-                  className="card-entry"
+                  className="home-card-entry"
                 >
-                  <div className="card-inner">
-                    <div className="card-title">{u.title}</div>
-                    {u.description && <div className="card-description">{u.description}</div>}
+                  <div className="home-card-inner">
+                    <div className="home-card-title">{u.title}</div>
+                    {u.description && <div className="home-card-description">{u.description}</div>}
                   </div>
                 </Link>
               ))}
