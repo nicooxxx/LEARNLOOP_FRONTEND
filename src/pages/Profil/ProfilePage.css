@@ -1,0 +1,289 @@
+.profile-page {
+  display: flex;
+  min-height: 100vh;
+  height: 100dvh;
+  background-color: #0a0c15;
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+  position: relative;
+}
+
+/* === SIDEBAR === */
+.sidebar-container {
+  background-color: #080D18;
+  border-right: 2px solid;
+  border-image: linear-gradient(to bottom, #062378, #83205C) 1;
+  height: calc(100vh - 60px);
+  font-family: 'Orbitron', sans-serif;
+  width: 235px;
+  height: 103.5%;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar {
+  width: 235px;
+  height: 100vh;
+  background: transparent;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-left: -45px;
+}
+
+.sidebar-border {
+  width: 2px;
+  height: 100%;
+  min-height: 100vh;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.sidebar button {
+  background: none;
+  border: none;
+  color: white;
+  text-align: left;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+
+  /* Orbitron-Stil laut Figma */
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+}
+
+.sidebar button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateX(4px);
+}
+
+.sidebar .active {
+  background: #3EE9FF;
+  width: 24vh;
+  color: black;
+  font-weight: 800;
+}
+
+/* === MAIN CONTENT === */
+.profile-content {
+  flex-grow: 1;
+  padding: 2rem 3rem;
+  min-height: 100vh;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* === PROFILE CARD === */
+.profile-card {
+  background: #111322;
+  border: 2px solid #00c8ff;
+  border-radius: 12px;
+  padding: 3rem 4rem;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+  font-size: 1.3rem;
+}
+
+.profile-title {
+  font-size: 36px;
+  margin: 0 auto 2rem auto;
+  width: fit-content;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* === PROFILE INFO SECTION === */
+.profile-info-section {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.profile-img {
+  width: 280px;
+  height: 350px;
+  border-radius: 12px;
+  background: #ccc;
+  margin-left: 1rem;
+}
+
+.vertical-line {
+  width: 2px;
+  height: 370px;
+  background: linear-gradient(to bottom, #ff00c8, #00ffff);
+  margin: 0 1rem;
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 1.2rem;
+}
+
+.profile-details h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.profile-username {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 0.6rem 0;
+  color: white;
+}
+
+/* === BADGES === */
+.badges-box-inside {
+  position: relative;
+  top: -4.5rem;
+  padding-left: 1rem;
+}
+
+.badges-box-inside h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: white; /* falls nötig */
+  margin-bottom: 12px;
+}
+
+.badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  justify-content: flex-start; /* wichtig: nicht center oder right */
+}
+
+.badge {
+  position: relative;
+  padding: 6px 16px;
+  margin: 6px;
+  border-radius: 12px;
+  color: white;
+  background-color: transparent;
+  z-index: 1;
+}
+
+.badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: 2px;
+  background: linear-gradient(to right, #FF9900, #FF00C8); /* wird durch .quiz/.kurs ersetzt */
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+}
+
+.badge.kurs::before {
+  background: linear-gradient(to right, #00e0ff, #ff00ff);
+}
+
+.badge.quiz::before {
+  background: linear-gradient(to right, #FF9900, #FF00C8);
+}
+
+@media (max-width: 768px) {
+  .profile-page {
+    flex-direction: column;
+  }
+
+  .sidebar-container {
+    width: 100%;
+    height: auto;
+    padding: 1rem;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 1rem 0.5rem;
+  }
+
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: max-content;
+    height: auto;
+    gap: 0.5rem;
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .sidebar button {
+    font-size: 0.9rem;
+    padding: 0.3rem 0.8rem;
+    white-space: nowrap;
+  }
+
+  .sidebar .active {
+    width: auto;
+  }
+
+  .profile-content {
+    padding: 1rem;
+  }
+
+  .profile-card {
+    padding: 1.5rem;
+    gap: 2rem;
+    font-size: 1rem;
+  }
+
+  .profile-title {
+    font-size: 1.5rem;
+  }
+
+  .profile-info-section {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .profile-img {
+    width: 200px;
+    height: 250px;
+  }
+
+  .vertical-line {
+    display: none;
+  }
+
+  .profile-details {
+    align-items: center;
+    text-align: center;
+  }
+
+  .badges-box-inside {
+    padding: 0;
+    text-align: center;
+  }
+
+  .badge-list {
+    justify-content: center;
+  }
+}
