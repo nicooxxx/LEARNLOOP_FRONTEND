@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./QuizCreationPage.css";
+import { API_BASE_URL } from "../../apiBaseUrl";
 
 export default function QuizCreationPage() {
   const [title, setTitle] = useState("");
@@ -119,7 +120,7 @@ export default function QuizCreationPage() {
     };
 
     try {
-      const res = await fetch("/api/quiz", {
+      const res = await fetch(`${API_BASE_URL}/quiz`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

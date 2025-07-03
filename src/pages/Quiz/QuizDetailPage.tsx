@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./QuizPageRedesign.css";
+import { API_BASE_URL } from "../../apiBaseUrl";
 
 export default function QuizDetailPage() {
   const { id } = useParams();
@@ -23,7 +24,7 @@ export default function QuizDetailPage() {
     }
 
     const fetchQuiz = async () => {
-      const res = await fetch(`/api/quiz/${id}`, {
+      const res = await fetch(`${API_BASE_URL}/quiz/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -140,7 +141,7 @@ export default function QuizDetailPage() {
                   if (!confirmed) return;
 
                   try {
-                    const res = await fetch(`/api/quiz/${quiz._id}`, {
+                    const res = await fetch(`${API_BASE_URL}/quiz/${quiz._id}`, {
                       method: "DELETE",
                       headers: {
                         Authorization: `Bearer ${localStorage.getItem("token")}`,

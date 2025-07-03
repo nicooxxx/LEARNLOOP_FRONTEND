@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Layout from "../../components/Layout";
 import { Link } from "react-router-dom";
 import "./QuizOverviewPage.css";
+import { API_BASE_URL } from "../../apiBaseUrl";
 
 export default function QuizOverviewPage() {
   const [quizzes, setQuizzes] = useState<any[]>([]);
@@ -13,7 +14,7 @@ export default function QuizOverviewPage() {
   useEffect(() => {
     const fetchQuizzes = async () => {
       const token = localStorage.getItem("token");
-      const res = await fetch("/api/quiz/all", {
+      const res = await fetch(`${API_BASE_URL}/quiz/all`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!res.ok) return;
