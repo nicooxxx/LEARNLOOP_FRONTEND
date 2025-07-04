@@ -21,6 +21,8 @@ import KursEditPage from './pages/Kurs/KursEditPage';
 import ProfilePage from './pages/Profil/ProfilePage';
 import MeineQuizzePage from './pages/Profil/MeineQuizzePage';
 import MeineKursePage from "./pages/Profil/MeineKursePage";
+import DraftsPage from "./pages/Profil/DraftsPage";
+
 
 
 function App() {
@@ -38,6 +40,7 @@ function App() {
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/profile/quizzes" element={<MeineQuizzePage />} />
         <Route path="/profile/courses" element={<MeineKursePage />} />
+        <Route path="/profile/drafts" element={<DraftsPage />} />
         <Route path="/profile/settings" element={<PageSettings />} />
         {/* Quiz Routes */}
         <Route path="/quiz-overview" element={<QuizOverviewPage />} />
