@@ -1,0 +1,50 @@
+.course-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.course-item {
+  background: #0f1320;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.course-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid;
+  border-image: linear-gradient(45deg, #ff00c8, #00eaff) 1;
+  border-radius: 10px;
+  z-index: -1;
+}
+
+.course-info h3 {
+  font-family: "Orbitron", sans-serif;
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.course-btn {
+  background: linear-gradient(90deg, #ff00c8, #00eaff);
+  border: none;
+  color: white;
+  font-family: "Orbitron", sans-serif;
+  font-size: 1rem;
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+}
+
+.course-btn:hover {
+  opacity: 0.9;
+}

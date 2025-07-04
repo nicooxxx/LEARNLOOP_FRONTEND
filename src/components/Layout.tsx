@@ -157,7 +157,6 @@ export default function Layout({ children }: { children: ReactNode }) {
             <Link to="/home" className={`nav-item ${isActive("/home") ? "active" : ""}`} onClick={closeMenu}>Home</Link>
             <Link to="/kurse" className={`nav-item ${isActive("/kurse") ? "active" : ""}`} onClick={closeMenu}>Kurse</Link>
             <Link to="/quiz-overview" className={`nav-item ${isActive("/quiz-overview") ? "active" : ""}`} onClick={closeMenu}>Quiz</Link>
-            <Link to="/shop" className={`nav-item ${isActive("/shop") ? "active" : ""}`} onClick={closeMenu}>Shop</Link>
             <Link to="/upload" className={`nav-item ${isActive("/upload") ? "active" : ""}`} onClick={closeMenu}>Inhalt hochladen</Link>
           </nav>
           {menuOpen && location.pathname === "/profil" && (
@@ -165,7 +164,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               <Sidebar />
             </div>
           )}
-          <Link to="/profil" className="profile-icon-link">
+          <Link to="/profile" className="profile-icon-link">
             <img
               src={localStorage.getItem("profileImage") || "/default-avatar.png"}
               alt="Profil"
