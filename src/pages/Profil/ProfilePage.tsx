@@ -49,12 +49,9 @@ export default function ProfilePage() {
         <div className="sidebar-container">
             <div className="sidebar">
                 <button className="active">Profil</button>
-                <button>Verlauf</button>
                 <button>Meine Quizze</button>
                 <button>Meine Kurse</button>
                 <button>Entwürfe</button>
-                <button>Nachrichten</button>
-                <button>Einstellungen</button>
             </div>
             <div className="sidebar-border"></div>
         </div>
@@ -75,8 +72,6 @@ export default function ProfilePage() {
               <div className="profile-details">
                 <p className="profile-username">{user.name}</p>
                 <p><strong>Level:</strong> {user.xp}</p>
-                <p><strong>Kommentare:</strong> {user.comments ?? 0}</p>
-                <p><strong>Coins:</strong> {user.coins ?? 0}</p>
               </div>
             </div>
 
