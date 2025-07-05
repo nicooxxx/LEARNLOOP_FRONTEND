@@ -1,18 +1,19 @@
 import { useEffect, useState } from "react";
-import "./MeineQuizzePage.css";
+import { useNavigate } from "react-router-dom";
 import Layout from "../../components/Layout";
+import "./MeineQuizzePage.css";
 
 interface Quiz {
-  id: string;
+  _id: string;
   title: string;
-  description: string;
-  questionsCount: number;
-  isPublished: boolean;
+  questions: { questionText: string }[];
   createdAt: string;
+  participants?: number;
 }
 
 export default function MeineQuizzePage() {
   const [quizzes, setQuizzes] = useState<Quiz[]>([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchQuizzes = async () => {
@@ -20,7 +21,7 @@ export default function MeineQuizzePage() {
       if (!token) return;
 
       try {
-        const res = await fetch("/api/quiz/mine", {
+        const res = await fetch("/api/quiz/all", {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -28,7 +29,12 @@ export default function MeineQuizzePage() {
 
         if (res.ok) {
           const data = await res.json();
-          setQuizzes(data);
+          setQuizzes(
+            data.filter(
+              (quiz: any) =>
+                quiz.author === JSON.parse(atob(token.split(".")[1])).userId
+            )
+          );
         } else {
           console.error("Fehler beim Laden der Quizze");
         }
@@ -40,53 +46,79 @@ export default function MeineQuizzePage() {
     fetchQuizzes();
   }, []);
 
+  const formatDate = (dateStr: string) => {
+    const date = new Date(dateStr);
+    return isNaN(date.getTime())
+      ? "Unbekannt"
+      : date.toLocaleDateString("de-DE", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        });
+  };
+
   return (
     <Layout>
-      <div className="meine-quizze-page">
+      <div className="profile-page">
+        {/* Sidebar */}
         <div className="sidebar-container">
           <div className="sidebar">
-            <button onClick={() => (window.location.href = "/profile")}>
-              Profil
-            </button>
+            <button onClick={() => navigate("/profile")}>Profil</button>
+            <button onClick={() => navigate("/profile/drafts")}>Entwürfe</button>
             <button className="active">Meine Quizze</button>
-            <button onClick={() => (window.location.href = "/profile/courses")}>
-              Meine Kurse
-            </button>
-            <button onClick={() => (window.location.href = "/profile/drafts")}>
-              Entwürfe
-            </button>
+            <button onClick={() => navigate("/profile/courses")}>Meine Kurse</button>
           </div>
           <div className="sidebar-border"></div>
         </div>
 
-        <div className="quizze-content">
-          <h1 className="quizze-title">Deine Quizze</h1>
-          <div className="quizze-list">
-            {quizzes.length === 0 ? (
-              <p className="no-quiz-msg">Du hast noch keine Quizze erstellt.</p>
-            ) : (
-              quizzes.map((quiz) => (
-                <div className="quiz-card" key={quiz.id}>
-                  <div className="quiz-info">
-                    <h2>{quiz.title}</h2>
-                    <p>{quiz.description}</p>
-                    <p className="questions-count">
-                      {quiz.questionsCount} Fragen
-                    </p>
-                    <p>
-                      Veröffentlicht am:{" "}
-                      {new Date(quiz.createdAt).toLocaleDateString()}
-                    </p>
+        {/* Content */}
+        <div className="profile-content">
+          {/* 🆕 Äußere Box mit Gradient-Rahmen */}
+          <div className="profile-card scrollable-card quiz-card-outer-border">
+            <h1 className="profile-title">Deine Quizze</h1>
+
+            <div className="quiz-list">
+              {quizzes.length === 0 ? (
+                <p>Du hast noch keine Quizze erstellt.</p>
+              ) : (
+                quizzes.map((quiz) => (
+                  <div key={quiz._id} className="quiz-item-row">
+                    {/* Left: Quiz Card */}
+                    <div className="quiz-card-with-border">
+                      <div className="quiz-card-inner">
+                        <h3 className="quiz-title">{quiz.title}</h3>
+                        <p className="quiz-questions">
+                          {quiz.questions.length}{" "}
+                          {quiz.questions.length === 1 ? "Frage" : "Fragen"}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Middle: Meta Infos */}
+                    <div className="quiz-description">
+                      <p>
+                        <strong>Veröffentlicht am:</strong>{" "}
+                        {formatDate(quiz.createdAt)}
+                      </p>
+                      <p>
+                        <strong>Teilnehmer:</strong>{" "}
+                        {quiz.participants ?? "0"}
+                      </p>
+                    </div>
+
+                    {/* Right: Button */}
+                    <div className="quiz-action">
+                      <button
+                        onClick={() => navigate(`/quiz/${quiz._id}`)}
+                        className="quiz-btn"
+                      >
+                        Zum Quiz
+                      </button>
+                    </div>
                   </div>
-                  <button
-                    className="quiz-button"
-                    onClick={() => (window.location.href = `/quiz/${quiz.id}`)}
-                  >
-                    Zum Quiz
-                  </button>
-                </div>
-              ))
-            )}
+                ))
+              )}
+            </div>
           </div>
         </div>
       </div>
