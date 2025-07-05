@@ -113,7 +113,7 @@ export default function MeineKursePage() {
                     {/* Right: Button */}
                     <div className="course-action">
                       <button
-                        onClick={() => navigate(`/courses/${course._id}`)}
+                        onClick={() => navigate(`/kurs/${course._id}`)}
                         className="course-btn"
                       >
                         Zum Kurs
