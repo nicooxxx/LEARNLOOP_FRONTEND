@@ -3,7 +3,6 @@ import PageLogin from './pages/PageLogin';
 import PageRegister from './pages/PageRegister';
 import PageHome from './pages/PageHome';
 import PageDashboard from './pages/PageDashboard';
-import PageProfil from './pages/PageProfil';
 import PageSettings from './pages/PageSettings';
 import PageUpload from './pages/PageUpload';
 import TokenTestPage from './pages/Quiz/PageTestToken';
@@ -36,7 +35,6 @@ function App() {
         <Route path="/dashboard" element={<PageDashboard/>} />
         <Route path='/test' element={<TokenTestPage/>}/>
         <Route path="/upload" element={<PageUpload />} />
-        <Route path="/profil" element={<PageProfil />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/profile/quizzes" element={<MeineQuizzePage />} />
         <Route path="/profile/courses" element={<MeineKursePage />} />
