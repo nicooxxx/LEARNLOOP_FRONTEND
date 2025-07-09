@@ -8,11 +8,13 @@ import "./KursCreationPage.css";
 import Layout from "../../components/Layout";
 import MarkdownEditor from "../../components/MarkdownEditor";
 import FileGallery from "../../components/FileGallery";
+import CoverImageUploader from "../../components/CoverImageUploader";
 
 export default function LiveMarkdown() {
     const [markdownInput, setMarkdownInput] = useState<string>("");
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
+    const [coverImage, setCoverImage] = useState("")
     const [isPublished, setIsPublished] = useState(false);
     const navigate = useNavigate();
 
@@ -54,6 +56,7 @@ export default function LiveMarkdown() {
 
         const payload = {
             title,
+            coverImage,
             description,
             content: sanitizedHtml,
         };
@@ -149,6 +152,7 @@ export default function LiveMarkdown() {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                 />
+                <CoverImageUploader value={coverImage} onChange={setCoverImage} />
                 <textarea
                     placeholder="Beschreibung"
                     className="input-field-titel"
