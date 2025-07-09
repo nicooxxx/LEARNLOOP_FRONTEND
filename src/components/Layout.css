@@ -143,33 +143,37 @@
 }
 
 .menu-divider {
-  height: 1px;
+  height: 1px; /* wirklich nur 1px Höhe */
   width: 100%;
   background: linear-gradient(to right, #00e0ff, #ff00ff);
-  margin: 0.8rem 0;
-  opacity: 0.3;
+  background-size: cover; /* gesamte Fläche füllen */
+  margin: 0.5rem 0;
+  opacity: 0.8;
 }
 
 .mobile-sidebar-links {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
-.mobile-sidebar-links a {
+.mobile-sidebar-links .nav-item {
   display: block;
-  background: rgba(255, 255, 255, 0.05);
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  color: white;
+  color: var(--text-secondary);
   text-decoration: none;
+  font-size: 1.3rem;
   font-family: 'Orbitron', sans-serif;
-  font-weight: 500;
-  transition: background 0.2s ease;
+  margin: 0.4rem 0;
 }
 
-.mobile-sidebar-links a:hover {
-  background: rgba(255, 255, 255, 0.1);
+.mobile-sidebar-links .nav-item:hover {
+  color: var(--secondary);
+}
+
+.mobile-sidebar-links .nav-item.active {
+  color: var(--secondary);
+  font-weight: 500;
 }
 
 
@@ -216,15 +220,16 @@
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    padding: 2rem;
+    padding-top: 1rem;
     gap: 1.2rem;
+    margin-left: 1.5rem;
   }
 
   .mobile-menu-nav .profile-link {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    margin-top: 1rem;
+    margin: 0.4rem 0;
   }
 
   .main-footer {
@@ -241,22 +246,20 @@
   .mobile-sidebar-links {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  margin-top: 1.5rem;
+  gap: 1.8rem;
+  margin-top: 1rem;
 }
 
-.mobile-sidebar-links a {
-  background: rgba(255, 255, 255, 0.05);
-  padding: 0.6rem 1rem;
-  border-radius: 8px;
-  color: white;
+.mobile-sidebar-links .nav-item {
+  margin: 0;
+  color: var(--text-secondary);
   text-decoration: none;
+  font-size: 1.3rem;
   font-family: 'Orbitron', sans-serif;
-  font-weight: 500;
 }
 
-.mobile-sidebar-links a:hover {
-  background: rgba(255, 255, 255, 0.1);
+.mobile-sidebar-links .nav-item:hover {
+  color: var(--secondary);
 }
 
 }
@@ -267,6 +270,14 @@
   }
 
   .mobile-menu-overlay .profile-link {
+    display: none !important;
+  }
+
+  .mobile-sidebar-links {
+    display: none !important;
+  }
+
+   .menu-divider {
     display: none !important;
   }
 }
