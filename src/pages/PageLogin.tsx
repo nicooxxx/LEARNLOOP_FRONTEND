@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useDarkMode } from '../components/DarkModeContext';
 import { useTranslation } from 'react-i18next';
 import './PageLogin.css';
+import { API_BASE_URL } from '../apiBaseUrl';
 
 export default function PageLogin() {
   const [username, setUsername] = useState('');
@@ -20,7 +21,7 @@ export default function PageLogin() {
     setLoading(true);
 
     try {
-      const response = await fetch('/api/login', {
+      const response = await fetch(`${API_BASE_URL}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),

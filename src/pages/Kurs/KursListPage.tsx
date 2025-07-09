@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Layout from "../../components/Layout"; 
 import "./KursListPage.css";
+import { API_BASE_URL } from "../../apiBaseUrl";
 
 export default function KursListPage() {
   const [kurse, setKurse] = useState<any[]>([]);
@@ -15,7 +16,7 @@ export default function KursListPage() {
     const fetchCourses = async () => {
       const token = localStorage.getItem("token");
       try {
-        const res = await fetch("/api/course/all", {
+        const res = await fetch(`${API_BASE_URL}/course/all`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) throw new Error(`Status ${res.status}`);
