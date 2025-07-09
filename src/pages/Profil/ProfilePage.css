@@ -74,6 +74,10 @@
   font-weight: 800;
 }
 
+.desktop-only {
+  display: block;
+}
+
 /* === MAIN CONTENT === */
 .profile-content {
   flex-grow: 1;
@@ -211,9 +215,14 @@
   background: linear-gradient(to right, #FF9900, #FF00C8);
 }
 
+.desktop-only {
+  display: block;
+}
+
 @media (max-width: 768px) {
   .profile-page {
     flex-direction: column;
+    margin-top: 90px;
   }
 
   .sidebar-container {
@@ -250,23 +259,29 @@
   }
 
   .profile-card {
-    padding: 1.5rem;
-    gap: 2rem;
-    font-size: 1rem;
+    padding: 1rem; /* kleineres Padding */
+    gap: 1rem; /* weniger Abstand zwischen den Elementen */
+    font-size: 0.95rem; /* kleinere Schriftgröße */
+    align-items: center; /* Inhalte zentrieren */
+    width: 95%; /* nicht 100%, damit sie nicht an den Bildschirmrändern klebt */
+    margin: 0 auto; /* zentriert die Karte */
+    box-sizing: border-box; /* berücksichtigt Padding im width */
   }
 
   .profile-title {
-    font-size: 1.5rem;
+    font-size: 1.2rem;
+    text-align: center;
   }
 
   .profile-info-section {
     flex-direction: column;
     align-items: center;
+    gap: 1rem;
   }
 
   .profile-img {
-    width: 200px;
-    height: 250px;
+    width: 150px;
+    height: 180px;
   }
 
   .vertical-line {
@@ -285,5 +300,18 @@
 
   .badge-list {
     justify-content: center;
+  }
+
+  .badges-box-inside h3 {
+    font-size: 1rem;
+  }
+
+  .badge {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+  }
+
+  .desktop-only {
+    display: none;
   }
 }

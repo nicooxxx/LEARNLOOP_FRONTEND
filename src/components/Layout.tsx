@@ -103,6 +103,17 @@ export default function Layout({ children }: { children: ReactNode }) {
               className="profile-icon-image"
             />
           </Link>
+
+          {/* Trennlinie */}
+          <div className="menu-divider"></div>
+
+          {/* Sidebar-Links in Mobile-Menü */}
+          <div className="mobile-sidebar-links">
+            <Link to="/profile" onClick={closeMenu}>Profil</Link>
+            <Link to="/profile/drafts" onClick={closeMenu}>Entwürfe</Link>
+            <Link to="/profile/quizzes" onClick={closeMenu}>Meine Quizze</Link>
+            <Link to="/profile/kurs" onClick={closeMenu}>Meine Kurse</Link>
+          </div>
         </nav>
       </div>
 
