@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "../Quiz/QuizPage.css";
+import { API_BASE_URL } from "../../apiBaseUrl";
 
 export default function QuizReviewPage() {
   const { id } = useParams<{ id: string }>();
@@ -14,7 +15,7 @@ export default function QuizReviewPage() {
       const token = localStorage.getItem("token");
       if (!token || !id) return;
 
-      const res = await fetch(`/api/quiz/${id}/attempt`, {
+      const res = await fetch(`${API_BASE_URL}/quiz/${id}/attempt`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 

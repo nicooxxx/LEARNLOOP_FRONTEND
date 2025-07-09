@@ -21,7 +21,7 @@ export default function MeineKursePage() {
       if (!token) return;
 
       try {
-        const res = await fetch("/api/course/all", {
+        const res = await fetch("/api/course/mine", {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -29,14 +29,9 @@ export default function MeineKursePage() {
 
         if (res.ok) {
           const data = await res.json();
-          setCourses(
-            data.filter(
-              (course: any) =>
-                course.author === JSON.parse(atob(token.split(".")[1])).userId
-            )
-          );
+          setCourses(data); // direkt übernehmen, Backend liefert schon gefiltert
         } else {
-          console.error("Fehler beim Laden der Kurse");
+          console.error("Fehler beim Laden der veröffentlichten eigenen Kurse");
         }
       } catch (error) {
         console.error("Netzwerkfehler:", error);
@@ -64,12 +59,8 @@ export default function MeineKursePage() {
         <div className="sidebar-container">
           <div className="sidebar">
             <button onClick={() => navigate("/profile")}>Profil</button>
-            <button onClick={() => navigate("/profile/drafts")}>
-              Entwürfe
-            </button>
-            <button onClick={() => navigate("/profile/quizzes")}>
-              Meine Quizze
-            </button>
+            <button onClick={() => navigate("/profile/drafts")}>Entwürfe</button>
+            <button onClick={() => navigate("/profile/quizzes")}>Meine Quizze</button>
             <button className="active">Meine Kurse</button>
           </div>
           <div className="sidebar-border"></div>
@@ -78,11 +69,11 @@ export default function MeineKursePage() {
         {/* Content */}
         <div className="profile-content">
           <div className="profile-card scrollable-card">
-            <h1 className="profile-title">Deine Kurse</h1>
+            <h1 className="profile-title">Deine veröffentlichten Kurse</h1>
 
             <div className="course-list">
               {courses.length === 0 ? (
-                <p>Du hast noch keine Kurse erstellt.</p>
+                <p>Du hast noch keine veröffentlichten Kurse.</p>
               ) : (
                 courses.map((course) => (
                   <div key={course._id} className="course-item-row">
@@ -91,7 +82,7 @@ export default function MeineKursePage() {
                       <div className="course-card-inner">
                         <img
                           src={course.image || "/default-course-cover.png"}
-                          alt="" /* Alt leer lassen, damit kein Text im Bild erscheint */
+                          alt="" /* Alt leer lassen */
                           className="course-cover-image"
                         />
                         <h3 className="course-title">{course.title}</h3>
