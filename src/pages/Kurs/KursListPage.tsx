@@ -113,20 +113,14 @@ export default function KursListPage() {
             {filteredKurse.map((kurs) => (
               <div key={kurs._id} className="kurs-tile-wrapper">
                 <Link to={`/kurs/${kurs._id}`} className="kurs-tile">
-                  {(kurs.coverImage || kurs.media?._id) ? (
-                    <MediaRenderer
-                      coverImage={kurs.coverImage}
-                      coverFilename={kurs.coverFilename}
-                      media={kurs.media}
-                      imageClassName="kurs-cover-image"
-                      imageStyle={{ maxWidth: 200, borderRadius: 4 }}
-                      videoClassName="kurs-preview-video"
-                    />
-                  ) : (
-                    <div className="kurs-icon" style={{ fontSize: 48 }}>
-                      📘
-                    </div>
-                  )}
+                  <MediaRenderer
+                    coverImage={kurs.coverImage}
+                    coverFilename={kurs.coverFilename}
+                    media={kurs.media}
+                    imageClassName="kurs-cover-image"
+                    imageStyle={{ maxWidth: 200, borderRadius: 4 }}
+                    videoClassName="kurs-preview-video"
+                  />
                   <div className="kurs-title">{kurs.title}</div>
                 </Link>
               </div>

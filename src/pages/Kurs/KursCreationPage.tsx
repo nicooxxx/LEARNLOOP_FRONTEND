@@ -145,13 +145,6 @@ export default function LiveMarkdown() {
         <Layout>
             <h2>Kurs erstellen</h2>
             <form className="cours-form" onSubmit={handleSubmit}>
-                <input
-                    type="text"
-                    placeholder="Titel"
-                    className="input-field-titel"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                />
                 <CoverImageUploader value={coverImage} onChange={setCoverImage} />
                 <textarea
                     placeholder="Beschreibung"
@@ -160,6 +153,14 @@ export default function LiveMarkdown() {
                     onChange={(e) => setDescription(e.target.value)}
                     rows={4}
                 />
+                <input
+                    type="text"
+                    placeholder="Titel"
+                    className="input-field-titel"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                />
+    
                 <FileGallery
                     onInsertMarkdown={(snippet) => {
                         setMarkdownInput((prev) => prev + "\n" + snippet);

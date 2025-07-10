@@ -50,9 +50,9 @@ return(<div className="editor-preview-grid">
         <div className="box-header">
             EDITOR x MARKDOWN
             <VisibilityIcon />
-            <>
+            {/* <>
                 <button onClick={makeBold}>Fett</button>
-            </>
+            </> */}
             <div className="help-container">
                 <button
                     type="button"

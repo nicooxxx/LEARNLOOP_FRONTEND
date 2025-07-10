@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./QuizCreationPage.css";
+import CoverImageUploader from "../../components/CoverImageUploader";
 
 export default function QuizCreationPage() {
   const [title, setTitle] = useState("");
@@ -12,22 +13,24 @@ export default function QuizCreationPage() {
   // Für Automatische Kurs Id, statt setLinkedCourseId --> ersetzt durch linkedCourseId
   const [searchParams] = useSearchParams();
   const linkedCourseId = searchParams.get("courseId");
+  const [coverImage,setCoverImage] = useState("");
   const navigate = useNavigate();
 
   useEffect(() => {
     const saved = localStorage.getItem("quizDraft");
     if (saved) {
-      const { title, description, linkedCourseId, questions } = JSON.parse(saved);
+      const { title, description, linkedCourseId, questions, coverImage } = JSON.parse(saved);
       setTitle(title || "");
       setDescription(description || "");
       linkedCourseId;
       setQuestions(questions || []);
+      setCoverImage(coverImage || "")
     }
 
     const saveDraft = () => {
       localStorage.setItem(
         "quizDraft",
-        JSON.stringify({ title, description, linkedCourseId, questions })
+        JSON.stringify({ title, description, linkedCourseId, questions, coverImage })
       );
     };
 
@@ -116,6 +119,7 @@ export default function QuizCreationPage() {
       description,
       ...(linkedCourseId ? { linkedCourseId } : {}),
       questions: transformedQuestions,
+      coverImage,
     };
 
     try {
@@ -150,6 +154,7 @@ export default function QuizCreationPage() {
   <p>Verknüpft mit Kurs: <strong>{linkedCourseId}</strong></p>
 )}
         <form onSubmit={handleSubmit} className="quiz-form">
+          <CoverImageUploader value={coverImage} onChange={setCoverImage} />
           <input
             className="input-title"
             placeholder="Titel"
@@ -187,6 +192,14 @@ export default function QuizCreationPage() {
                 value={frage.questionText}
                 onChange={(e) => updateQuestion(qIndex, "questionText", e.target.value)}
               />
+              <CoverImageUploader value={coverImage} onChange={setCoverImage} />
+          <input
+            className="input-title"
+            placeholder="Titel"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            required
+          />
               <input
                 className="explanation-input"
                 placeholder="Erklärung (optional)"
