@@ -127,7 +127,7 @@ export default function DraftsPage() {
                     <div className="draft-action">
                       <button
                         onClick={() => navigate(`/quiz/${quiz._id}/edit`)}
-                        className="draft-btn"
+                        className="draft-btn quiz-btn"
                       >
                         Zum Quiz
                       </button>
@@ -150,7 +150,7 @@ export default function DraftsPage() {
                     </div>
 
                     {/* Right: Button */}
-                    <div className="draft-action">
+                    <div className="draft-action-course">
                       <button
                         onClick={() => navigate(`/course/${course._id}/edit`)}
                         className="draft-btn course-btn"

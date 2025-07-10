@@ -112,7 +112,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             <Link to="/profile" className="nav-item" onClick={closeMenu}>Profil</Link>
             <Link to="/profile/drafts" className="nav-item" onClick={closeMenu}>Entwürfe</Link>
             <Link to="/profile/quizzes" className="nav-item" onClick={closeMenu}>Meine Quizze</Link>
-            <Link to="/profile/kurs" className="nav-item" onClick={closeMenu}>Meine Kurse</Link>
+            <Link to="/profile/courses" className="nav-item" onClick={closeMenu}>Meine Kurse</Link>
           </div>
         </nav>
       </div>
