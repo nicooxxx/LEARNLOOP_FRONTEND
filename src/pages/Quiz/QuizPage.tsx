@@ -74,7 +74,7 @@ export default function QuizPage() {
     });
 
     try {
-      const res = await fetch(`/api/quiz/${id}/attempt`, {
+      const res = await fetch(`${API_BASE_URL}/quiz/${id}/attempt`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,

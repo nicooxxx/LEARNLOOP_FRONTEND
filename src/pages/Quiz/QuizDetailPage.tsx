@@ -141,7 +141,7 @@ export default function QuizDetailPage() {
                   if (!confirmed) return;
 
                   try {
-                    const res = await fetch(`/api/quiz/${quiz._id}`, {
+                    const res = await fetch(`${API_BASE_URL}/quiz/${quiz._id}`, {
                       method: "DELETE",
                       headers: {
                         Authorization: `Bearer ${localStorage.getItem("token")}`,

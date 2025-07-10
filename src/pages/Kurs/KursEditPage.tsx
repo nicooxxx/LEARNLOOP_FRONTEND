@@ -66,7 +66,7 @@ export default function KursEditPage() {
         tags: tags.split(",").map((t) => t.trim()).filter((t) => t.length > 0),
       };
 
-      const res = await fetch(`/api/course/${id}`, {
+      const res = await fetch(`${API_BASE_URL}/course/${id}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
