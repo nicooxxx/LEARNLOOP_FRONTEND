@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./DraftsPage.css";
+import { API_BASE_URL } from "../../apiBaseUrl";
 
 interface QuizDraft {
   _id: string;
@@ -30,7 +31,7 @@ export default function DraftsPage() {
       if (!token) return;
 
       try {
-        const quizRes = await fetch("/api/quiz/drafts", {
+        const quizRes = await fetch(`${API_BASE_URL}/quiz/drafts`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (quizRes.ok) {

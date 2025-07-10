@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./MeineQuizzePage.css";
+import { API_BASE_URL } from "../../apiBaseUrl";
 
 interface Quiz {
   _id: string;
@@ -21,7 +22,7 @@ export default function MeineQuizzePage() {
       if (!token) return;
 
       try {
-        const res = await fetch("/api/quiz/all", {
+        const res = await fetch(`${API_BASE_URL}/quiz/all`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

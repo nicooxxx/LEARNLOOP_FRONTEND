@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./MeineKursePage.css";
+import { API_BASE_URL } from "../../apiBaseUrl";
 
 interface Course {
   _id: string;
@@ -21,7 +22,7 @@ export default function MeineKursePage() {
       if (!token) return;
 
       try {
-        const res = await fetch("/api/course/mine", {
+        const res = await fetch(`${API_BASE_URL}/course/mine`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
