@@ -113,17 +113,34 @@ html, body {
   gap: 1rem;
 }
 
-.quiz-draft-card-with-border, .course-draft-card-with-border {
+.quiz-draft-card-with-border {
   background: linear-gradient(45deg, #ff00c8, #ff9900);
   border-radius: 12px;
   padding: 2px;
 }
 
-.quiz-draft-card-inner, .course-draft-card-inner {
+.course-draft-card-with-border {
+  background: linear-gradient(to bottom, #00e0ff, #ff00c8);
+  border-radius: 12px;
+  height: 100hv;
+  padding: 2px;
+}
+
+.quiz-draft-card-inner {
   background-color: #10172b;
   border-radius: 10px;
   padding: 1rem;
   width: 220px;
+  text-align: center;
+  color: white;
+}
+
+.course-draft-card-inner {
+  background-color: #10172b;
+  border-radius: 10px;
+  padding: 1rem;
+  width: 220px;
+  height: 165px;
   text-align: center;
   color: white;
 }
