@@ -125,7 +125,7 @@ export default function QuizEditPage() {
       }
     });
 
-    const res = await fetch(`/api/quiz/${id}`, {
+    const res = await fetch(`${API_BASE_URL}/quiz/${id}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",

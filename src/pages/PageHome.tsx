@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import "./PageHome.css";
 import { useTranslation } from "react-i18next";
 import Layout from "../components/Layout";
-import { API_BASE_URL } from '../apiBaseUrl';
+import { API_BASE_URL } from "../apiBaseUrl";
 
 export default function PageHome() {
   const { t } = useTranslation("home");

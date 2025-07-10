@@ -115,7 +115,7 @@ export default function KursDetailPage() {
 
                     try {
                       const token = localStorage.getItem("token");
-                      const res = await fetch(`/api/course/${kurs._id}`, {
+                      const res = await fetch(`${API_BASE_URL}/course/${kurs._id}`, {
                         method: "DELETE",
                         headers: {
                           Authorization: `Bearer ${token}`,
