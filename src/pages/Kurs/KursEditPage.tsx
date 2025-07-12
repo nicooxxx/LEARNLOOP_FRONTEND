@@ -95,27 +95,23 @@ export default function KursEditPage() {
       <div className="kurs-edit-wrapper">
         <h1>Kurs bearbeiten</h1>
         <form onSubmit={handleSubmit} className="kurs-edit-form">
-          <label>
-            Titel:
             <input
               type="text"
+               placeholder="Titel"
+               className="input-field-titel"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               required
             />
-          </label>
 
-          <label>
-            Kurzbeschreibung:
             <textarea
+              placeholder="Beschreibung"
+              className="input-field-titel"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              rows={3}
+              rows={4}
             />
-          </label>
 
-          <label>
-            Inhalt (Markdown):
             <FileGallery
                     onInsertMarkdown={(snippet) => {
                         setContent((prev) => prev + "\n" + snippet);
@@ -147,18 +143,9 @@ export default function KursEditPage() {
                 dangerouslySetInnerHTML={{ __html: renderedHtml }}
               />
             </div> */}
-          </label>
 
-          <label>
-            Tags (Komma-getrennt):
-            <input
-              type="text"
-              value={tags}
-              onChange={(e) => setTags(e.target.value)}
-            />
-          </label>
 
-          <button type="submit" disabled={saving}>
+          <button type="submit" disabled={saving} className="file-upload-label send-button">
             {saving ? "Speichert…" : "Speichern"}
           </button>
         </form>

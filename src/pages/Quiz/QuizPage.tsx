@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./QuizPage.css";
+import MediaRenderer from "../../components/MediaRenderer";
 
 export default function QuizPage() {
   const { id } = useParams<{ id: string }>();
@@ -107,20 +108,32 @@ export default function QuizPage() {
             <div className="quiz-left">
               <h2 className="quiz-title">{quiz.title}</h2>
 
-              {quiz.content && (
-                <div className="quiz-media">
-                  {quiz.content.endsWith(".mp4") ? (
-                    <video controls width="100%">
-                      <source src={quiz.content} type="video/mp4" />
-                      Dein Browser unterstützt kein Video-Tag.
-                    </video>
-                  ) : (
-                    <img src={quiz.content} alt="Quiz-Inhalt" className="quiz-image" />
-                  )}
-                </div>
-              )}
-
+              {/* {quiz.questionImage && (
+                <div>{quiz.questionImage}</div>
+                // <div className="quiz-media">
+                //   {quiz.content.endsWith(".mp4") ? (
+                //     <video controls width="100%">
+                //       <source src={quiz.content} type="video/mp4" />
+                //       Dein Browser unterstützt kein Video-Tag.
+                //     </video>
+                //   ) : (
+                //     <img src={quiz.content} alt="Quiz-Inhalt" className="quiz-image" />
+                //   )}
+                // </div>
+              )} */}
+              
               <h3 className="question-text">{frage.questionText}</h3>
+
+              <div className="quiz-media">
+                <MediaRenderer
+                    coverImage={frage.questionImage}
+                    coverFilename={frage.coverFilename}
+                    media={frage.media}
+                    imageClassName="quiz-media"
+                    imageStyle={{ maxWidth: 400, borderRadius: 4 }}
+                    videoClassName="quiz-media"
+                />
+              </div>
 
               {frage.type === "text" ? (
                 <div className="text-answer-box">

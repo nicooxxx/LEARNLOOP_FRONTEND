@@ -46,11 +46,12 @@ export default function QuizCreationPage() {
         questionText: "",
         explanation: "",
         answers: [{ text: "", isCorrect: false }],
+        questionImage: "",
       },
     ]);
   };
 
-  const updateQuestion = (index: number, key: string, value: string) => {
+  const updateQuestion = (index: number, key: string, value: any) => {
     const updated = [...questions];
     updated[index][key] = value;
     setQuestions(updated);
@@ -96,22 +97,27 @@ export default function QuizCreationPage() {
     const token = localStorage.getItem("token");
 
     const transformedQuestions = questions.map((frage) => {
-      if (frage.type === "text") {
-        return {
-          questionText: frage.questionText,
-          explanation: frage.explanation,
-          type: "text",
-          correctTextAnswer: frage.answers[0]?.text || "",
-          answers: [],
-        };
-      } else {
-        return {
-          questionText: frage.questionText,
-          explanation: frage.explanation,
-          type: "multiple",
-          answers: frage.answers,
-        };
-      }
+      // Basis-Objekt, das in beiden Fällen gleich ist:
+  const base = {
+    questionText: frage.questionText,
+    explanation: frage.explanation,
+    questionImage: frage.questionImage,     // Immer mitgeben!
+  };
+
+  if (frage.type === "text") {
+    return {
+      ...base,
+      type: "text",
+      correctTextAnswer: frage.answers[0]?.text || "",
+      answers: [],                            // Leeres Array statt answers
+    };
+  } else {
+    return {
+      ...base,
+      type: "multiple",
+      answers: frage.answers,                 // answers umbenannt nach options
+    };
+  }
     });
 
     const payload = {
@@ -192,7 +198,7 @@ export default function QuizCreationPage() {
                 value={frage.questionText}
                 onChange={(e) => updateQuestion(qIndex, "questionText", e.target.value)}
               />
-              <CoverImageUploader value={coverImage} onChange={setCoverImage} />
+              <CoverImageUploader value={questions[qIndex].questionImage} onChange={(url) => updateQuestion(qIndex, "questionImage", url)} />
           <input
             className="input-title"
             placeholder="Titel"

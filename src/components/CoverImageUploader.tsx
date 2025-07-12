@@ -98,7 +98,7 @@ export default function CoverImageUploader({
 	const isVideo =
   displayMime.startsWith("video/") ||
   /\.mp4$/i.test(displayUrl) ||
-  /\.mp4$/i.test(displayName);
+  /\.mp4$/i.test(previewName);
 
   console.log(
 	"Mime: " + displayMime,
@@ -106,7 +106,7 @@ export default function CoverImageUploader({
 	"Preview: " + previewUrl, 
 	"Server: " + serverUrl,
 	"PreviewMime: " + previewMime,
-	"displayName: " + displayName,previewName,
+	"displayName: " + displayName, "displayName: " + previewName,
 	)
 
     return (

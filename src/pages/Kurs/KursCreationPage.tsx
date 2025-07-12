@@ -143,16 +143,11 @@ export default function LiveMarkdown() {
 
     return (
         <Layout>
+            <div className="kurs-edit-wrapper">
             <h2>Kurs erstellen</h2>
-            <form className="cours-form" onSubmit={handleSubmit}>
+            <form className="kurs-edit-form" onSubmit={handleSubmit}>
                 <CoverImageUploader value={coverImage} onChange={setCoverImage} />
-                <textarea
-                    placeholder="Beschreibung"
-                    className="input-field-titel"
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    rows={4}
-                />
+                
                 <input
                     type="text"
                     placeholder="Titel"
@@ -160,6 +155,14 @@ export default function LiveMarkdown() {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                 />
+                <textarea
+                    placeholder="Beschreibung"
+                    className="input-field-titel"
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    rows={4}
+                />
+                
     
                 <FileGallery
                     onInsertMarkdown={(snippet) => {
@@ -175,22 +178,21 @@ export default function LiveMarkdown() {
                     <button
                         type="button"
                         onClick={() => handleSave(false)}
-                        className="file-upload-label draft-button"
+                        className="file-upload-label send-button"
                     >
                         Entwurf speichern
                     </button>
                     <button
                         type="button"
                         onClick={() => handleSave(true)}
-                        className="file-upload-label publish-button"
+                        className="file-upload-label send-button"
                     >
                         Veröffentlichen
                     </button>
                 </div>
-                <button type="submit" className="file-upload-label send-button">
-                    Send
-                </button>
+
             </form>
+            </div>
         </Layout>
     );
 }
