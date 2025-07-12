@@ -16,6 +16,29 @@
   box-sizing: border-box;
 }
 
+.quiz-scrollable-card {
+  overflow-y: auto;
+  max-height: 70vh;
+}
+
+.quiz-scrollable-card::-webkit-scrollbar {
+  width: 10px;
+}
+
+.quiz-scrollable-card::-webkit-scrollbar-track {
+  background: #0b0f1a;
+  border-radius: 10px;
+}
+
+.quiz-scrollable-card::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #ff00c8, #ff9900);
+  border-radius: 10px;
+}
+
+.quiz-scrollable-card::-webkit-scrollbar-thumb:hover {
+  filter: brightness(1.2);
+}
+
 .quiz-list {
   display: flex;
   flex-direction: column;

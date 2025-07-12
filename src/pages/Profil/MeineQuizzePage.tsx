@@ -10,6 +10,7 @@ interface Quiz {
   questions: { questionText: string }[];
   createdAt: string;
   participants?: number;
+  isPublished?: boolean;
 }
 
 export default function MeineQuizzePage() {
@@ -30,12 +31,15 @@ export default function MeineQuizzePage() {
 
         if (res.ok) {
           const data = await res.json();
-          setQuizzes(
-            data.filter(
-              (quiz: any) =>
-                quiz.author === JSON.parse(atob(token.split(".")[1])).userId
-            )
+          const userId = JSON.parse(atob(token.split(".")[1])).userId;
+
+          // Nur eigene UND veröffentlichte Quizze filtern
+          const publishedQuizzes = data.filter(
+            (quiz: any) =>
+              quiz.author === userId && quiz.isPublished === true
           );
+
+          setQuizzes(publishedQuizzes);
         } else {
           console.error("Fehler beim Laden der Quizze");
         }
@@ -75,12 +79,12 @@ export default function MeineQuizzePage() {
         {/* Content */}
         <div className="profile-content">
           {/* 🆕 Äußere Box mit Gradient-Rahmen */}
-          <div className="profile-card scrollable-card quiz-card-outer-border">
+          <div className="profile-card quiz-scrollable-card quiz-card-outer-border">
             <h1 className="profile-title">Deine Quizze</h1>
 
             <div className="quiz-list">
               {quizzes.length === 0 ? (
-                <p>Du hast noch keine Quizze erstellt.</p>
+                <p>Du hast noch keine veröffentlichten Quizze erstellt.</p>
               ) : (
                 quizzes.map((quiz) => (
                   <div key={quiz._id} className="quiz-item-row">

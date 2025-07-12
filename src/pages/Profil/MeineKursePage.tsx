@@ -69,7 +69,7 @@ export default function MeineKursePage() {
 
         {/* Content */}
         <div className="profile-content">
-          <div className="profile-card scrollable-card">
+          <div className="profile-card course-scrollable-card">
             <h1 className="profile-title">Deine veröffentlichten Kurse</h1>
 
             <div className="course-list">
