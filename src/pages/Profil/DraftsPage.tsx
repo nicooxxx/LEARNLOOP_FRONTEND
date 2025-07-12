@@ -39,7 +39,7 @@ export default function DraftsPage() {
           setQuizDrafts(quizzes);
         }
 
-        const courseRes = await fetch("/api/course/drafts", {
+        const courseRes = await fetch(`${API_BASE_URL}/course/drafts`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (courseRes.ok) {
