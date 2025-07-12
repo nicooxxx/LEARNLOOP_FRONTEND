@@ -39,7 +39,7 @@ export default function DraftsPage() {
           setQuizDrafts(quizzes);
         }
 
-        const courseRes = await fetch("/api/course/drafts", {
+        const courseRes = await fetch(`${API_BASE_URL}/course/drafts`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (courseRes.ok) {
@@ -152,7 +152,7 @@ export default function DraftsPage() {
                     {/* Right: Button */}
                     <div className="draft-action-course">
                       <button
-                        onClick={() => navigate(`/course/${course._id}/edit`)}
+                        onClick={() => navigate(`/kurs/edit/${course._id}`)}
                         className="draft-btn course-btn"
                       >
                         Zum Kurs
