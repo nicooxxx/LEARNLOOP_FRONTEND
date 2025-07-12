@@ -9,15 +9,17 @@ import Layout from "../../components/Layout";
 import MarkdownEditor from "../../components/MarkdownEditor";
 import FileGallery from "../../components/FileGallery";
 import CoverImageUploader from "../../components/CoverImageUploader";
+import { API_BASE_URL } from "../../apiBaseUrl";
 
 export default function LiveMarkdown() {
+    const [activeTab, setActiveTab] = useState(0); // 0 = Deatils, 1 = Editor
     const [markdownInput, setMarkdownInput] = useState<string>("");
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
-    const [coverImage, setCoverImage] = useState("")
+    const [coverImage, setCoverImage] = useState("");
     const [isPublished, setIsPublished] = useState(false);
+    const [tags, setTags] = useState<string[]>([]);
     const navigate = useNavigate();
-
 
     useEffect(() => {
         const saveDraftBeforeUnload = (e: BeforeUnloadEvent) => {
@@ -64,7 +66,7 @@ export default function LiveMarkdown() {
         try {
             console.log("Daten die gesendet werden:", payload);
 
-            const response = await fetch("api/course", {
+            const response = await fetch(`${API_BASE_URL}/course`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -107,7 +109,7 @@ export default function LiveMarkdown() {
 
         try {
             console.log("Payload wird gesendet:", payload);
-            const response = await fetch("api/course", {
+            const response = await fetch(`${API_BASE_URL}/course`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -144,54 +146,79 @@ export default function LiveMarkdown() {
     return (
         <Layout>
             <div className="kurs-edit-wrapper">
-            <h2>Kurs erstellen</h2>
-            <form className="kurs-edit-form" onSubmit={handleSubmit}>
-                <CoverImageUploader value={coverImage} onChange={setCoverImage} />
-                
-                <input
-                    type="text"
-                    placeholder="Titel"
-                    className="input-field-titel"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                />
-                <textarea
-                    placeholder="Beschreibung"
-                    className="input-field-titel"
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    rows={4}
-                />
-                
-    
-                <FileGallery
-                    onInsertMarkdown={(snippet) => {
-                        setMarkdownInput((prev) => prev + "\n" + snippet);
-                    }}
-                />
-                <MarkdownEditor
-                    markdownInput={markdownInput}
-                    setMarkdownInput={setMarkdownInput}
-                />
-
-                <div className="button-group">
+                <h2>Kurs erstellen</h2>
+                {/* Tabs */}
+                <div className="tab-header">
                     <button
-                        type="button"
-                        onClick={() => handleSave(false)}
-                        className="file-upload-label send-button"
+                        className={activeTab === 0 ? "tab-active" : ""}
+                        onClick={() => setActiveTab(0)}
                     >
-                        Entwurf speichern
+                        Details
                     </button>
                     <button
-                        type="button"
-                        onClick={() => handleSave(true)}
-                        className="file-upload-label send-button"
+                        className={activeTab === 1 ? "tab-active" : ""}
+                        onClick={() => setActiveTab(1)}
                     >
-                        Veröffentlichen
+                        Zum Editor
                     </button>
                 </div>
+                <form className="kurs-edit-form" onSubmit={handleSubmit}>
+                    {activeTab === 0 && (
+                        <div>
+                            <CoverImageUploader
+                                value={coverImage}
+                                onChange={setCoverImage}
+                            />
 
-            </form>
+                            <input
+                                type="text"
+                                placeholder="Titel"
+                                className="input-field-titel"
+                                value={title}
+                                onChange={(e) => setTitle(e.target.value)}
+                            />
+                            <textarea
+                                placeholder="Beschreibung"
+                                className="input-field-titel"
+                                value={description}
+                                onChange={(e) => setDescription(e.target.value)}
+                                rows={4}
+                            />
+                        </div>
+                    )}
+
+                    {activeTab === 1 && (
+                        <div>
+                            <FileGallery
+                                onInsertMarkdown={(snippet) => {
+                                    setMarkdownInput(
+                                        (prev) => prev + "\n" + snippet
+                                    );
+                                }}
+                            />
+                            <MarkdownEditor
+                                markdownInput={markdownInput}
+                                setMarkdownInput={setMarkdownInput}
+                            />
+                        </div>
+                    )}
+                    <div className="button-group">
+                        <button
+                            type="button"
+                            onClick={() => handleSave(false)}
+                            className="file-upload-label send-button"
+                        >
+                            Entwurf speichern
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => handleSave(true)}
+                            className="file-upload-label send-button"
+                        >
+                            Veröffentlichen
+                        </button>
+                    </div>
+                </form>
             </div>
         </Layout>
     );
