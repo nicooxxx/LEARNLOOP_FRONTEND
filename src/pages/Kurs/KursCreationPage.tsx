@@ -24,8 +24,7 @@ export default function LiveMarkdown() {
     useEffect(() => {
         const saveDraftBeforeUnload = (e: BeforeUnloadEvent) => {
             // Hier nur asynchronen Upload triggern, falls nötig
-            // Vorsicht: Fetch/async in beforeunload hat Einschränkungen
-            // Am besten localStorage als Backup nutzen und beim Laden ggf. sync mit Server
+            
 
             localStorage.setItem(
                 "kurs-entwurf",
@@ -36,7 +35,7 @@ export default function LiveMarkdown() {
                 })
             );
 
-            // Falls du unbedingt serverseitig speichern willst:
+            // Falls serverseitig speichern:
             // e.preventDefault();
             // handleSave(false);
             // e.returnValue = "";
@@ -46,7 +45,7 @@ export default function LiveMarkdown() {
         return () => {
             window.removeEventListener("beforeunload", saveDraftBeforeUnload);
         };
-    }, [title, description, markdownInput]);
+    }, [title, description, markdownInput, coverImage]);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -105,6 +104,7 @@ export default function LiveMarkdown() {
             description,
             content: sanitizedHtml,
             isPublished: published,
+            coverImage,
         };
 
         try {
