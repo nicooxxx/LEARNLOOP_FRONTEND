@@ -21,7 +21,10 @@ export default function KursListPage() {
         });
         if (!res.ok) throw new Error(`Status ${res.status}`);
         const data = await res.json();
-        setKurse(data);
+
+        // Nur veröffentlichte Kurse setzen
+        const publishedCourses = data.filter((kurs: any) => kurs.isPublished === true);
+        setKurse(publishedCourses);
       } catch (err) {
         console.error("Fehler beim Laden der Kurse:", err);
         setError("Kurse konnten nicht geladen werden.");
