@@ -4,6 +4,7 @@ import { useDarkMode } from '../components/DarkModeContext';
 import { useTranslation } from 'react-i18next';
 import './PageRegister.css';
 import './PageLogin.css';
+import { API_BASE_URL } from '../apiBaseUrl';
 
 export default function PageRegister() {
   const [name, setName] = useState('');
@@ -38,7 +39,7 @@ export default function PageRegister() {
     setError('');
     setSuccessMessage('');
     try {
-      const res = await fetch(`http://localhost:5000/api/register`, {
+      const res = await fetch(`${API_BASE_URL}/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, password }),
