@@ -1,0 +1,123 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import Layout from "../../components/Layout";
+import "./MeineKursePage.css";
+import { API_BASE_URL } from "../../apiBaseUrl";
+
+interface Course {
+  _id: string;
+  title: string;
+  image?: string;
+  createdAt: string;
+  participants?: number;
+}
+
+export default function MeineKursePage() {
+  const [courses, setCourses] = useState<Course[]>([]);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchCourses = async () => {
+      const token = localStorage.getItem("token");
+      if (!token) return;
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/course/mine`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          setCourses(data); // direkt übernehmen, Backend liefert schon gefiltert
+        } else {
+          console.error("Fehler beim Laden der veröffentlichten eigenen Kurse");
+        }
+      } catch (error) {
+        console.error("Netzwerkfehler:", error);
+      }
+    };
+
+    fetchCourses();
+  }, []);
+
+  const formatDate = (dateStr: string) => {
+    const date = new Date(dateStr);
+    return isNaN(date.getTime())
+      ? "Unbekannt"
+      : date.toLocaleDateString("de-DE", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        });
+  };
+
+  return (
+    <Layout>
+      <div className="profile-page">
+        {/* Sidebar */}
+        <div className="sidebar-container">
+          <div className="sidebar">
+            <button onClick={() => navigate("/profile")}>Profil</button>
+            <button onClick={() => navigate("/profile/drafts")}>Entwürfe</button>
+            <button onClick={() => navigate("/profile/quizzes")}>Meine Quizze</button>
+            <button className="active">Meine Kurse</button>
+          </div>
+          <div className="sidebar-border"></div>
+        </div>
+
+        {/* Content */}
+        <div className="profile-content">
+          <div className="profile-card course-scrollable-card">
+            <h1 className="profile-title">Deine veröffentlichten Kurse</h1>
+
+            <div className="course-list">
+              {courses.length === 0 ? (
+                <p>Du hast noch keine veröffentlichten Kurse.</p>
+              ) : (
+                courses.map((course) => (
+                  <div key={course._id} className="course-item-row">
+                    {/* Left: Course Cover */}
+                    <div className="course-card-with-border">
+                      <div className="course-card-inner">
+                        <img
+                          src={course.image || "/default-course-cover.png"}
+                          alt="" /* Alt leer lassen */
+                          className="course-cover-image"
+                        />
+                        <h3 className="course-title">{course.title}</h3>
+                      </div>
+                    </div>
+
+                    {/* Middle: Meta Infos */}
+                    <div className="course-description">
+                      <p>
+                        <strong>Veröffentlicht am:</strong>{" "}
+                        {formatDate(course.createdAt)}
+                      </p>
+                      <p>
+                        <strong>Teilnehmer:</strong>{" "}
+                        {course.participants ?? "0"}
+                      </p>
+                    </div>
+
+                    {/* Right: Button */}
+                    <div className="course-action">
+                      <button
+                        onClick={() => navigate(`/kurs/${course._id}`)}
+                        className="course-btn"
+                      >
+                        Zum Kurs
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </Layout>
+  );
+}
