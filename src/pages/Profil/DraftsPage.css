@@ -189,6 +189,29 @@ html, body {
   background: #00e0ff;
 }
 
+.draft-action button {
+  background: #FF9900 !important;
+  color: #0A1429 !important;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: 'Orbitron', sans-serif;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.draft-action button:hover {
+  background: #FFA733 !important;
+  color: #0A1429 !important;
+}
+
+.draft-action button:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #FF9900;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
   .drafts-tabs {
