@@ -104,7 +104,7 @@ export default function LiveMarkdown() {
 
         try {
             console.log("Payload wird gesendet:", payload);
-            const response = await fetch("api/course", {
+            const response = await fetch(`${API_BASE_URL}course`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
