@@ -102,7 +102,6 @@ export default function KursEditPage() {
     return (
         <Layout>
             <div className="kurs-edit-wrapper">
-                {/* Titel */}
                 <h2 className="course-title">Kurs bearbeiten</h2>
 
                 <div className="cover-button-left">
