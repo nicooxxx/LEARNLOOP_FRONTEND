@@ -96,9 +96,10 @@
   }
 
   .upload-wrapper h1 {
-    font-size: 1.6rem;
-    padding: 0 1rem;
-    line-height: 120%;
+    font-size: 1.8rem;
+    max-width: 95%;
+    padding: 0 0.5rem;
+    line-height: 130%;
     margin-bottom: 2rem;
   }
 }

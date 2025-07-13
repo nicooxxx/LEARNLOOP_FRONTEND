@@ -202,6 +202,47 @@
     max-width: 95%;
     margin-top: 1.5rem;
   }
+
+  .kurs-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .kurs-tile-wrapper {
+    height: auto; /* Höhe dynamisch */
+    min-height: 180px;
+  }
+
+  .kurs-tile {
+    padding: 0.8rem;
+  }
+
+  .kurs-cover-image {
+    width: 100%;
+    max-height: 120px;
+    object-fit: contain; /* Bild bleibt im Rahmen */
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+  }
+
+  .kurs-title {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-align: center;
+    word-wrap: break-word;
+  }
+
+  .create-kurs-box {
+    padding: 1rem;
+  }
+
+  .plus-icon {
+    font-size: 2rem;
+  }
+
+  .create-text {
+    font-size: 1rem;
+  }
 }
 
 /* Kleinere Karten bei mittleren Displays */
@@ -269,5 +310,24 @@
 
   .create-text {
     font-size: 1rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .kurs-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+  }
+
+  .kurs-tile-wrapper {
+    height: 320px;
+  }
+
+  .kurs-cover-image {
+    max-height: 180px;
+  }
+
+  .kurs-title {
+    font-size: 1.2rem;
   }
 }
