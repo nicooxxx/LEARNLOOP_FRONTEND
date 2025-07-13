@@ -124,6 +124,7 @@ export default function QuizCreationPage() {
       description,
       ...(linkedCourseId ? { linkedCourseId } : {}),
       questions: transformedQuestions,
+      coverImage,
       isPublished: true, // Veröffentlichung
     };
 
@@ -175,6 +176,7 @@ export default function QuizCreationPage() {
       description,
       ...(linkedCourseId ? { linkedCourseId } : {}),
       questions: transformedQuestions,
+      coverImage,
       isPublished: false, // Entwurf
     };
 
