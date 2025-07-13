@@ -181,7 +181,7 @@
 }
 
 
-/* ✅ Neue Styles für Quiz-Review: Richtige/falsche Antworten */
+/* Neue Styles für Quiz-Review: Richtige/falsche Antworten */
 .grid-number.correct {
   background: #2e7d32 !important;
   color: white !important;
@@ -356,7 +356,7 @@
   .pink-btn,
   .cyan-btn,
   .zurueck-button {
-    width: 100%;
+    width: 80%;
     max-width: 300px;
     text-align: center;
   }

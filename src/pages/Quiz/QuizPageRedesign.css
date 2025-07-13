@@ -412,6 +412,10 @@
     padding: 1.5rem;
   }
 
+  .main-content {
+    margin-top: 10rem;
+  }
+
   .quiz-detail-title {
     font-size: 1.4rem;
   }
