@@ -334,3 +334,14 @@
   border-radius: 12px;
   margin-bottom: 0.5rem;
 }
+
+.home-card-question-count {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  background: linear-gradient(to right, #FF9900, #FF00C8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: 0.4rem;
+  text-align: center;
+}
