@@ -21,10 +21,6 @@ export default function LiveMarkdown() {
 
     useEffect(() => {
         const saveDraftBeforeUnload = (e: BeforeUnloadEvent) => {
-            // Hier nur asynchronen Upload triggern, falls nötig
-            // Vorsicht: Fetch/async in beforeunload hat Einschränkungen
-            // Am besten localStorage als Backup nutzen und beim Laden ggf. sync mit Server
-
             localStorage.setItem(
                 "kurs-entwurf",
                 JSON.stringify({
@@ -33,11 +29,6 @@ export default function LiveMarkdown() {
                     markdownInput,
                 })
             );
-
-            // Falls du unbedingt serverseitig speichern willst:
-            // e.preventDefault();
-            // handleSave(false);
-            // e.returnValue = "";
         };
 
         window.addEventListener("beforeunload", saveDraftBeforeUnload);
@@ -149,57 +140,62 @@ export default function LiveMarkdown() {
     return (
         <Layout>
             <div className="kurs-edit-wrapper">
-            <h2>Kurs erstellen</h2>
-            <form className="kurs-edit-form" onSubmit={handleSubmit}>
-                <CoverImageUploader value={coverImage} onChange={(url) => {
-                    console.log("CoverImage gesetzt:", url);
-                    setCoverImage(url);
-                }} />
-                
-                <input
-                    type="text"
-                    placeholder="Titel"
-                    className="input-field-titel"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                />
-                <textarea
-                    placeholder="Beschreibung"
-                    className="input-field-titel"
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    rows={4}
-                />
-                
-    
-                <FileGallery
-                    onInsertMarkdown={(snippet) => {
-                        setMarkdownInput((prev) => prev + "\n" + snippet);
-                    }}
-                />
-                <MarkdownEditor
-                    markdownInput={markdownInput}
-                    setMarkdownInput={setMarkdownInput}
-                />
+                {/* Titel */}
+                <h2 className="course-title">Kurs erstellen</h2>
 
-                <div className="button-group">
-                    <button
-                        type="button"
-                        onClick={() => handleSave(false)}
-                        className="file-upload-label send-button"
-                    >
-                        Entwurf speichern
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => handleSave(true)}
-                        className="file-upload-label send-button"
-                    >
-                        Veröffentlichen
-                    </button>
+                <div className="cover-button-left">
+                    <CoverImageUploader
+                        value={coverImage}
+                        onChange={(url) => {
+                            console.log("CoverImage gesetzt:", url);
+                            setCoverImage(url);
+                        }}
+                    />
                 </div>
 
-            </form>
+                <form className="kurs-edit-form" onSubmit={handleSubmit}>
+                    <input
+                        type="text"
+                        placeholder="Titel"
+                        className="input-field-titel"
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
+                    />
+                    <textarea
+                        placeholder="Beschreibung"
+                        className="input-field-titel"
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                        rows={4}
+                    />
+
+                    <FileGallery
+                        onInsertMarkdown={(snippet) => {
+                            setMarkdownInput((prev) => prev + "\n" + snippet);
+                        }}
+                    />
+                    <MarkdownEditor
+                        markdownInput={markdownInput}
+                        setMarkdownInput={setMarkdownInput}
+                    />
+
+                    <div className="button-group">
+                        <button
+                            type="button"
+                            onClick={() => handleSave(false)}
+                            className="file-upload-label send-button"
+                        >
+                            Entwurf speichern
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => handleSave(true)}
+                            className="file-upload-label send-button"
+                        >
+                            Veröffentlichen
+                        </button>
+                    </div>
+                </form>
             </div>
         </Layout>
     );
