@@ -30,15 +30,42 @@ export default function PageHome() {
         const data = await res.json();
 
         setUserName(data.welcome.name || "Spieler");
-        setTrending(data.trendingTopics || []);
-        setUploads(data.newestUploads || []);
+        const trendingWithCounts = await addQuestionCounts(data.trendingTopics || []);
+        const uploadsWithCounts = await addQuestionCounts(data.newestUploads || []);
+        setTrending(trendingWithCounts);
+        setUploads(uploadsWithCounts);
         setLegends(data.xpLegends || []);
       } catch (err) {
         console.error("Fehler beim Laden der Startseite:", err);
       }
     };
+
     fetchData();
   }, []);
+
+  // Hilfsfunktion: Lädt questionCount, wenn nicht vorhanden
+  const addQuestionCounts = async (items: any[]) => {
+    const updatedItems = await Promise.all(
+      items.map(async (item) => {
+        if (item.type === "quiz" && item.questionCount === undefined) {
+          try {
+            const token = localStorage.getItem("token");
+            const res = await fetch(`${API_BASE_URL}/quiz/${item._id}`, {
+              headers: { Authorization: `Bearer ${token}` },
+            });
+            if (res.ok) {
+              const quizData = await res.json();
+              return { ...item, questionCount: quizData.questions.length };
+            }
+          } catch (error) {
+            console.error(`Fehler beim Laden von Quiz ${item._id}:`, error);
+          }
+        }
+        return item;
+      })
+    );
+    return updatedItems;
+  };
 
   const filteredUploads = uploads.filter((upload) => {
     const matchesSearch = upload.title.toLowerCase().includes(search.toLowerCase());
@@ -83,6 +110,13 @@ export default function PageHome() {
                     />
                     {/* Titel */}
                     <div className="home-card-title">{t.title}</div>
+
+                    {/* Anzahl der Fragen nur anzeigen, wenn vorhanden */}
+                    {t.type === "quiz" && t.questionCount !== undefined && (
+                      <div className="home-card-question-count">
+                        {t.questionCount} Fragen
+                      </div>
+                    )}
                   </div>
                 </Link>
               ))}
@@ -113,6 +147,13 @@ export default function PageHome() {
                     />
                     {/* Titel */}
                     <div className="home-card-title">{u.title}</div>
+
+                    {/* Anzahl der Fragen nur anzeigen, wenn vorhanden */}
+                    {u.type === "quiz" && u.questionCount !== undefined && (
+                      <div className="home-card-question-count">
+                        {u.questionCount} Fragen
+                      </div>
+                    )}
                   </div>
                 </Link>
               ))}
