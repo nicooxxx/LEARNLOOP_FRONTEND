@@ -1,8 +1,9 @@
 // src/components/CoverImageUploader.tsx
 import React, { useRef, useState, useEffect } from "react";
+import { API_BASE_URL } from "../apiBaseUrl";
 
 interface CoverImageUploaderProps {
-    /** Wert ist später z.B. "/api/media/view/686eb3d0bd7957b74df158d3" */
+    /** Wert ist später z.B. "${API_BASE_URL}media/view/686eb3d0bd7957b74df158d3" */
     value: string;
     onChange: (value: string) => void;
 }
@@ -39,7 +40,7 @@ export default function CoverImageUploader({
             formData.append("file", file);
 
             // Upload an Media-Endpoint
-            const response = await fetch(`/api/media/upload`, {
+            const response = await fetch(`${API_BASE_URL}/media/upload`, {
                 method: "POST",
                 headers: { Authorization: `Bearer ${token}` },
                 body: formData,
@@ -60,7 +61,7 @@ export default function CoverImageUploader({
             }
 
             // finale Server-URL zurückgeben
-            const url = `/api/media/view/${data.id}`;
+            const url = `${API_BASE_URL}/media/view/${data.id}`;
             setPreviewUrl(url);
             setPreviewMime(data.mime);
 			onChange(url);

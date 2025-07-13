@@ -63,7 +63,7 @@ export default function KursEditPage() {
         };
 
         try {
-            const response = await fetch(`/api/course/${id}`, {
+            const response = await fetch(`${API_BASE_URL}/course/${id}`, {
                 method: "PATCH",
                 headers: {
                     "Content-Type": "application/json",

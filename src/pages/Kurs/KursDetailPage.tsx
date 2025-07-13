@@ -68,14 +68,14 @@ export default function KursDetailPage() {
                   kurs.media.contentType?.startsWith("video/") ? (
                     <video controls className="kurs-detail-video">
                       <source
-                        src={`/api/media/view/${kurs.media._id}`}
+                        src={`${API_BASE_URL}/media/view/${kurs.media._id}`}
                         type={kurs.media.contentType}
                       />
                       Dein Browser unterstützt dieses Videoformat nicht.
                     </video>
                   ) : (
                     <img
-                      src={`/api/media/view/${kurs.media._id}`}
+                      src={`${API_BASE_URL}/media/view/${kurs.media._id}`}
                       alt="Kursbild"
                       className="kurs-detail-image"
                     />

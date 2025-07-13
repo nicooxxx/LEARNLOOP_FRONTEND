@@ -1,11 +1,12 @@
 import React from "react";
+import { API_BASE_URL } from "../../apiBaseUrl";
 
 export default function TokenTestPage() {
   const handleTestToken = async () => {
     const token = localStorage.getItem("token");
 	console.log("Token in Frontend:", token);
 
-    const response = await fetch("http://localhost:5000/api/quiz/all", {
+    const response = await fetch(`${API_BASE_URL}/quiz/all`, {
       method: "GET",
       headers: {
         "Authorization": `Bearer ${token}`,

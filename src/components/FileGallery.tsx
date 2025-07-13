@@ -53,7 +53,7 @@ const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
     };
 
     const handleInsertMarkdown = (file: UploadedFile) => {
-        const fileUrl = `/api/media/view/${file.id}`;
+        const fileUrl = `${API_BASE_URL}/media/view/${file.id}`;
         let markdownSnippet;
 
         if (file.mime.startsWith("image/")) {
@@ -113,7 +113,7 @@ const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
                     const isImage = file.mime.startsWith("image/");
                     const isVideo = file.mime.startsWith("video/");
                     const fileUrl =
-                        file.blobUrl || `/api/media/view/${file.id}`;
+                        file.blobUrl || `${API_BASE_URL}/media/view/${file.id}`;
 
                     return (
                         <div
