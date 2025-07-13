@@ -9,7 +9,7 @@ export default function PageProfil() {
   useEffect(() => {
     const fetchUser = async () => {
       const token = localStorage.getItem("token");
-      const res = await fetch(`${API_BASE_URL}user/me`, {
+      const res = await fetch(`${API_BASE_URL}/user/me`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {

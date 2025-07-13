@@ -1,5 +1,6 @@
 import React from "react";
 import ImagePreview from "./ImagePreview";
+import { API_BASE_URL } from "../apiBaseUrl";
 
 export interface MediaObject {
   _id: string;
@@ -40,7 +41,7 @@ export default function MediaRenderer({
 
   // Fallback: media-Objekt (Video oder Bild)
   if (media?._id) {
-    const url = `/api/media/view/${media._id}`;
+    const url = `${API_BASE_URL}/media/view/${media._id}`;
     if (media.contentType.startsWith("video/")) {
       return (
         <video controls className={videoClassName} style={{ maxWidth: "100%" }}>
