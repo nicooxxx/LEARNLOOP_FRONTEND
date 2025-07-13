@@ -532,3 +532,21 @@
   background-color: #eaeaea;
   cursor: copy;
 }
+
+.tab-header {
+  text-align: center;
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.tab-header button {
+  padding: 0.5rem 1rem;
+  background: #eee;
+  border: none;
+  cursor: pointer;
+}
+.tab-header .tab-active {
+  background: #0070f3;
+  color: white;
+  border-radius: 4px;
+}

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { API_BASE_URL } from "../apiBaseUrl";
 
 type UploadedFile = {
     id: string;
@@ -24,7 +25,7 @@ const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
             const formData = new FormData();
             formData.append("file", file);
 
-            const response = await fetch("api/media/upload", {
+            const response = await fetch(`${API_BASE_URL}/media/upload`, {
                 method: "POST",
                 headers: {
                     Authorization: `Bearer ${token}`,

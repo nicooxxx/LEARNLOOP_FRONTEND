@@ -5,6 +5,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./KursDetailPage.css";
 import MediaRenderer from "../../components/MediaRenderer";
+import { API_BASE_URL } from "../../apiBaseUrl";
 
 export default function KursDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -23,7 +24,7 @@ export default function KursDetailPage() {
       const token = localStorage.getItem("token");
       try {
         console.log("Author:" + isAuthor + isAuthorOrAdmin + currentUser + userJson)
-        const res = await fetch(`/api/course/${id}`, {
+        const res = await fetch(`${API_BASE_URL}/course/${id}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) throw new Error(`Status ${res.status}`);
@@ -115,7 +116,7 @@ export default function KursDetailPage() {
 
                     try {
                       const token = localStorage.getItem("token");
-                      const res = await fetch(`/api/course/${kurs._id}`, {
+                      const res = await fetch(`${API_BASE_URL}/course/${kurs._id}`, {
                         method: "DELETE",
                         headers: {
                           Authorization: `Bearer ${token}`,

@@ -9,6 +9,7 @@ import Layout from "../../components/Layout";
 import MarkdownEditor from "../../components/MarkdownEditor";
 import FileGallery from "../../components/FileGallery";
 import CoverImageUploader from "../../components/CoverImageUploader";
+import { API_BASE_URL } from "../../apiBaseUrl";
 
 export default function LiveMarkdown() {
     const [markdownInput, setMarkdownInput] = useState<string>("");
@@ -57,7 +58,7 @@ export default function LiveMarkdown() {
         try {
             console.log("Daten die gesendet werden:", payload);
 
-            const response = await fetch("api/course", {
+            const response = await fetch(`${API_BASE_URL}/course`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

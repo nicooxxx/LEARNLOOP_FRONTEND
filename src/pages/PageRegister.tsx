@@ -1,6 +1,5 @@
-
-import React, { useState, useEffect } from 'react'; // useEffect hier importieren
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useDarkMode } from '../components/DarkModeContext';
 import { useTranslation } from 'react-i18next';
 import './PageRegister.css';
@@ -11,16 +10,23 @@ export default function PageRegister() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
   const { darkMode } = useDarkMode();
   const { t } = useTranslation('register');
-  
 
+  // Prüfe, ob der User von der Verifizierungs-URL kommt
   useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get('verified') === 'true') {
+      setSuccessMessage('Dein Account wurde bestätigt. Du kannst dich jetzt einloggen.');
+    }
+
     setName('');
     setEmail('');
     setPassword('');
-  }, []); 
+  }, [location.search]);
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,17 +36,22 @@ export default function PageRegister() {
     }
 
     setError('');
+    setSuccessMessage('');
     try {
-      const res = await fetch('http://localhost:5000/api/register', {
+      const res = await fetch(`http://localhost:5000/api/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, password }),
       });
       const data = await res.json();
       if (res.ok) {
-        navigate('/login');
+        // Erfolg: Zeige Hinweis und leite zur Login-Seite
+        setSuccessMessage('Registriert! Bitte bestätige deine E-Mail.');
+        setTimeout(() => {
+          navigate('/login');
+        }, 3000);
       } else {
-        setError(data.message || t('errorRegister'));
+        setError(data.error || t('errorRegister'));
       }
     } catch {
       setError(t('errorServer'));
@@ -54,6 +65,7 @@ export default function PageRegister() {
           <h1>{t('title')}</h1>
           <p className="subtitle">{t('subtitle')}</p>
 
+          {successMessage && <div className="success-message">{successMessage}</div>}
           {error && <div className="error-message">{error}</div>}
 
           <form onSubmit={handleRegister} className="register-form">

@@ -1,16 +1,15 @@
-// QuizCreationPage.tsx
 import React, { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./QuizCreationPage.css";
 import CoverImageUploader from "../../components/CoverImageUploader";
+import { API_BASE_URL } from "../../apiBaseUrl";
 
 export default function QuizCreationPage() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [questions, setQuestions] = useState<any[]>([]);
   const [showModal, setShowModal] = useState(false);
-  // Für Automatische Kurs Id, statt setLinkedCourseId --> ersetzt durch linkedCourseId
   const [searchParams] = useSearchParams();
   const linkedCourseId = searchParams.get("courseId");
   const [coverImage,setCoverImage] = useState("");
@@ -125,11 +124,11 @@ export default function QuizCreationPage() {
       description,
       ...(linkedCourseId ? { linkedCourseId } : {}),
       questions: transformedQuestions,
-      coverImage,
+      isPublished: true, // Veröffentlichung
     };
 
     try {
-      const res = await fetch("/api/quiz", {
+      const res = await fetch(`${API_BASE_URL}/quiz`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -149,6 +148,58 @@ export default function QuizCreationPage() {
     }
   };
 
+  const handleSaveDraft = async () => {
+    const token = localStorage.getItem("token");
+
+    const transformedQuestions = questions.map((frage) => {
+      if (frage.type === "text") {
+        return {
+          questionText: frage.questionText,
+          explanation: frage.explanation,
+          type: "text",
+          correctTextAnswer: frage.answers[0]?.text || "",
+          answers: [],
+        };
+      } else {
+        return {
+          questionText: frage.questionText,
+          explanation: frage.explanation,
+          type: "multiple",
+          answers: frage.answers,
+        };
+      }
+    });
+
+    const payload = {
+      title,
+      description,
+      ...(linkedCourseId ? { linkedCourseId } : {}),
+      questions: transformedQuestions,
+      isPublished: false, // Entwurf
+    };
+
+    try {
+      const res = await fetch("/api/quiz", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (res.ok) {
+        localStorage.removeItem("quizDraft");
+        alert("Entwurf wurde ins Backend gespeichert.");
+        navigate("/profile/drafts"); // Zur Draft-Übersicht
+      } else {
+        alert("Fehler beim Speichern des Entwurfs: " + (await res.text()));
+      }
+    } catch (err) {
+      alert("Serverfehler beim Speichern des Entwurfs.");
+    }
+  };
+
   return (
     <Layout>
       <button className="zurueck-button" onClick={() => navigate(-1)}>
@@ -157,8 +208,8 @@ export default function QuizCreationPage() {
       <div className="quiz-create-wrapper">
         <h1>Quiz erstellen</h1>
         {linkedCourseId && (
-  <p>Verknüpft mit Kurs: <strong>{linkedCourseId}</strong></p>
-)}
+          <p>Verknüpft mit Kurs: <strong>{linkedCourseId}</strong></p>
+        )}
         <form onSubmit={handleSubmit} className="quiz-form">
           <CoverImageUploader value={coverImage} onChange={setCoverImage} />
           <input
@@ -265,20 +316,11 @@ export default function QuizCreationPage() {
             Neue Frage hinzufügen
           </button>
 
-          {linkedCourseId && (<p>Verknüpft mit Kurs: <strong>{linkedCourseId}</strong></p>
-)}
-
           <div className="quiz-action-buttons">
             <button
               type="button"
               className="draft-button"
-              onClick={() => {
-                localStorage.setItem(
-                  "quizDraft",
-                  JSON.stringify({ title, description, linkedCourseId, questions })
-                );
-                alert("Quiz als Entwurf gespeichert");
-              }}
+              onClick={handleSaveDraft}
             >
               Quiz als Entwurf speichern
             </button>
@@ -299,7 +341,6 @@ export default function QuizCreationPage() {
                   setTitle("");
                   setDescription("");
                   setQuestions([]);
-                  linkedCourseId;
                   setShowModal(false);
                 }}
               >

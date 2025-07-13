@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./QuizPage.css";
 import MediaRenderer from "../../components/MediaRenderer";
+import { API_BASE_URL } from "../../apiBaseUrl";
 
 export default function QuizPage() {
   const { id } = useParams<{ id: string }>();
@@ -20,7 +21,7 @@ export default function QuizPage() {
 
       const headers = { Authorization: `Bearer ${token}` };
 
-      const quizRes = await fetch(`/api/quiz/${id}`, { headers });
+      const quizRes = await fetch(`${API_BASE_URL}/quiz/${id}`, { headers });
       const quizData = await quizRes.json();
       setQuiz(quizData);
     };
@@ -74,7 +75,7 @@ export default function QuizPage() {
     });
 
     try {
-      const res = await fetch(`/api/quiz/${id}/attempt`, {
+      const res = await fetch(`${API_BASE_URL}/quiz/${id}/attempt`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,

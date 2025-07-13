@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
 import { useNavigate, useParams } from "react-router-dom";
@@ -8,6 +8,7 @@ import Layout from "../../components/Layout";
 import MarkdownEditor from "../../components/MarkdownEditor";
 import FileGallery from "../../components/FileGallery";
 import CoverImageUploader from "../../components/CoverImageUploader";
+import { API_BASE_URL } from "../../apiBaseUrl";
 
 export default function KursEditPage() {
     const { id } = useParams<{ id: string }>();
@@ -25,7 +26,7 @@ export default function KursEditPage() {
         const fetchKurs = async () => {
             const token = localStorage.getItem("token");
             try {
-                const res = await fetch(`/api/course/${id}`, {
+                const res = await fetch(`${API_BASE_URL}/course/${id}`, {
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 if (!res.ok) throw new Error("Kurs konnte nicht geladen werden.");
@@ -102,6 +103,7 @@ export default function KursEditPage() {
     return (
         <Layout>
             <div className="kurs-edit-wrapper">
+                {/* Titel */}
                 <h2 className="course-title">Kurs bearbeiten</h2>
 
                 <div className="cover-button-left">

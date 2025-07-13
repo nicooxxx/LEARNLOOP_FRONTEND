@@ -1,26 +1,37 @@
-
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useDarkMode } from '../components/DarkModeContext';
 import { useTranslation } from 'react-i18next';
 import './PageLogin.css';
+import { API_BASE_URL } from '../apiBaseUrl';
 
 export default function PageLogin() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const { darkMode } = useDarkMode();
   const { t } = useTranslation('login');
+
+  // Prüfen ob der User von der Verifizierungsseite kommt
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get('verified') === 'true') {
+      setSuccessMessage('Dein Account wurde bestätigt. Du kannst dich jetzt einloggen.');
+    }
+  }, [location.search]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setSuccessMessage('');
     setLoading(true);
 
     try {
-      const response = await fetch('/api/login', {
+      const response = await fetch(`${API_BASE_URL}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
@@ -32,7 +43,12 @@ export default function PageLogin() {
         localStorage.setItem('token', data.token);
         navigate('/home');
       } else {
-        setError(t('errorLogin'));
+        // Prüfe, ob der Fehler von nicht-verifiziertem Account kommt
+        if (data.error === 'User is not validated yet') {
+          setError('Bitte bestätige zuerst deine E-Mail-Adresse.');
+        } else {
+          setError(t('errorLogin'));
+        }
       }
     } catch {
       setError(t('errorServer'));
@@ -48,6 +64,7 @@ export default function PageLogin() {
           <h2>{t('title')}</h2>
           <p className="login-subtitle">{t('subtitle')}</p>
 
+          {successMessage && <div className="success-message">{successMessage}</div>}
           {error && <div className="error-message">{error}</div>}
 
           <form onSubmit={handleSubmit} className="login-form">

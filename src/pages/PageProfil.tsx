@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Layout from "../components/Layout";
 import "./PageProfil.css";
+import { API_BASE_URL } from "../apiBaseUrl";
 
 export default function PageProfil() {
   const [user, setUser] = useState<any>(null);
@@ -8,7 +9,7 @@ export default function PageProfil() {
   useEffect(() => {
     const fetchUser = async () => {
       const token = localStorage.getItem("token");
-      const res = await fetch("/api/user/me", {
+      const res = await fetch(`${API_BASE_URL}user/me`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
