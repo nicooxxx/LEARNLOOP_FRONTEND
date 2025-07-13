@@ -54,6 +54,8 @@ export default function LiveMarkdown() {
         const rawHtml = marked(markdownInput);
         const sanitizedHtml = DOMPurify.sanitize(rawHtml);
 
+        console.log("CoverImage Wert vor Upload:", coverImage);
+
         const payload = {
             title,
             coverImage,
@@ -98,8 +100,11 @@ export default function LiveMarkdown() {
         const rawHtml = marked(markdownInput);
         const sanitizedHtml = DOMPurify.sanitize(rawHtml);
 
+        console.log("CoverImage Wert vor Speichern:", coverImage);
+
         const payload = {
             title,
+            coverImage,
             description,
             content: sanitizedHtml,
             isPublished: published,
@@ -146,7 +151,10 @@ export default function LiveMarkdown() {
             <div className="kurs-edit-wrapper">
             <h2>Kurs erstellen</h2>
             <form className="kurs-edit-form" onSubmit={handleSubmit}>
-                <CoverImageUploader value={coverImage} onChange={setCoverImage} />
+                <CoverImageUploader value={coverImage} onChange={(url) => {
+                    console.log("CoverImage gesetzt:", url);
+                    setCoverImage(url);
+                }} />
                 
                 <input
                     type="text"
