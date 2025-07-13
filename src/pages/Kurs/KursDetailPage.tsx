@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Layout from "../../components/Layout";
 import "./KursDetailPage.css";
+import MediaRenderer from "../../components/MediaRenderer";
 import { API_BASE_URL } from "../../apiBaseUrl";
 
 export default function KursDetailPage() {

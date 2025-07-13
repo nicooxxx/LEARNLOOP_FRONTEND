@@ -13,53 +13,52 @@ type Props = {
 
 export default function MarkdownEditor({ markdownInput, setMarkdownInput }: Props) {
     const [showHelp, setShowHelp] = useState(false);
-	
 
-// Ref zum direkten Zugriff auf das Textarea DOM-Element
-const textareaRef = useRef<HTMLTextAreaElement>(null);
+    const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-const makeBold = () => {
-  if (!textareaRef.current) return;
+    const makeBold = () => {
+        if (!textareaRef.current) return;
 
-  const textarea = textareaRef.current;
-  const start = textarea.selectionStart;
-  const end = textarea.selectionEnd;
+        const textarea = textareaRef.current;
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
 
-  const selectedText = markdownInput.substring(start, end);
-  const before = markdownInput.substring(0, start);
-  const after = markdownInput.substring(end);
+        const selectedText = markdownInput.substring(start, end);
+        const before = markdownInput.substring(0, start);
+        const after = markdownInput.substring(end);
 
-  // Umklammern mit **
-  const newText = before + `**${selectedText || "fett" }**` + after;
-  setMarkdownInput(newText);
+        const newText = before + `**${selectedText || "fett"}**` + after;
+        setMarkdownInput(newText);
 
-  // Cursor setzen: direkt hinter die zweite **
-  // Wenn kein Text markiert war, Cursor zwischen die ** **
-  setTimeout(() => {
-    if (selectedText.length === 0) {
-      textarea.selectionStart = textarea.selectionEnd = start + 2;
-    } else {
-      textarea.selectionStart = start;
-      textarea.selectionEnd = end + 4; // 2 Sternchen links + 2 rechts
-    }
-    textarea.focus();
-  }, 0);
-};
-return(<div className="editor-preview-grid">
-    <div className="markdown-preview-box">
-        <div className="box-header">
-            EDITOR x MARKDOWN
-            <VisibilityIcon />
-    
-            <div className="help-container">
-                <button
-                    type="button"
-                    className="help-button"
-                    onClick={() => setShowHelp((prev) => !prev)}
-                    title="Markdown-Hilfe anzeigen"
-                >
-                    <span className="help-icon">?</span>
-                </button>
+        setTimeout(() => {
+            if (selectedText.length === 0) {
+                textarea.selectionStart = textarea.selectionEnd = start + 2;
+            } else {
+                textarea.selectionStart = start;
+                textarea.selectionEnd = end + 4;
+            }
+            textarea.focus();
+        }, 0);
+    };
+
+    return (
+        <div className="editor-preview-grid">
+            {/* Editor Box */}
+            <div className="markdown-preview-box">
+                <div className="box-header">
+                    <span className="header-left">EDITOR x MARKDOWN</span>
+                    <span className="markdown-header-right">
+                        <VisibilityIcon className="header-icon" />
+                        <button
+                            type="button"
+                            className="help-button"
+                            onClick={() => setShowHelp((prev) => !prev)}
+                            title="Markdown-Hilfe anzeigen"
+                        >
+                            <span className="help-icon">?</span>
+                        </button>
+                    </span>
+                </div>
                 {showHelp && (
                     <div className="markdown-help-modal">
                         <button
@@ -75,9 +74,7 @@ return(<div className="editor-preview-grid">
                             </span>
                         </div>
 
-                        <p>
-                            Hier sind einige nützliche Markdown-Formatierungen:
-                        </p>
+                        <p>Hier sind einige nützliche Markdown-Formatierungen:</p>
 
                         <h3>Überschriften</h3>
                         <ul>
@@ -112,15 +109,6 @@ return(<div className="editor-preview-grid">
                             </li>
                         </ul>
 
-                        <h3>Anderes</h3>
-                        <ul>
-                            <li>
-                                <code>Liste -/+</code>
-                            </li>
-                            <li>
-                                <code>Einzug &lt; &gt;</code>
-                            </li>
-                        </ul>
                         <h3>Code</h3>
                         <ul>
                             <li>
@@ -136,80 +124,81 @@ console.log("Hallo Welt");
                         </ul>
                     </div>
                 )}
+                <textarea
+                    autoFocus
+                    className="markdown-textarea"
+                    placeholder="Gib Hier dein Text ein"
+                    value={markdownInput}
+                    onChange={(e) => setMarkdownInput(e.target.value)}
+                    ref={textareaRef}
+                ></textarea>
+            </div>
+
+            {/* Preview Box */}
+            <div className="markdown-preview-box">
+                <div className="box-header">
+                    <span className="header-left">PREVIEW</span>
+                    <span className="editor-header-right">
+                        <VisibilityIcon className="header-icon" />
+                    </span>
+                </div>
+                <div className="preview-content">
+                    <ReactMarkdown
+                        rehypePlugins={[rehypeRaw]}
+                        components={{
+                            code: CodeBlock,
+                            img: ({ src = "", alt }) => {
+                                const isVideo = /\.(mp4|webm|ogg)$/i.test(src);
+
+                                if (isVideo) {
+                                    return (
+                                        <video
+                                            key={src}
+                                            src={src}
+                                            style={{
+                                                width: "300px",
+                                                borderRadius: "4px",
+                                            }}
+                                            controls
+                                            preload="metadata"
+                                        />
+                                    );
+                                }
+
+                                return (
+                                    <ServerImage
+                                        src={src}
+                                        alt={alt ?? ""}
+                                        style={{
+                                            width: "300px",
+                                            borderRadius: "4px",
+                                            textAlign: "center",
+                                        }}
+                                    />
+                                );
+                            },
+                            p: ({ node, children }) => {
+                                const isImageOnly =
+                                    node?.children?.length === 1 &&
+                                    node.children[0].type === "element" &&
+                                    node.children[0].tagName === "img";
+
+                                return isImageOnly ? (
+                                    <>{children}</>
+                                ) : (
+                                    <p>{children}</p>
+                                );
+                            },
+                        }}
+                    >
+                        {markdownInput}
+                    </ReactMarkdown>
+                </div>
             </div>
         </div>
-        <textarea
-            autoFocus
-            className="markdown-textarea"
-            placeholder="Gib Hier dein Text ein"
-            value={markdownInput}
-            onChange={(e) => setMarkdownInput(e.target.value)}
-        ></textarea>
-    </div>
+    );
+}
 
-    <div className="markdown-preview-box">
-        <div className="box-header">
-            <VisibilityIcon />
-            PREVIEW
-        </div>
-        <div className="preview-content">
-            <ReactMarkdown
-                rehypePlugins={[rehypeRaw]} // erlaubt HTML im Markdown
-                components={{
-                    code: CodeBlock,
-
-                    img: ({ src = "", alt }) => {
-                        const isVideo = /\.(mp4|webm|ogg)$/i.test(src);
-
-                        if (isVideo) {
-                            return (
-                                <video
-                                    key={src}
-                                    src={src}
-                                    style={{
-                                        width: "300px",
-                                        borderRadius: "4px",
-                                    }}
-                                    controls
-                                    preload="metadata"
-                                />
-                            );
-                        }
-
-                        return (
-                            <ServerImage
-                                src={src}
-                                alt={alt ?? ""}
-                                style={{
-                                    width: "300px",
-                                    borderRadius: "4px",
-                                    textAlign: "center",
-                                }}
-                            />
-                        );
-                    },
-                    p: ({ node, children }) => {
-                        const isImageOnly =
-                            node?.children?.length === 1 &&
-                            node.children[0].type === "element" &&
-                            node.children[0].tagName === "img";
-
-                        return isImageOnly ? (
-                            <>{children}</>
-                        ) : (
-                            <p>{children}</p>
-                        );
-                    },
-                }}
-            >
-                {markdownInput}
-            </ReactMarkdown>
-        </div>
-    </div>
-</div>
-)};
-
-// Syntax-Highlighting für Codeblöcke
 type CodeProps = {
     inline?: boolean;
     className?: string;

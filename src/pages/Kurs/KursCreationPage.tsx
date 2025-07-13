@@ -8,23 +8,20 @@ import "./KursCreationPage.css";
 import Layout from "../../components/Layout";
 import MarkdownEditor from "../../components/MarkdownEditor";
 import FileGallery from "../../components/FileGallery";
+import CoverImageUploader from "../../components/CoverImageUploader";
 import { API_BASE_URL } from "../../apiBaseUrl";
 
 export default function LiveMarkdown() {
-    const [activeTab, setActiveTab] = useState(0); // 0 = Deatils, 1 = Editor
     const [markdownInput, setMarkdownInput] = useState<string>("");
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
+    const [coverImage, setCoverImage] = useState("")
     const [isPublished, setIsPublished] = useState(false);
-    const [tags, setTags] = useState<string[]>([]);
     const navigate = useNavigate();
+
 
     useEffect(() => {
         const saveDraftBeforeUnload = (e: BeforeUnloadEvent) => {
-            // Hier nur asynchronen Upload triggern, falls nötig
-            // Vorsicht: Fetch/async in beforeunload hat Einschränkungen
-            // Am besten localStorage als Backup nutzen und beim Laden ggf. sync mit Server
-
             localStorage.setItem(
                 "kurs-entwurf",
                 JSON.stringify({
@@ -33,11 +30,6 @@ export default function LiveMarkdown() {
                     markdownInput,
                 })
             );
-
-            // Falls du unbedingt serverseitig speichern willst:
-            // e.preventDefault();
-            // handleSave(false);
-            // e.returnValue = "";
         };
 
         window.addEventListener("beforeunload", saveDraftBeforeUnload);
@@ -54,8 +46,11 @@ export default function LiveMarkdown() {
         const rawHtml = marked(markdownInput);
         const sanitizedHtml = DOMPurify.sanitize(rawHtml);
 
+        console.log("CoverImage Wert vor Upload:", coverImage);
+
         const payload = {
             title,
+            coverImage,
             description,
             content: sanitizedHtml,
         };
@@ -97,8 +92,11 @@ export default function LiveMarkdown() {
         const rawHtml = marked(markdownInput);
         const sanitizedHtml = DOMPurify.sanitize(rawHtml);
 
+        console.log("CoverImage Wert vor Speichern:", coverImage);
+
         const payload = {
             title,
+            coverImage,
             description,
             content: sanitizedHtml,
             isPublished: published,
@@ -106,7 +104,7 @@ export default function LiveMarkdown() {
 
         try {
             console.log("Payload wird gesendet:", payload);
-            const response = await fetch(`${API_BASE_URL}/course`, {
+            const response = await fetch("api/course", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -142,90 +140,64 @@ export default function LiveMarkdown() {
 
     return (
         <Layout>
-            <h2>Kurs erstellen</h2>
+            <div className="kurs-edit-wrapper">
+                {/* Titel */}
+                <h2 className="course-title">Kurs erstellen</h2>
 
-            {/* Tabs */}
-            <div className="tab-header">
-                <button
-                    className={activeTab === 0 ? "tab-active" : ""}
-                    onClick={() => setActiveTab(0)}
-                >
-                    Details
-                </button>
-                <button
-                    className={activeTab === 1 ? "tab-active" : ""}
-                    onClick={() => setActiveTab(1)}
-                >
-                    Zum Editor
-                </button>
+                <div className="cover-button-left">
+                    <CoverImageUploader
+                        value={coverImage}
+                        onChange={(url) => {
+                            console.log("CoverImage gesetzt:", url);
+                            setCoverImage(url);
+                        }}
+                    />
+                </div>
+
+                <form className="kurs-edit-form" onSubmit={handleSubmit}>
+                    <input
+                        type="text"
+                        placeholder="Titel"
+                        className="input-field-titel"
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
+                    />
+                    <textarea
+                        placeholder="Beschreibung"
+                        className="input-field-titel"
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                        rows={4}
+                    />
+
+                    <FileGallery
+                        onInsertMarkdown={(snippet) => {
+                            setMarkdownInput((prev) => prev + "\n" + snippet);
+                        }}
+                    />
+                    <MarkdownEditor
+                        markdownInput={markdownInput}
+                        setMarkdownInput={setMarkdownInput}
+                    />
+
+                    <div className="button-group">
+                        <button
+                            type="button"
+                            onClick={() => handleSave(false)}
+                            className="file-upload-label send-button"
+                        >
+                            Entwurf speichern
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => handleSave(true)}
+                            className="file-upload-label send-button"
+                        >
+                            Veröffentlichen
+                        </button>
+                    </div>
+                </form>
             </div>
-            <form className="cours-form" onSubmit={handleSubmit}>
-                {activeTab === 0 && (
-                    <div>
-                        <input
-                            type="text"
-                            placeholder="Titel"
-                            className="input-field-titel"
-                            value={title}
-                            onChange={(e) => setTitle(e.target.value)}
-                        />
-                        <textarea
-                            placeholder="Beschreibung"
-                            className="input-field-titel"
-                            value={description}
-                            onChange={(e) => setDescription(e.target.value)}
-                            rows={4}
-                        />
-
-                        <input
-                            type="text"
-                            placeholder="Tags (Komma getrennt)"
-                            className="input-field-titel"
-                            value={tags.join(", ")}
-                            onChange={(e) =>
-                                setTags(
-                                    e.target.value
-                                        .split(",")
-                                        .map((t) => t.trim())
-                                        .filter(Boolean)
-                                )
-                            }
-                        />
-                    </div>
-                )}
-                {activeTab === 1 && (
-                    <div>
-                        <FileGallery
-                            onInsertMarkdown={(snippet) => {
-                                setMarkdownInput(
-                                    (prev) => prev + "\n" + snippet
-                                );
-                            }}
-                        />
-                        <MarkdownEditor
-                            markdownInput={markdownInput}
-                            setMarkdownInput={setMarkdownInput}
-                        />
-
-                        <div className="button-group">
-                            <button
-                                type="button"
-                                onClick={() => handleSave(false)}
-                                className="file-upload-label draft-button"
-                            >
-                                Entwurf speichern
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => handleSave(true)}
-                                className="file-upload-label publish-button"
-                            >
-                                Veröffentlichen
-                            </button>
-                        </div>
-                    </div>
-                )}
-            </form>
         </Layout>
     );
 }

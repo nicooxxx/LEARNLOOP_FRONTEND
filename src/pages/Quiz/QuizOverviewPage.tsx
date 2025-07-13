@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Layout from "../../components/Layout";
 import { Link } from "react-router-dom";
 import "./QuizOverviewPage.css";
+import MediaRenderer from "../../components/MediaRenderer";
 import { API_BASE_URL } from "../../apiBaseUrl";
 
 export default function QuizOverviewPage() {
@@ -99,6 +100,14 @@ export default function QuizOverviewPage() {
           {filteredQuizzes.map((quiz) => (
             <div key={quiz._id} className="quiz-tile-wrapper">
               <Link to={`/quiz/${quiz._id}`} className="quiz-tile">
+                <MediaRenderer
+                  coverImage={quiz.coverImage}
+                  coverFilename={quiz.coverFilename}
+                  media={quiz.media}
+                  imageClassName="quiz-cover-image"
+                  imageStyle={{ maxWidth: 200, borderRadius: 4 }}
+                  videoClassName="quiz-preview-video"
+                />
                 <div className="quiz-title">{quiz.title}</div>
                 <div className="quiz-questions">{quiz.questions.length} Fragen</div>
               </Link>
