@@ -91,11 +91,8 @@ export default function CoverImageUploader({
     }, [value]);
 
     // Entscheide, welche URL
-    const displayUrl = previewUrl || serverUrl || value;
+    const displayUrl = previewUrl || (value.startsWith("http") ? value : `${API_BASE_URL}${value}`);
 	const displayMime = previewMime || serverMime || "";
-	const displayName = previewUrl ? previewName : serverUrl ? serverName : "";
-    // Entscheide, ob Video oder Bild
-    // const isVideo = displayMime.startsWith("video/");
 	const isVideo =
   displayMime.startsWith("video/") ||
   /\.mp4$/i.test(displayUrl) ||
@@ -107,7 +104,6 @@ export default function CoverImageUploader({
 	"Preview: " + previewUrl, 
 	"Server: " + serverUrl,
 	"PreviewMime: " + previewMime,
-	"displayName: " + displayName, "displayName: " + previewName,
 	)
 
     return (
