@@ -1,4 +1,5 @@
 import React from "react";
+import { API_BASE_URL } from "../apiBaseUrl";
 
 /** Hilfsfunktion zum Decodieren von HTML-Entities */
 function decodeHtml(html: string) {
@@ -22,23 +23,25 @@ export default function ImagePreview({
   style,
 }: ImagePreviewProps) {
   if (!srcEncoded) return null;
+  // 1) HTML-Entities decodieren
+  const raw = decodeHtml(srcEncoded).trim();
+  
+  // 2) Führende Slashes entfernen
+  const stripped = raw.replace(/^\/+/, "");
 
-  // 1) Entities decodieren
-  const raw = decodeHtml(srcEncoded);
-  // 2) führenden Slash sicherstellen
-  const normalized = raw.startsWith("/") ? raw : `/${raw}`;
+  // 3) Absolute / Relativ unterscheiden
+  const finalUrl = stripped.match(/^https?:\/\//i) ? stripped : `${API_BASE_URL}/${stripped}`;
 
-  const rawName = filenameEncoded ? decodeHtml(filenameEncoded) : "";
-  const altText = rawName || ""; // Fallback: leerer Alt-Text statt URL
+  const altText = filenameEncoded ? decodeHtml(filenameEncoded) : "";
 
   return (
     <img
-      src={normalized}
+      src={finalUrl}
       alt={altText}
       className={className}
       style={style}
       onError={(e) => {
-        console.error("ImagePreview: Bild konnte nicht geladen werden:", normalized);
+        console.error("ImagePreview: Bild konnte nicht geladen werden:", finalUrl);
         (e.currentTarget as HTMLImageElement).style.display = "none";
       }}
     />
