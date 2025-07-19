@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import PageLogin from './pages/PageLogin';
 import PageRegister from './pages/PageRegister';
 import PageHome from './pages/PageHome';
@@ -40,6 +40,8 @@ function App() {
         <Route path="/profile/courses" element={<MeineKursePage />} />
         <Route path="/profile/drafts" element={<DraftsPage />} />
         <Route path="/profile/settings" element={<PageSettings />} />
+        <Route path="/api-docs" element={<Navigate to="https://project-learn-loop-backend.onrender.com/api-docs" />}
+  />
         {/* Quiz Routes */}
         <Route path="/quiz-overview" element={<QuizOverviewPage />} />
         <Route path="/quiz/:id" element={<QuizDetailPage />} />
