@@ -21,6 +21,7 @@ import ProfilePage from './pages/Profil/ProfilePage';
 import MeineQuizzePage from './pages/Profil/MeineQuizzePage';
 import MeineKursePage from "./pages/Profil/MeineKursePage";
 import DraftsPage from "./pages/Profil/DraftsPage";
+import RedirectToSwagger from './components/RedirectSwagger';
 
 
 
@@ -40,7 +41,7 @@ function App() {
         <Route path="/profile/courses" element={<MeineKursePage />} />
         <Route path="/profile/drafts" element={<DraftsPage />} />
         <Route path="/profile/settings" element={<PageSettings />} />
-        <Route path="/api-docs" element={<Navigate to="https://project-learn-loop-backend.onrender.com/api-docs" />}
+        <Route path="/api-docs" element={<RedirectToSwagger />}
   />
         {/* Quiz Routes */}
         <Route path="/quiz-overview" element={<QuizOverviewPage />} />
